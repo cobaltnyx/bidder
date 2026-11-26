@@ -1,0 +1,62 @@
+Candidate: Benjamin Chen
+Label: javascript
+Role: Senior JavaScript Engineer (React, TypeScript, Node.js)
+PDF: Benjamin_Chen_JavaScript.pdf
+---
+BENJAMIN CHEN
+SENIOR SOFTWARE ENGINEER | REACT · TYPESCRIPT · NODE.JS · NEXT.JS
+(817) 764-5808 | benjaminchen9128@gmail.com | Carson City, NV | https://www.linkedin.com/in/benjamin-c-27258a248/
+
+Senior software engineer with 14 years of experience at Awesomic, Lumos, DataRobot, Zendesk and Microsoft. Most of my work is TypeScript end to end: React and Next.js frontends, Node.js APIs and real-time services over WebSockets. I also write Python for data and AI work, including semantic search and LLM features.
+
+PROFESSIONAL EXPERIENCE
+
+Awesomic, San Francisco, CA - 07/2024 - Present
+Senior Software Engineer
+- Build Node.js/TypeScript APIs, PostgreSQL models and the React screens clients use to manage their work.
+- Built the matching flow end to end, from semantic search and LLM-extracted request fields to the screen showing matched talent, usually within 24 hours.
+- Built the Slack app in TypeScript on an event-driven backend that sends matches and daily progress updates to clients.
+- Built the Next.js client dashboard for submitting tasks, requesting revisions and checking daily progress, replacing long email threads.
+- Kept webhook ingestion and queues stable during spikes so the UI stays fast, and added subscription and billing views fed by live payment webhooks.
+
+Lumos, San Francisco, CA - 05/2021 - 06/2024
+Senior Software Engineer
+- Built the self-service IAM experience in React and TypeScript, used by hundreds of thousands of employees across enterprise customers.
+- Built SaaS discovery end to end, from backend services to the UI where IT teams review every app in use.
+- Shipped just-in-time access: employees request access in a couple of clicks, a manager approves, and it expires on its own.
+- Built the request and approval screens, with approval chains, status tracking and notifications.
+- Set up the shared React component library and backend patterns the team relied on as it grew past 60 engineers.
+
+DataRobot, San Francisco, CA - 08/2018 - 05/2021
+Software Engineer
+- Led backend development of Location AI from day one, on the core team that built it from scratch.
+- Built Python services and spatial data pipelines that turn raw geographic data into input for automated ML.
+- Built the API layer and React views that let the web app request location features and display results on maps.
+- Worked with product and ML engineers to turn geospatial ideas into features customers could use.
+
+Zendesk, San Francisco, CA - 03/2016 - 08/2018
+Software Engineer
+- Re-engineered Zendesk Chat backend services in Node.js and WebSockets, so messages and agent status update instantly across millions of sessions.
+- Built in-browser calling for Zendesk Talk with WebRTC and Twilio, so agents could take calls without a desk phone and each call linked to the right ticket.
+- Worked on the JavaScript chat widget and agent dashboard that consumed those real-time services.
+- Designed REST APIs and JavaScript and mobile SDKs for app integrations.
+- Added Redis and Memcached caching, and helped containerize services with Docker for the move to AWS.
+
+Microsoft, Austin, TX - 08/2012 - 03/2016
+Software Development Engineer I
+- Wrote C/C++ in the SQL Server 2014 engine, mostly on query processing and multi-threaded bottlenecks.
+- Debugged memory issues with WinDbg, often from a single crash dump.
+- Built C#/.NET test automation tools to keep releases stable.
+
+EDUCATION
+The University of Texas at Austin, Austin, TX - Bachelor of Science, Computer Science, 2012
+
+SKILLS
+Frontend: React, Next.js, TypeScript, JavaScript (ES6+), Redux, React Query, Tailwind CSS, HTML5, CSS3, component libraries
+Node.js: Node.js, Express, NestJS, REST APIs, GraphQL, WebSockets, Socket.IO, webhooks, background jobs
+Real-time: WebSockets, WebRTC, Twilio, event-driven architecture
+Testing: Jest, React Testing Library, Playwright, integration testing
+Other languages: Python, SQL, C/C++, C#
+Databases: PostgreSQL, Prisma, Redis, Memcached, Microsoft SQL Server
+Cloud & DevOps: AWS, Docker, CI/CD, Vercel, Linux, Git
+AI: LLM integration (OpenAI, Anthropic), RAG, embeddings, semantic search, Vercel AI SDK

@@ -1,0 +1,56 @@
+Candidate: Tyler Saephan
+Label: full stack
+Role: Senior Full Stack Engineer (Python, React, AWS)
+PDF: Tyler_Saephan_Full_Stack.pdf
+---
+TYLER SAEPHAN
+SENIOR FULL STACK ENGINEER | PYTHON · REACT · AWS
++1-817-764-5808 | tylersaephan9558@gmail.com | Seattle, Washington | https://www.linkedin.com/in/tyler-s-4a9281140
+
+I've spent the last 8+ years building healthcare software end to end, from Python and Go services down to the React screens people actually click on. Most recently I helped ship a plain-English search tool that lets researchers query health records for 130M+ patients. I like owning a feature from the database to the UI, and I'm used to doing it under HIPAA.
+
+PROFESSIONAL EXPERIENCE
+
+Truveta, Bellevue, WA (Remote) - 05/2024 - Present
+Senior Full Stack Engineer
+- Helped build Truveta Intelligence, a tool that lets researchers ask questions in plain English and get answers from live EHR data on 130M+ patients in minutes.
+- Built the React/TypeScript screens for AI queries that can take a while to run, so users see progress and early results instead of a spinner.
+- Wired our language model (TLM) and multi-agent outputs into features people use every day.
+- Wrote the Python APIs that tie the front end to our query, model and data-governance services.
+- Pitched in on the pipelines that bring in billions of clinical notes.
+- Do a lot of code review and help newer engineers with React and API design.
+
+Tomorrow Health, New York, NY (Remote) - 06/2022 - 04/2024
+Senior Full Stack Engineer
+- Built web apps in Python and React/TypeScript that took manual steps out of ordering home-health equipment.
+- Hooked our platform up to major EHR systems using FHIR R4.
+- Kept old hospital databases and our new cloud platform in sync during a big migration, so ops teams never had to stop working.
+- Built an internal review tool so ops staff could quickly check what our fax-reading models pulled out.
+- Locked down our AWS setup for HIPAA, including encrypting patient data field by field.
+
+Twin Health, San Francisco, CA (Remote) - 03/2020 - 05/2022
+Full Stack Engineer II
+- Built features across the member app and the backend services behind it.
+- Wrote Java and Python APIs that took in data from glucose monitors and wearables.
+- Made the food, activity and glucose tracking screens easier to use.
+- Worked closely with product and clinical teams so health data stayed simple for members to understand.
+- Helped turn raw health data into personal tips members saw in the app.
+
+Uber Health, San Francisco, CA - 10/2017 - 02/2020
+Full Stack Engineer
+- Joined as a junior engineer on the team behind the Uber Health API and B2B Dashboard.
+- Built dashboard features that hospitals and clinics used to book rides for patients.
+- Worked on Go and Python services with FastAPI and PostgreSQL, and wrote a lot of tests.
+- Learned early how to handle patient data the right way under HIPAA.
+
+EDUCATION
+California Institute of Technology, Pasadena, CA - Bachelor of Science, Computer Science, 2017
+
+SKILLS
+Frontend: React, TypeScript, JavaScript (ES6+), HTML5, CSS3, Redux, React Query, Next.js, Tailwind CSS, Jest, React Testing Library
+Backend: Python, FastAPI, Flask, Django, Go, Java, REST APIs, GraphQL, microservices, WebSockets
+Databases: PostgreSQL, Redis, SQLAlchemy, database design, query optimization
+Cloud & DevOps: AWS (EC2, S3, RDS, Lambda, KMS, IAM), Docker, GitHub Actions, CI/CD
+Healthcare: FHIR R4, EHR integration, HL7, HIPAA compliance, PHI security, field-level encryption
+AI: LLM integration, LangChain, natural-language-to-query, NLP/OCR pipelines
+Practices: Agile/Scrum, code review, pytest, mentoring, technical design docs

@@ -1,0 +1,54 @@
+Candidate: Tyler Saephan
+Label: mobile
+Role: Senior Mobile Engineer (React Native, iOS Swift, Android Kotlin)
+PDF: Tyler_Saephan_Mobile.pdf
+---
+TYLER SAEPHAN
+SENIOR SOFTWARE ENGINEER | REACT NATIVE · iOS SWIFT · ANDROID KOTLIN · REACT
++1-817-764-5808 | tylersaephan9558@gmail.com | Seattle, Washington | https://www.linkedin.com/in/tyler-s-4a9281140
+
+Senior software engineer with 8+ years building healthcare apps at Truveta, Tomorrow Health, Twin Health and Uber Health. I build React Native apps with native Swift and Kotlin modules for wearables and health data, and I also own the React/TypeScript, Node.js and Python services behind them, all under HIPAA.
+
+PROFESSIONAL EXPERIENCE
+
+Truveta, Bellevue, WA (Remote) - 05/2024 - Present
+Senior Full Stack Engineer
+- Helped build Truveta Intelligence, a tool that lets researchers ask questions in plain English and get answers from live EHR data on 130M+ patients in minutes.
+- Built the React/TypeScript screens for AI queries that can take a while to run, so users see progress and early results instead of a spinner.
+- Wired our language model (TLM), RAG lookups and multi-agent outputs into features people use every day.
+- Wrote the Python APIs that tie the front end to our query, model and data-governance services.
+
+Tomorrow Health, New York, NY (Remote) - 06/2022 - 04/2024
+Senior Full Stack Engineer
+- Built a React Native app for field and delivery staff to check orders, capture signatures and photos, and work offline in patients' homes.
+- Built web apps in Python and React/TypeScript that took manual steps out of ordering home-health equipment.
+- Hooked our platform up to major EHR systems using FHIR R4.
+- Locked down our AWS setup and mobile builds for HIPAA, including field-level encryption and no patient data left in device storage.
+
+Twin Health, San Francisco, CA (Remote) - 03/2020 - 05/2022
+Full Stack Engineer II
+- Built features across the React Native member app and the backend services behind it.
+- Wrote Swift and Kotlin native modules that synced glucose monitor and wearable data through HealthKit, Google Fit and Bluetooth LE.
+- Made the food, activity and glucose tracking screens easier to use, including offline logging and push notification reminders.
+- Wrote Java and Python APIs that took in the steady stream of device readings from the app.
+- Helped turn raw health data into personal tips members saw in the app.
+
+Uber Health, San Francisco, CA - 10/2017 - 02/2020
+Full Stack Engineer
+- Joined as a junior engineer on the team behind the Uber Health API and B2B Dashboard.
+- Built dashboard features that hospitals and clinics used to book rides for patients.
+- Worked on Go and Python services with FastAPI and PostgreSQL, and wrote a lot of tests.
+- Learned early how to handle patient data the right way under HIPAA.
+
+EDUCATION
+California Institute of Technology, Pasadena, CA - Bachelor of Science, Computer Science, 2017
+
+SKILLS
+Mobile: React Native, Expo, iOS (Swift, SwiftUI), Android (Kotlin, Java), HealthKit, Google Fit, Bluetooth LE, push notifications, offline storage
+Mobile tooling: Xcode, Android Studio, Fastlane, TestFlight, Google Play Console, Detox, Jest
+Frontend: React, Next.js, TypeScript, JavaScript, Redux, React Query, Tailwind CSS
+Backend: Node.js, Python, FastAPI, Django, Go, Java, REST APIs, GraphQL, WebSockets
+Data: PostgreSQL, Redis, SQLite
+Cloud & DevOps: AWS (EC2, Lambda, RDS, S3, KMS, IAM), Docker, GitHub Actions
+AI: LLM integration (OpenAI, Anthropic), RAG, natural-language-to-query
+Healthcare: FHIR R4, EHR integration, HIPAA, PHI security, field-level encryption

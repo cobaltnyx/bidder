@@ -1,0 +1,61 @@
+Candidate: Benjamin Chen
+Label: shopify
+Role: Senior Shopify Engineer (Shopify Apps, Liquid, Polaris, Remix)
+PDF: Benjamin_Chen_Shopify.pdf
+---
+BENJAMIN CHEN
+SENIOR SOFTWARE ENGINEER | SHOPIFY APPS · LIQUID · POLARIS · REMIX · REACT
+(817) 764-5808 | benjaminchen9128@gmail.com | Carson City, NV | https://www.linkedin.com/in/benjamin-c-27258a248/
+
+Senior software engineer with 14 years of experience at Awesomic, Lumos, DataRobot, Zendesk and Microsoft. I build embedded Shopify apps with Remix, Polaris and the Admin GraphQL API, plus theme work in Liquid, and I'm careful with the webhook, billing and OAuth plumbing that keeps them reliable. Underneath that is a full-stack background in React/TypeScript, Node.js and Python.
+
+PROFESSIONAL EXPERIENCE
+
+Awesomic, San Francisco, CA - 07/2024 - Present
+Senior Software Engineer
+- Built an embedded Shopify app with Remix, React and Polaris so e-commerce clients can request store work and see matched developers and designers from Shopify admin.
+- Used the Admin GraphQL API and app proxies to pull store context into requests, and built theme app extensions in Liquid for storefront changes.
+- Kept Shopify and payment webhook ingestion stable during spikes with HMAC verification, idempotency keys, retries and a dead-letter queue.
+- Built the matching flow end to end, from semantic search and LLM-extracted request fields to the screen showing matched talent, usually within 24 hours.
+- Built the Slack app and the React/TypeScript client dashboard for submitting tasks, requesting revisions and checking daily progress.
+
+Lumos, San Francisco, CA - 05/2021 - 06/2024
+Senior Software Engineer
+- Built SaaS discovery end to end, from backend services to the UI where IT teams review every app in use.
+- Built the Shopify connector for discovery, using the Admin GraphQL API to pull staff accounts and permissions into one view of who has access to what.
+- Shipped just-in-time access: employees request access in a couple of clicks, a manager approves, and it expires on its own.
+- Built the React request and approval screens, with approval chains, status tracking and notifications.
+- Set up shared components and backend patterns the team relied on as it grew past 60 engineers.
+
+DataRobot, San Francisco, CA - 08/2018 - 05/2021
+Software Engineer
+- Led backend development of Location AI from day one, on the core team that built it from scratch.
+- Built Python services and spatial data pipelines that turn raw geographic data into input for automated ML.
+- Designed APIs that connected location features to AutoML for logistics, insurance and retail customers.
+- Sped up the slowest spatial operations, mostly large joins and distance calculations, so enterprise datasets stopped timing out.
+
+Zendesk, San Francisco, CA - 03/2016 - 08/2018
+Software Engineer
+- Worked on the Zendesk Chat integration for Shopify stores, so merchants could add live chat to their storefront and see order context next to each conversation.
+- Re-engineered Zendesk Chat backend services in Node.js and WebSockets, so messages and agent status update instantly across millions of sessions.
+- Built in-browser calling for Zendesk Talk with WebRTC and Twilio, with each call linked to the right ticket.
+- Designed REST APIs and SDKs for mobile and web integrations, and helped containerize services with Docker for the move to AWS.
+
+Microsoft, Austin, TX - 08/2012 - 03/2016
+Software Development Engineer I
+- Wrote C/C++ in the SQL Server 2014 engine, mostly on query processing and multi-threaded bottlenecks.
+- Debugged memory issues with WinDbg, often from a single crash dump.
+- Built C#/.NET test automation tools to keep releases stable.
+
+EDUCATION
+The University of Texas at Austin, Austin, TX - Bachelor of Science, Computer Science, 2012
+
+SKILLS
+Shopify: Shopify app development, Remix, Polaris, App Bridge, Admin GraphQL API, Storefront API, Liquid, theme app extensions, Shopify CLI, webhooks, Billing API
+Frontend: React, Next.js, TypeScript, JavaScript, HTML5, CSS3
+Backend: Node.js, Python, REST APIs, GraphQL, WebSockets, webhooks, background jobs
+Databases: PostgreSQL, Prisma, Redis, Memcached
+Cloud & DevOps: AWS, Docker, CI/CD, Linux, Git
+AI: LLM integration (OpenAI, Anthropic), RAG, embeddings, semantic search
+Integrations: Slack API, Twilio, payment webhooks, third-party SaaS APIs
+Security: OAuth 2.0, HMAC webhook verification, RBAC, multi-tenant isolation

@@ -1,0 +1,55 @@
+Candidate: Namanh Nguyen
+Label: devops
+Role: Senior DevOps / Platform Engineer (AWS, Kubernetes, Terraform, Datadog, Grafana)
+PDF: Namanh_Nguyen_DevOps.pdf
+---
+NAMANH NGUYEN
+SENIOR DEVOPS / PLATFORM ENGINEER | AWS · KUBERNETES · TERRAFORM · OBSERVABILITY
+(817) 764-5808 | namanhnguyen93124@gmail.com | Pelham, AL | https://www.linkedin.com/in/namanh-nguyen-15756a27/
+
+Senior software engineer with 11+ years at Zocks, Ramp, Stripe and PayPal, with a strong focus on infrastructure, reliability and observability for payment and AI systems. I build the cloud, CI/CD and monitoring that keep services at 99.99% uptime, and because I come from full-stack development (React, TypeScript, Node.js, Python) I build platforms developers actually like using.
+
+PROFESSIONAL EXPERIENCE
+
+Zocks | AI for Advisors, San Francisco, CA (Remote) - 02/2024 - Present
+Senior Software Engineer
+- Set up the message queues, workers and APIs that sync AI data into enterprise CRMs like Salesforce, running on AWS ECS/EKS with infrastructure in Terraform.
+- Built Datadog dashboards, monitors and APM tracing for the AI document pipeline, tracking latency, error rates and model costs per request.
+- Built GitHub Actions CI/CD with preview environments and automated rollbacks.
+- Engineered the backend pipeline that uses multi-modal AI to read tax forms and financial documents in under a minute.
+- Built our Model Context Protocol (MCP) server so external AI models can securely query structured client data.
+
+Ramp, New York, NY (Remote) - 11/2021 - 07/2023
+Senior Software Engineer, Bill Pay
+- Scaled payment infrastructure for ACH and checks as Bill Pay grew into a high-volume financial operations engine.
+- Set up Prometheus and Grafana dashboards and PagerDuty alerts for payment and sync jobs, so failures showed up before customers noticed.
+- Containerized services with Docker and moved them onto Kubernetes with Helm charts.
+- Built real-time sync integrations with NetSuite and QuickBooks, and owned the React/TypeScript approval workflow builder.
+
+Stripe, San Francisco, CA (Remote) - 06/2019 - 11/2021
+Software Engineer, Stripe Capital
+- Shipped safer architectural defaults and automated alerts across Capital's internal APIs, cutting incident rates and keeping 99.99% uptime.
+- Defined SLOs, runbooks and on-call practices for Capital services, and led blameless postmortems.
+- Built and scaled backend infrastructure that automates credit risk evaluation and real-time loan eligibility for thousands of merchants.
+- Optimized data ingestion pipelines for merchant processing histories, improving ML credit-limit models.
+- Helped build Stripe's async, documentation-heavy remote engineering culture as an early Remote Hub member.
+
+PayPal, San Jose, CA - 06/2015 - 05/2019
+Software Engineer I, II
+- Helped move merchant services from manual deploys to Jenkins CI/CD pipelines with automated tests.
+- Wrote Ansible and shell automation for environment setup and deployments.
+- Built Java and Node.js services and React UIs for merchant checkout features, and took part in on-call rotations.
+
+EDUCATION
+San José State University, San Jose, CA - Bachelor of Science, Computer Science, 2015
+
+SKILLS
+Cloud: AWS (EC2, ECS, EKS, Lambda, S3, RDS, VPC, IAM, CloudWatch), GCP, Azure basics
+Infrastructure as Code: Terraform, Helm, Ansible, CloudFormation, Pulumi
+Containers & CI/CD: Docker, Kubernetes, Argo CD, GitHub Actions, Jenkins, GitLab CI
+Observability: Datadog, Grafana, Prometheus, Loki, OpenTelemetry, ELK, Sentry, PagerDuty, SLOs
+Scripting & Backend: Python, Bash, Go, Node.js, TypeScript, REST APIs
+Frontend: React, Next.js, TypeScript
+Data: PostgreSQL, Redis, Kafka, SQS
+AI: LLM integration (OpenAI, Anthropic), RAG, MCP, LLM observability (Langfuse)
+Security: IAM least privilege, secrets management (Vault, AWS Secrets Manager), SOC 2 controls

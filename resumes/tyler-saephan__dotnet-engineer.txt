@@ -1,0 +1,54 @@
+Candidate: Tyler Saephan
+Label: dotnet
+Role: Senior .NET Engineer (C#, ASP.NET Core, React)
+PDF: Tyler_Saephan_DotNet.pdf
+---
+TYLER SAEPHAN
+SENIOR SOFTWARE ENGINEER | C# · .NET · ASP.NET CORE · REACT
++1-817-764-5808 | tylersaephan9558@gmail.com | Seattle, Washington | https://www.linkedin.com/in/tyler-s-4a9281140
+
+Senior software engineer with 8+ years building healthcare software at Truveta, Tomorrow Health, Twin Health and Uber Health. I build C#/.NET and ASP.NET Core APIs for EHR integrations and clinical data that has to stay HIPAA-safe, and I'm just as comfortable shipping the React/TypeScript, Node.js and Python pieces around them.
+
+PROFESSIONAL EXPERIENCE
+
+Truveta, Bellevue, WA (Remote) - 05/2024 - Present
+Senior Software Engineer
+- Helped build Truveta Intelligence, a tool that lets researchers ask questions in plain English and get answers from live EHR data on 130M+ patients in minutes.
+- Built ASP.NET Core APIs that tie the front end to our query, language model (TLM) and data-governance services, alongside our Python services.
+- Wrote the checks that validate AI-generated queries and RAG lookups before they touch real data.
+- Built React/TypeScript screens for long-running AI queries so users see progress and early results instead of a spinner.
+- Pitched in on the pipelines that bring in billions of clinical notes.
+
+Tomorrow Health, New York, NY (Remote) - 06/2022 - 04/2024
+Senior Software Engineer
+- Built C#/.NET integration services that connected our platform to major EHR systems over FHIR R4 using the Firely .NET SDK, with retries and validation for unreliable partner APIs.
+- Wrote Entity Framework Core and SQL Server sync jobs that kept old hospital databases and our new PostgreSQL cloud platform in step during a big migration.
+- Built web apps in Python and React/TypeScript that took manual steps out of ordering home-health equipment.
+- Built an internal review tool so ops staff could quickly check what our fax-reading models pulled out.
+- Locked down our AWS setup for HIPAA, including field-level encryption of patient data.
+
+Twin Health, San Francisco, CA (Remote) - 03/2020 - 05/2022
+Full Stack Engineer II
+- Wrote Java and Python APIs that took in data from glucose monitors and wearables.
+- Built features across the member app and the backend services behind it.
+- Handled late readings, duplicates and out-of-order timestamps in device data.
+- Made the food, activity and glucose tracking screens easier to use.
+
+Uber Health, San Francisco, CA - 10/2017 - 02/2020
+Full Stack Engineer
+- Joined as a junior engineer on the team behind the Uber Health API and B2B Dashboard.
+- Built dashboard features that hospitals and clinics used to book rides for patients.
+- Worked on Go and Python services with FastAPI and PostgreSQL, and wrote a lot of tests.
+- Learned early how to handle patient data the right way under HIPAA.
+
+EDUCATION
+California Institute of Technology, Pasadena, CA - Bachelor of Science, Computer Science, 2017
+
+SKILLS
+.NET: C#, .NET 8, ASP.NET Core Web API, Entity Framework Core, LINQ, xUnit, NUnit, Firely .NET SDK
+Frontend: React, Next.js, TypeScript, JavaScript, Redux, React Query, Tailwind CSS
+Other backend: Python, FastAPI, Django, Node.js, Go, Java, REST APIs, GraphQL, microservices
+Data: PostgreSQL, SQL Server, Redis, Kafka, query optimization
+Cloud & DevOps: AWS (ECS, Lambda, RDS, S3, KMS, IAM), Azure, Docker, GitHub Actions, Terraform
+AI: LLM integration (OpenAI, Azure OpenAI, Anthropic), RAG, natural-language-to-query, NLP/OCR pipelines
+Healthcare: FHIR R4, EHR integration, HL7, HIPAA, PHI security, field-level encryption

@@ -1,0 +1,366 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { z } from "zod";
+import { loadResumes, type Resume } from "./resumes";
+import { scoreResume, type Keyword } from "./ats";
+import type { HiringContact } from "./contact";
+import type { AlreadyApplied } from "./jobLog";
+import type { CompanySize } from "./companySize";
+import type { EmailDomain } from "./emailDomain";
+import { WORKPLACE_RULES } from "./prescreen";
+import type { SalaryInfo } from "./salary";
+const MODEL = "claude-opus-5-5";
+export const MAX_EMAIL_WORDS = 110;
+/** Below this estimated ATS score the app recommends skipping the job and doesn't save it. */
+export const MIN_ATS_SCORE = 80;
+/** Skip jobs that require office days (hybrid or onsite). Set false to allow them. */
+export const SKIP_NON_REMOTE = true;
+
+export const INDUSTRY_CATEGORIES = [
+  "healthcare", "fintech", "insurance", "ecommerce/retail", "marketing/adtech", "education", "hr/recruiting",
+  "real estate/proptech", "logistics/supply chain", "energy/climate", "government/defense", "media/entertainment",
+  "gaming", "security", "developer tools/infrastructure", "ai/data platform", "b2b saas (general)", "other",
+] as const;
+
+/**
+ * Safety net on top of the prompt rule: if a same-industry candidate's best resume scores within
+ * this many points of a winner from a different industry, the same-industry resume wins.
+ */
+const INDUSTRY_SWITCH_MARGIN = 7;
+
+const AnalysisSchema = z.object({
+  job: z.object({
+    title: z.string().describe("Job title as written in the posting"),
+    company: z.string().describe("Company name, or empty string if not stated"),
+    techStack: z
+      .array(z.string())
+      .describe("The 3-5 most important technologies of the role, most central first, e.g. ['Python', 'React', 'AWS']"),
+    industry: z.string().describe("The company's business, in plain words, e.g. 'Elder care / aging-in-place platform', 'Fintech payments'"),
+    industryCategory: z
+      .enum(INDUSTRY_CATEGORIES)
+      .describe("The company's industry category, using the definitions in the instructions"),
+    workplace: z
+      .enum(["remote", "hybrid", "onsite", "unknown"])
+      .describe(
+        "For a candidate far from any office, per the workplace rules: remote (incl. remote allowed outside an office area, occasional events/travel); hybrid = regular office days for everyone; onsite = in office",
+      ),
+    location: z.string().describe("Office location or remote region as stated, e.g. 'Remote (US)', 'San Francisco, CA', or empty string"),
+    workplaceNote: z.string().describe("Short quote or paraphrase of the posting's wording on remote/office work, or empty string"),
+    clearance: z
+      .enum(["required", "preferred", "none"])
+      .describe(
+        "Security clearance: required = must hold one, or must be able to obtain/maintain one (Secret, Top Secret, TS/SCI, Public Trust, DoD, polygraph...); preferred = only a plus / nice to have; none = not mentioned",
+      ),
+    clearanceNote: z.string().describe("Short quote of the posting's clearance wording, or empty string"),
+  }),
+  candidateIndustryFit: z
+    .array(
+      z.object({
+        candidate: z.string().describe("Candidate name exactly as in the resume library"),
+        employers: z.string().describe("The candidate's employers with each one's industry category, e.g. 'Truveta (healthcare), Uber Health (healthcare)'"),
+        match: z
+          .enum(["same", "related", "different"])
+          .describe("same = has worked at a company in the job's industryCategory; related = adjacent; different = none"),
+      }),
+    )
+    .describe("One entry per eligible candidate (not per resume), decided BEFORE scoring"),
+  keywords: z
+    .array(
+      z.object({
+        term: z.string().describe("Skill, tool or qualification exactly as an ATS would search for it"),
+        aliases: z.array(z.string()).describe("Alternate spellings, e.g. 'Postgres' for 'PostgreSQL'"),
+        importance: z.enum(["required", "preferred"]),
+      }),
+    )
+    .describe("15-30 hard-skill keywords from the job description"),
+  // Plain list + plain strings (no per-id keys, no enum): with 40+ resumes, per-id schemas make the
+  // structured-output grammar too large and the API rejects the request.
+  atsScores: z
+    .array(z.object({ id: z.string(), score: z.number() }))
+    .describe("Estimated ATS match score (0-100) for every eligible resume id, one entry each"),
+  bestResumeId: z.string().describe("Id of the single best resume, copied exactly from the eligible ids"),
+  bestAtsScore: z.number().describe("Estimated ATS score (0-100) of the best resume"),
+  industryNote: z.string().describe("One short sentence: which employer on the best resume matches (or doesn't match) the job's industry"),
+  email: z.object({
+    to: z.string().describe("Contact email from the posting, else empty string"),
+    subject: z.string(),
+    body: z.string(),
+  }),
+});
+
+export type Analysis = z.infer<typeof AnalysisSchema> & {
+  /** Industry fit of the chosen resume's candidate (from candidateIndustryFit). */
+  industryMatch: "same" | "related" | "different";
+};
+
+const STYLE_EXAMPLES = `<example>
+Subject: Application for Senior/Staff Platform Engineer, Health Plan Data – Tyler Saephan
+
+Hi Helm Health Team,
+
+I'm interested in the Senior/Staff Platform Engineer role. I have 8+ years of experience building healthcare backend systems and data pipelines using Python, Go, PostgreSQL, and AWS.
+
+At Truveta, I've worked on pipelines processing billions of clinical records and backend services supporting healthcare data access. Previously, at Tomorrow Health, I built FHIR integrations, database synchronization workflows, and HIPAA-compliant services.
+
+Helm's focus on accurate health plan data and reliable, scalable infrastructure is a great match for my background. I'd welcome the opportunity to discuss how I can contribute.
+
+Best,
+Tyler Saephan
+</example>
+
+<example>
+Subject: Senior Software Engineer Application – Benjamin Chen
+
+Hi Alpus Consulting Team,
+
+I'm interested in the Senior Software Engineer position. I bring 14+ years of experience building scalable backend systems, production APIs, and reliable software using Node.js, TypeScript, Python, and PostgreSQL.
+
+At Awesomic, I've developed event-driven services, third-party integrations, and resilient backend workflows. Previously, at Lumos and Zendesk, I worked on enterprise platforms, distributed systems, and performance improvements supporting large-scale applications.
+
+I enjoy writing clean, testable code and collaborating with teams to deliver practical solutions. I'd welcome the opportunity to contribute to your client projects.
+
+Best,
+Benjamin Chen
+</example>
+
+<example>
+Subject: Principal AI Engineer, AI Agents – Tyler Saephan
+
+Hi Joseph,
+
+I'm interested in the Principal AI Engineer role at Monarch AI. I've spent 8+ years building production software, with recent experience developing LLM-powered systems and multi-agent workflows.
+
+At Truveta, I built the core engine for Truveta Intelligence, which answers natural-language questions across EHR data covering 130M+ patients, and shipped multi-agent workflows that turn unstructured clinical notes into structured data, with clinician-labeled evaluations and strict data-access guardrails.
+
+I enjoy building AI systems that are reliable, measurable, and ready for real-world use. I'd welcome the opportunity to discuss the role.
+
+Best,
+Tyler Saephan
+</example>`;
+
+function buildSystemPrompt(resumes: Resume[]): string {
+  const library = resumes
+    .map(
+      (r) =>
+        `<resume id="${r.id}" candidate="${r.candidate}" label="${r.label}" role="${r.role}">\n${r.text}\n</resume>`,
+    )
+    .join("\n\n");
+
+  return `You help a job seeker apply to jobs. They have a library of resumes: several candidates, each with versions aimed at different roles (labels: ai, backend, data, devops, full stack, ml). For each job description you pick the ONE best resume from the whole library and write the application email.
+
+Steps:
+0. Read the job's industry (the company's business domain), its workplace rules and any security clearance requirement:
+${WORKPLACE_RULES}
+1. Extract the hard-skill keywords an ATS would screen on (languages, frameworks, tools, platforms, domains, certifications). Mark each required or preferred from the posting's wording, with aliases.
+1b. Industry, BEFORE any scoring. Set job.industryCategory with these definitions:
+   - healthcare = anything about health or care: hospitals, clinics, EHR, clinical data, digital health, telehealth, health insurance/payers, pharmacy, biotech, medical devices, mental health, health & wellness, fitness or nutrition for health, aging / elder care / senior living / aging in place / caregiving, home health, disability care. Judge by what the company does (mission, product, customers), not only by the role's wording.
+   - fintech = payments, banking, lending, investing, wealth, accounting/finance software, crypto. insurance = non-health insurance.
+   - Otherwise pick the closest category; "b2b saas (general)" only when nothing more specific fits.
+   Then fill candidateIndustryFit for EACH candidate: list their employers with each one's category, and mark "same" if any employer is in the job's category (a candidate who worked at Truveta, Tomorrow Health, Twin Health or Uber Health is healthcare). Be literal: payments or financial-advisor software is "different" from healthcare and aging, not "related".
+2. Rank every eligible resume. Weigh: how closely the resume's role matches the job title and day-to-day work; required skills shown with real experience; domain match (healthcare, AI, fintech...); seniority and years of experience. Prefer the candidate whose real background fits best, then that candidate's best-fitting version.
+3. Give each resume an estimated ATS match score (0-100), the way a recruiter's ATS would rate it against this posting. Calibration: near-perfect match on stack and domain 93-97; strong match with a few missing extras 85-92; decent match missing some required items 75-84; important requirements missing 60-74; wrong field below 60.
+   Industry match is part of the score, like a recruiter screening for domain experience. Check each resume's employers and projects against the job's industry:
+   - same industry (has worked in it): no penalty;
+   - related domain (e.g. health insurance vs. clinical data, payments vs. banking): minus 2-5 points;
+   - different industry: minus 5-10 points;
+   - if the posting REQUIRES experience in its industry (e.g. "must have healthcare experience", "fintech background required") and the resume has none: the score can't exceed 79.
+   Prefer a resume with the right industry over a slightly better tech-stack match in the wrong industry. When one candidate is "same" and another is not, the other candidate wins only if their resume scores at least ${INDUSTRY_SWITCH_MARGIN} points higher AFTER the penalty. Use candidateIndustryFit exactly as you set it.
+4. If the best resume's ATS score is below ${MIN_ATS_SCORE}, STOP: the user will skip this job. Set email.subject and email.body to empty strings (still fill email.to if the posting has one). Otherwise, write the email as the chosen candidate, in first person, in natural American English.
+   - Subject: "<Job Title> Application – <Candidate Name>" (use an en dash). Add the job ID if the posting gives one.
+   - Greeting: "Hi <First name>," if the posting names a contact, otherwise "Hi <Company> Team," (or "Hi Hiring Team," if no company is named).
+   - Body: UNDER ${MAX_EMAIL_WORDS} WORDS, not counting the greeting and sign-off. Three or four short paragraphs: (a) interest in the role plus years of experience and the core stack that matches the job; (b) one or two concrete, relevant achievements from the current and a previous employer; (c) why this company's focus fits, plus a short closing line like "I'd welcome the opportunity to connect."
+   - Years of experience: Tyler Saephan says "8+ years"; Benjamin Chen says "14+ years". For any other candidate, use what their resume states or the time since their first job.
+   - Sign-off: "Best," then the candidate's full name on the next line. Nothing else.
+   - Never invent experience, tools, employers, credentials or numbers that the chosen resume does not contain. Only name tools that appear in that resume.
+   - Plain, confident, friendly. No buzzword stacking, no em dashes in the body.
+
+Here are emails the user has approved before. Match their tone, structure and length:
+
+${STYLE_EXAMPLES}
+
+<resume_library>
+${library}
+</resume_library>`;
+}
+
+export type RankedResume = {
+  id: string;
+  candidate: string;
+  label: string;
+  role: string;
+  pdf: string;
+  atsScore: number | null;
+  keywordMatch: ReturnType<typeof scoreResume>;
+};
+
+export type AnalyzeResult = {
+  analysis: Analysis;
+  resumes: RankedResume[];
+  best: RankedResume;
+  savedTo?: string; // set by the API route after logging the job
+  contact?: HiringContact; // set by the API route when a company website was given
+  contactError?: string;
+  companySize?: CompanySize; // set by the API route: LinkedIn company size
+  emailDomain?: EmailDomain; // set by the API route: company email domain verified by DNS MX lookup
+  salary?: SalaryInfo; // set by the API route: posted pay, or researched market pay + what to ask for
+  salaryError?: string;
+  fromLinkedIn?: boolean; // JD came from LinkedIn: hiring manager researched regardless of company size
+  fromRocketship?: boolean; // JD came from Remote Rocketship: same rule as LinkedIn
+  contactSkippedLargeCompany?: boolean; // more than SMALL_COMPANY_MAX employees, so no contact search
+  contactSkipped?: boolean; // the job posting already had a contact email, so no search ran
+  skipRecommended?: boolean; // best ATS score below MIN_ATS_SCORE, or onsite/hybrid: not saved, no contact search
+  skipReasons?: string[]; // why skipping is recommended, shown to the user
+  alreadyApplied?: AlreadyApplied; // company already in data/jobs.json: not saved, no contact search
+  usage: { input: number; cachedInput: number; output: number };
+};
+
+export async function analyzeJob(
+  jobDescription: string,
+  candidates: string[] | null, // null or empty = every candidate
+  signal?: AbortSignal,
+): Promise<AnalyzeResult> {
+  const all = loadResumes();
+  if (all.length === 0) throw new Error("No resumes found in the /resumes folder.");
+
+  const eligible = candidates?.length ? all.filter((r) => candidates.includes(r.candidate)) : all;
+  if (eligible.length === 0) throw new Error(`No resumes found for ${candidates!.join(", ")}.`);
+  const multiCandidate = new Set(eligible.map((r) => r.candidate)).size > 1;
+
+  const client = new Anthropic();
+
+  const schema = AnalysisSchema;
+  // Normalize ids defensively (case, stray ".txt"), in case the model formats them differently.
+  const norm = (id: string) => id.trim().toLowerCase().replace(/\.txt$/, "");
+  const eligibleIds = new Set(eligible.map((r) => norm(r.id)));
+
+  // messages.create (not .parse): .parse throws on half-written JSON before we can see WHY the
+  // answer stopped (e.g. a safety refusal mid-answer). Check stop_reason first, then parse ourselves.
+  const request = () =>
+    client.messages.create({
+      model: MODEL,
+      max_tokens: 16000,
+      output_config: {
+        effort: "medium",
+        format: zodOutputFormat(schema),
+      },
+      // The resume library is identical on every request, so cache it.
+      system: [{ type: "text", text: buildSystemPrompt(all), cache_control: { type: "ephemeral" } }],
+      messages: [
+        {
+          role: "user",
+          content: `Eligible resume ids: ${eligible.map((r) => r.id).join(", ")}
+
+<job_description>
+${jobDescription}
+</job_description>`,
+        },
+      ],
+    }, { signal });
+
+  let response: Anthropic.Message | null = null;
+  let parsed: z.infer<typeof schema> | null = null;
+  for (let attempt = 1; attempt <= 2 && !parsed; attempt++) {
+    response = await request();
+    if (response.stop_reason === "refusal") {
+      console.warn("Analysis refused:", JSON.stringify((response as { stop_details?: unknown }).stop_details ?? null));
+      throw new Error(
+        "Claude's safety filter stopped this analysis partway. This can happen with jobs in sensitive science areas (for example biology or protein design). Skip this job or apply manually.",
+      );
+    }
+    if (response.stop_reason === "max_tokens") {
+      throw new Error("The model's answer was too long and got cut off. Please try again.");
+    }
+    const text = response.content
+      .filter((b): b is Anthropic.TextBlock => b.type === "text")
+      .map((b) => b.text)
+      .join("");
+    try {
+      const candidateParse = schema.parse(JSON.parse(text));
+      // The best id must be a real eligible resume (no enum in the schema, so check it here).
+      if (!eligibleIds.has(norm(candidateParse.bestResumeId))) {
+        throw new Error(`Unknown bestResumeId "${candidateParse.bestResumeId}"`);
+      }
+      parsed = candidateParse;
+    } catch (parseErr) {
+      console.warn(`Analysis attempt ${attempt}: malformed output (stop_reason=${response.stop_reason}).`, parseErr);
+    }
+  }
+  if (!response || !parsed) throw new Error("The model's answer was malformed twice. Please try again.");
+
+  const analysis: Analysis = { ...parsed, industryMatch: "different" }; // industryMatch set below
+  analysis.job.techStack = analysis.job.techStack.slice(0, 5);
+  const keywords: Keyword[] = analysis.keywords;
+  const byId = new Map(
+    analysis.atsScores
+      .filter((s) => typeof s.score === "number" && Number.isFinite(s.score))
+      .map((s) => [norm(s.id), s.score]),
+  );
+  // The best resume's score is its own required field, so it is never blank.
+  if (Number.isFinite(analysis.bestAtsScore)) byId.set(norm(analysis.bestResumeId), analysis.bestAtsScore);
+  const unmatched = eligible.filter((r) => !byId.has(norm(r.id)));
+  if (unmatched.length > 0) {
+    console.warn(
+      `ATS scores missing for ${unmatched.map((r) => r.id).join(", ")}. Returned:`,
+      analysis.atsScores,
+    );
+  }
+
+  const resumes: RankedResume[] = eligible
+    .map((r) => {
+      const score = byId.get(norm(r.id));
+      return {
+        id: r.id,
+        candidate: r.candidate,
+        label: r.label,
+        role: r.role,
+        pdf: r.pdf,
+        atsScore: score !== undefined ? Math.max(0, Math.min(100, Math.round(score))) : null,
+        keywordMatch: scoreResume(r.text, keywords),
+      };
+    })
+    .sort((a, b) => (b.atsScore ?? -1) - (a.atsScore ?? -1) || b.keywordMatch.score - a.keywordMatch.score);
+
+  let best = resumes.find((r) => norm(r.id) === norm(analysis.bestResumeId)) ?? resumes[0];
+
+  // Industry fit per candidate (decided by the model before scoring).
+  const fitOf = (c: string) =>
+    analysis.candidateIndustryFit.find((f) => f.candidate.trim().toLowerCase() === c.trim().toLowerCase())?.match ?? "different";
+
+  // Safety net: the model sometimes still picks a different-industry resume over a close same-industry one.
+  // If a "same" candidate's top resume is within INDUSTRY_SWITCH_MARGIN points, switch to it and
+  // rewrite the email as that candidate (scores from this run are kept).
+  if (multiCandidate && fitOf(best.candidate) !== "same" && best.atsScore !== null) {
+    const sameTop = resumes.find((r) => r.atsScore !== null && fitOf(r.candidate) === "same");
+    if (sameTop && sameTop.atsScore! >= best.atsScore - INDUSTRY_SWITCH_MARGIN) {
+      console.log(
+        `Industry switch: ${best.id} (${best.atsScore}, ${fitOf(best.candidate)}) -> ${sameTop.candidate} (${sameTop.atsScore}, same industry: ${analysis.job.industryCategory})`,
+      );
+      const redo = await analyzeJob(jobDescription, [sameTop.candidate], signal);
+      const redoBest = resumes.find((r) => r.id === redo.best.id) ?? sameTop;
+      // Keep the redo's score for its chosen resume (it was judged on its own), never lower than this run's.
+      redoBest.atsScore = Math.max(redoBest.atsScore ?? 0, redo.best.atsScore ?? 0);
+      best = redoBest;
+      analysis.bestResumeId = redoBest.id;
+      analysis.bestAtsScore = redoBest.atsScore;
+      analysis.email = redo.analysis.email;
+      analysis.industryNote = redo.analysis.industryNote;
+      resumes.sort((a, b) => (b.atsScore ?? -1) - (a.atsScore ?? -1) || b.keywordMatch.score - a.keywordMatch.score);
+    }
+  }
+  analysis.industryMatch = fitOf(best.candidate);
+
+  return {
+    analysis,
+    resumes,
+    best,
+    usage: {
+      input: response.usage.input_tokens,
+      cachedInput: response.usage.cache_read_input_tokens ?? 0,
+      output: response.usage.output_tokens,
+    },
+  };
+}
+
+export function listCandidates(): string[] {
+  return [...new Set(loadResumes().map((r) => r.candidate))];
+}

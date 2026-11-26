@@ -1,0 +1,69 @@
+Candidate: Benjamin Chen
+Label: backend
+Role: Backend Engineer (Node.js/TypeScript, Python, C/C++)
+PDF: Benjamin_Chen_Backend.pdf
+---
+BENJAMIN CHEN
+BACKEND ENGINEER | NODE.JS/TYPESCRIPT · PYTHON · C/C++
+(817) 764-5808 | benjaminchen9128@gmail.com | Carson City, NV | https://www.linkedin.com/in/benjamin-c-27258a248/
+
+Backend engineer with 14 years at Awesomic, Lumos, DataRobot, Zendesk and Microsoft. I design and scale APIs, event-driven systems and data stores in Node.js/TypeScript and Python, from talent matching and identity governance to geospatial ML and real-time chat, and I started my career in C/C++ inside the SQL Server engine.
+
+PROFESSIONAL EXPERIENCE
+
+Awesomic, San Francisco, CA - 07/2024 - Present
+Senior Software Engineer
+I design and scale the backend behind Awesomic's talent marketplace and subscription platform.
+- Built the matching engine backend in Node.js, TypeScript and Python on PostgreSQL. It matches fast-growing businesses with vetted developers and designers in under 24 hours.
+- Designed the event-driven architecture behind our Slack app.
+- Rebuilt webhook ingestion with idempotency keys, retries and a dead-letter queue, so payment spikes stopped turning into incidents.
+- Locked down multi-tenant access in PostgreSQL so one client's data can't reach another client.
+- Tuned async job queues (concurrency, backoff, priority lanes) so background jobs don't slow down the API.
+- Built enterprise tool integrations on a shared pattern for auth, rate limits and errors, so each new one ships in days instead of weeks.
+
+Lumos, San Francisco, CA - 05/2021 - 06/2024
+Senior Software Engineer
+Early senior engineer who helped build the Autonomous Identity Platform from stealth to hyper-growth.
+- Built the core SaaS discovery services, which pull apps, accounts and permissions from third-party systems into one view of who has access to what.
+- Designed the workflow engine for access requests, covering approvals, escalations and provisioning.
+- Built just-in-time access from scratch: time-limited grants that expire automatically and leave a clean audit trail.
+- Shipped lightweight PAM features for high-risk accounts.
+- Worked with the founders on architecture and dev workflows as engineering grew from a handful of people to 60+.
+
+DataRobot, San Francisco, CA - 08/2018 - 05/2021
+Software Engineer
+Senior engineer on the core team that built Location AI, DataRobot's geospatial ML product.
+- Led backend development of Location AI from day one.
+- Built Python services and spatial data pipelines that turn raw geographic data into input for automated ML.
+- Sped up the slowest spatial operations, mostly large joins and distance calculations, so enterprise datasets stopped timing out.
+- Designed APIs that connected location features to AutoML for logistics, insurance and retail customers.
+
+Zendesk, San Francisco, CA - 03/2016 - 08/2018
+Software Engineer
+Backend engineer modernizing core infrastructure for Zendesk Chat and Zendesk Talk.
+- Re-engineered Zendesk Chat backend services in Node.js and WebSockets, keeping state in sync with very low latency across millions of web sessions.
+- Built the Zendesk Talk voice backend on Twilio, including call routing, ticket mapping and secure recording storage.
+- Added Redis and Memcached caching layers.
+- Designed REST APIs and SDKs for mobile, and helped containerize services with Docker for the move to AWS.
+
+Microsoft, Austin, TX - 08/2012 - 03/2016
+Software Development Engineer I
+Engineer on the Austin data platform team that built SQL Server 2014.
+- Wrote C/C++ in the SQL Server 2014 engine, focusing on query processing and multi-threaded bottlenecks.
+- Tracked down memory corruption and OS kernel issues with WinDbg, often from a single crash dump.
+- Contributed to the early architecture of SQL Server 2016 and built C#/.NET test automation that ran before every release.
+
+EDUCATION
+
+The University of Texas at Austin, Austin, TX - Bachelor of Science, Computer Science, 2012
+
+SKILLS
+
+Languages: TypeScript, JavaScript (Node.js), Python, C, C++, C#, SQL, Bash
+Backend and APIs: REST API design, WebSockets, webhooks, SDK design, event-driven architecture, microservices, async queues
+Databases and caching: PostgreSQL, Microsoft SQL Server, Redis, Memcached, schema design, query tuning, indexing
+Distributed systems: idempotency, retries and backoff, dead-letter queues, concurrency, horizontal scaling
+Security and identity: multi-tenant isolation, IAM, RBAC, JIT access, PAM, OAuth 2.0, SAML, audit logging
+Cloud and DevOps: AWS, Docker, CI/CD, Linux, Git
+Integrations: Slack API, Twilio, WebRTC, third-party SaaS APIs
+Debugging and performance: WinDbg, profiling, crash-dump analysis, load testing, benchmarking

@@ -1,0 +1,54 @@
+Candidate: Namanh Nguyen
+Label: full stack
+Role: Senior Full Stack Engineer (React, TypeScript, Node.js, Python)
+PDF: Namanh_Nguyen_Full_Stack.pdf
+---
+NAMANH NGUYEN
+SENIOR FULL STACK ENGINEER | REACT · TYPESCRIPT · NODE.JS · PYTHON
+(817) 764-5808 | namanhnguyen93124@gmail.com | Pelham, AL | https://www.linkedin.com/in/namanh-nguyen-15756a27/
+
+Senior software engineer with 11+ years building fintech products at Zocks, Ramp, Stripe and PayPal. I own features end to end, from PostgreSQL schemas and Node.js/Python APIs to the React and Next.js screens customers use every day. Lately much of that work has involved AI: document extraction, LLM features and the MCP server that lets outside AI models query our data safely.
+
+PROFESSIONAL EXPERIENCE
+
+Zocks | AI for Advisors, San Francisco, CA (Remote) - 02/2024 - Present
+Senior Software Engineer
+- Designed and built the main Next.js/React dashboards advisors use daily, with real-time updates streamed over WebSockets.
+- Built visual verification tools so users can check AI-extracted values side by side with the source document before saving.
+- Engineered the Node.js/TypeScript and Python backend pipeline that uses multi-modal AI to read tax forms and financial documents in under a minute.
+- Built our Model Context Protocol (MCP) server so external AI models can securely query structured client data.
+- Set up the message queues and REST APIs that sync AI-generated data into enterprise CRMs like Salesforce.
+
+Ramp, New York, NY (Remote) - 11/2021 - 07/2023
+Senior Software Engineer, Bill Pay
+- Joined the Bill Pay team right after public launch and owned full-stack features as it scaled from early adoption to a high-volume payments product.
+- Owned the React/TypeScript frontend for the dynamic approval workflow builder, making complex payment routing easy for finance teams.
+- Built the invoice ingestion pipeline in Python using OCR and NLP to pull data out of PDFs, plus ML logic to auto-categorize accounting codes.
+- Designed document matching and fraud detection services and scaled payment infrastructure for ACH and checks.
+- Built real-time two-way sync integrations with NetSuite and QuickBooks.
+
+Stripe, San Francisco, CA (Remote) - 06/2019 - 11/2021
+Software Engineer, Stripe Capital
+- Early engineer in Stripe's Remote Engineering Hub, working on backend infrastructure, data pipelines and payouts for Stripe Capital.
+- Built and scaled services that automate credit risk evaluation and real-time loan eligibility for thousands of merchants.
+- Integrated banking APIs and payout rails for compliant, low-latency cash distribution and automated loan repayments.
+- Built internal React dashboards for the Capital operations team to review offers and repayments.
+- Added safer defaults and automated alerts across Capital's internal APIs, cutting incidents and keeping 99.99% uptime.
+
+PayPal, San Jose, CA - 06/2015 - 05/2019
+Software Engineer I, II
+- Started as a new grad and grew to Software Engineer II building merchant-facing payment features.
+- Built Node.js and Java services and React UIs for checkout and merchant account management.
+- Worked on REST APIs used by merchants and partners, with a focus on reliability, testing and clear docs.
+- Took part in on-call rotations and learned how to ship safely in a high-volume payments environment.
+
+EDUCATION
+San José State University, San Jose, CA - Bachelor of Science, Computer Science, 2015
+
+SKILLS
+Frontend: React, Next.js, TypeScript, JavaScript (ES6+), Redux, React Query, Tailwind CSS, HTML5, CSS3, Jest, React Testing Library, Playwright
+Backend: Node.js, Express, NestJS, Python, FastAPI, Django, Java, REST APIs, GraphQL, WebSockets, microservices
+Data: PostgreSQL, MySQL, Redis, MongoDB, Prisma, SQLAlchemy, message queues (SQS, RabbitMQ, Kafka)
+Cloud & DevOps: AWS (Lambda, ECS, S3, RDS, SQS), Docker, Kubernetes, Terraform, GitHub Actions, CI/CD, Datadog
+AI: LLM integration (OpenAI, Anthropic), RAG, Model Context Protocol (MCP), OCR/NLP document extraction
+Fintech: payments, ACH, lending, accounting integrations (NetSuite, QuickBooks), Salesforce, fraud detection

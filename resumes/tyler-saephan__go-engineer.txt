@@ -1,0 +1,54 @@
+Candidate: Tyler Saephan
+Label: go
+Role: Senior Go Engineer (Golang, gRPC, Microservices, React)
+PDF: Tyler_Saephan_Go.pdf
+---
+TYLER SAEPHAN
+SENIOR SOFTWARE ENGINEER | GO · gRPC · MICROSERVICES · REACT
++1-817-764-5808 | tylersaephan9558@gmail.com | Seattle, Washington | https://www.linkedin.com/in/tyler-s-4a9281140
+
+Senior software engineer with 8+ years building healthcare systems at Truveta, Tomorrow Health, Twin Health and Uber Health. I write Go services that talk over gRPC and Protocol Buffers, built to stay up and keep patient data safe under HIPAA, and I can own the React/TypeScript, Node.js and Python parts of the product as well.
+
+PROFESSIONAL EXPERIENCE
+
+Truveta, Bellevue, WA (Remote) - 05/2024 - Present
+Senior Software Engineer
+- Helped build Truveta Intelligence, a tool that lets researchers ask questions in plain English and get answers from live EHR data on 130M+ patients in minutes.
+- Built Go workers for the pipelines that bring in billions of clinical notes, with retries, backpressure handling and cleaner recovery from partial failures.
+- Designed gRPC APIs that keep calls to our language model (TLM), RAG lookups, data access and governance checks separate so each one is easy to audit.
+- Wrote the layer that checks AI-generated queries before they ever touch real data.
+- Built React/TypeScript screens for long-running AI queries so users see progress and early results.
+
+Tomorrow Health, New York, NY (Remote) - 06/2022 - 04/2024
+Senior Software Engineer
+- Built Go services that connected our platform to major EHR systems over FHIR R4, with timeouts, retries and validation for partners whose APIs weren't always reliable.
+- Kept old hospital databases and our new cloud platform in sync during a big migration with PostgreSQL sync jobs.
+- Built web apps in Python and React/TypeScript that took manual steps out of ordering home-health equipment.
+- Locked down our AWS setup for HIPAA, including field-level encryption of patient data.
+
+Twin Health, San Francisco, CA (Remote) - 03/2020 - 05/2022
+Full Stack Engineer II
+- Wrote Java and Python APIs that took in a steady stream of readings from glucose monitors and wearables.
+- Built a Go ingestion service that deduplicated device readings and reordered late or out-of-order timestamps.
+- Built the backend for food, activity and glucose tracking and helped turn raw data into personal tips in the member app.
+- Kept a close eye on performance and on protecting health data.
+
+Uber Health, San Francisco, CA - 10/2017 - 02/2020
+Full Stack Engineer
+- Built Go services and gRPC endpoints behind the Uber Health API that hospitals and clinics used to book rides for patients.
+- Defined Protobuf contracts between ride-booking services so teams could change things without breaking each other.
+- Built FastAPI and PostgreSQL endpoints and React features for the B2B Dashboard.
+- Wrote a lot of Go and Python unit and integration tests, and learned to handle patient data under HIPAA.
+
+EDUCATION
+California Institute of Technology, Pasadena, CA - Bachelor of Science, Computer Science, 2017
+
+SKILLS
+Go: Golang, gRPC, Protocol Buffers, goroutines/channels, Gin, chi, sqlc, testify, pprof
+Architecture: microservices, distributed systems, event-driven design, idempotency, retries and backpressure
+Frontend: React, Next.js, TypeScript, JavaScript, Tailwind CSS
+Other backend: Python, FastAPI, Node.js, Java, REST APIs, GraphQL, WebSockets
+Data: PostgreSQL, Redis, Kafka, AWS SQS/SNS, DynamoDB
+Cloud & DevOps: AWS (ECS, Lambda, RDS, S3, KMS, IAM), Docker, Kubernetes, Terraform, GitHub Actions, Prometheus, Grafana, Datadog
+AI: LLM integration (OpenAI, Anthropic), RAG, natural-language-to-query, multi-agent systems
+Healthcare: FHIR R4, EHR integration, HIPAA, PHI security, field-level encryption

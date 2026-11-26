@@ -1,0 +1,55 @@
+Candidate: Tyler Saephan
+Label: ml
+Role: Machine Learning Engineer (NLP, Python, AWS)
+PDF: Tyler_Saephan_ML.pdf
+---
+TYLER SAEPHAN
+MACHINE LEARNING ENGINEER | NLP · PYTHON · AWS
++1-817-764-5808 | tylersaephan9558@gmail.com | Seattle, Washington | https://www.linkedin.com/in/tyler-s-4a9281140
+
+ML engineer who gets healthcare models out of notebooks and into production. I've trained NLP and OCR models for medical documents, worked with nonstop sensor data for personalization, and now work on clinical language models at scale. My backend background means the models I ship stay up and stay secure.
+
+PROFESSIONAL EXPERIENCE
+
+Truveta, Bellevue, WA (Remote) - 05/2024 - Present
+Senior Machine Learning Engineer
+- Helped upgrade our clinical language model (TLM) so it understands medical text better.
+- Shipped multi-agent systems that structure clinical notes about as accurately as a trained reviewer.
+- Scaled the pipelines that feed billions of clinical notes into training and inference.
+- Worked on the model side of Truveta Intelligence, which answers questions over EHR data for 130M+ patients.
+- Prepared and checked training data pulled from clinical notes.
+- Set up monitoring so we hear about accuracy drops before users do.
+
+Tomorrow Health, New York, NY (Remote) - 06/2022 - 04/2024
+Senior Machine Learning Engineer
+- Built and trained NLP and OCR models that read medical faxes, pulled out diagnoses and checked insurance rules.
+- Put models into production as Python services on HIPAA-compliant AWS.
+- Set up a feedback loop where corrections from ops staff became new training data.
+- Sent model results straight into EHR systems over FHIR R4.
+- Tried LangChain-based LLM extraction against our existing models in 2023.
+
+Twin Health, San Francisco, CA (Remote) - 03/2020 - 05/2022
+Data Engineer II
+- Turned glucose monitor and wearable data into personal insights for members.
+- Cleaned up and lined up high-frequency device data for modeling.
+- Helped build the app screens that showed food, activity and glucose tips.
+- Wrote Java and Python APIs for device data.
+- Kept sensitive health data reliable and secure.
+
+Uber Health, San Francisco, CA - 10/2017 - 02/2020
+Backend Engineer
+- Worked on Go and Python services with FastAPI and PostgreSQL.
+- Supported the Uber Health API and B2B Dashboard.
+- Wrote tests and learned to work carefully under HIPAA.
+
+EDUCATION
+California Institute of Technology, Pasadena, CA - Bachelor of Science, Computer Science, 2017
+
+SKILLS
+ML & NLP: NLP, OCR, document classification, information extraction, language models, model evaluation, human-in-the-loop labeling
+Frameworks: PyTorch, scikit-learn, Hugging Face Transformers, spaCy, AWS Textract, LangChain, pandas, NumPy
+MLOps: model serving, MLflow, SageMaker, Docker, model monitoring
+Data: PostgreSQL, SQL, data pipelines, time-series sensor data, feature engineering
+Languages: Python, Go, Java
+Cloud & security: AWS, HIPAA, field-level encryption
+Healthcare: EHR, FHIR R4, clinical notes

@@ -1,0 +1,62 @@
+Candidate: Benjamin Chen
+Label: mobile
+Role: Senior Mobile Engineer (React Native, iOS Swift, Android Kotlin)
+PDF: Benjamin_Chen_Mobile.pdf
+---
+BENJAMIN CHEN
+SENIOR SOFTWARE ENGINEER | REACT NATIVE · iOS SWIFT · ANDROID KOTLIN · TYPESCRIPT
+(817) 764-5808 | benjaminchen9128@gmail.com | Carson City, NV | https://www.linkedin.com/in/benjamin-c-27258a248/
+
+Senior software engineer with 14 years of experience at Awesomic, Lumos, DataRobot, Zendesk and Microsoft. I build React Native apps and the native iOS (Swift) and Android (Kotlin/Java) pieces they need, starting with the Zendesk Chat and Talk mobile SDKs. I also own the Node.js, Python and PostgreSQL backends those apps talk to.
+
+PROFESSIONAL EXPERIENCE
+
+Awesomic, San Francisco, CA - 07/2024 - Present
+Senior Software Engineer
+- Built the React Native client app for iOS and Android so clients can submit tasks, request revisions and check daily progress from their phone.
+- Added push notifications for new matches, revisions and progress updates, sharing the event-driven backend behind our Slack app.
+- Built the matching flow end to end, from semantic search and LLM-extracted request fields to the screen showing matched talent, usually within 24 hours.
+- Build Node.js/TypeScript APIs and PostgreSQL models shared by the web dashboard and the mobile app.
+- Kept webhook ingestion and queues stable during spikes so the apps stay fast.
+
+Lumos, San Francisco, CA - 05/2021 - 06/2024
+Senior Software Engineer
+- Built mobile approval flows in React Native so managers can approve just-in-time access requests from a push notification in a couple of taps.
+- Shipped just-in-time access: employees request access, a manager approves, and it expires on its own with a clean audit trail.
+- Built SaaS discovery end to end, from backend services to the UI where IT teams review every app in use.
+- Built the self-service IAM experience used by hundreds of thousands of employees across enterprise customers.
+- Set up shared components and backend patterns the team relied on as it grew past 60 engineers.
+
+DataRobot, San Francisco, CA - 08/2018 - 05/2021
+Software Engineer
+- Led backend development of Location AI from day one, on the core team that built it from scratch.
+- Built Python services and spatial data pipelines that turn raw geographic data into input for automated ML.
+- Built the API layer that let the web app request location features and display results.
+- Helped take Location AI from prototype to a feature in the DataRobot platform.
+
+Zendesk, San Francisco, CA - 03/2016 - 08/2018
+Software Engineer
+- Designed REST APIs and the mobile SDKs for Zendesk Chat and Talk, working in Swift and Objective-C on iOS and Kotlin and Java on Android, so customers could embed chat and calling in their apps.
+- Re-engineered Zendesk Chat backend services in Node.js and WebSockets, so messages and agent status update instantly across millions of sessions and mobile clients.
+- Built in-browser calling for Zendesk Talk with WebRTC and Twilio, with each call linked to the right ticket.
+- Handled mobile edge cases like reconnects on flaky networks and background push delivery for new messages.
+- Added Redis and Memcached caching, and helped containerize services with Docker for the move to AWS.
+
+Microsoft, Austin, TX - 08/2012 - 03/2016
+Software Development Engineer I
+- Wrote C/C++ in the SQL Server 2014 engine, mostly on query processing and multi-threaded bottlenecks.
+- Debugged memory issues with WinDbg, often from a single crash dump.
+- Built C#/.NET test automation tools to keep releases stable.
+
+EDUCATION
+The University of Texas at Austin, Austin, TX - Bachelor of Science, Computer Science, 2012
+
+SKILLS
+Mobile: React Native, Expo, iOS (Swift, SwiftUI, Objective-C), Android (Kotlin, Java, Jetpack Compose), push notifications (APNs, FCM)
+Mobile tooling: Xcode, Android Studio, Fastlane, App Store Connect, Google Play Console, Detox
+Frontend: React, Next.js, TypeScript, JavaScript, HTML5, CSS3
+Backend: Node.js, Python, REST APIs, GraphQL, WebSockets, webhooks, SDK design
+Real-time: WebSockets, WebRTC, Twilio, event-driven architecture
+Databases: PostgreSQL, Redis, Memcached, SQLite
+Cloud & DevOps: AWS, Docker, CI/CD, Linux, Git
+AI: LLM integration (OpenAI, Anthropic), RAG, embeddings, semantic search

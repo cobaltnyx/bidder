@@ -1,0 +1,57 @@
+Candidate: Michael Ramos
+Label: healthcare
+Role: Senior Software Engineer, Healthcare Tech (EHR Integration, Python, React, AI)
+PDF: Michael_Ramos_Healthcare.pdf
+---
+MICHAEL RAMOS
+SENIOR SOFTWARE ENGINEER | HEALTHCARE TECH · EHR INTEGRATION · PYTHON · REACT · AI
+(817) 764-5808 | michaelsoft712@gmail.com | Las Vegas, NV 89104 | https://www.linkedin.com/in/michael-r-a203271b5
+
+Senior software engineer with 10+ years in healthcare technology at Headway, Cardinal Health and AccentCare. I've built EHR and telehealth integrations, clinical tools, credentialing systems and LLM-powered automation, always with the privacy, security and uptime that patient data requires.
+
+PROFESSIONAL EXPERIENCE
+
+Headway, New York, NY (Remote) - 02/2023 - Present
+Senior AI Platform Engineer (Contract)
+- Built a consumer-grade automated insurance credentialing engine from the ground up (React, TypeScript, FastAPI), replacing a manual, months-long onboarding process.
+- Scaled the platform to validate data for 65,000+ mental health providers across 100+ health plans, processing millions of appointments.
+- Built Eddy, an internal cloud-based agent framework (Python, FastAPI, Claude, Gemini) that automated complex healthcare operations workflows.
+- Designed and enforced data-privacy guardrails protecting sensitive patient and provider data across the AI pipeline.
+- Orchestrated long-running workflows with Temporal and Apache Kafka.
+
+Cardinal Health, Fort Worth, TX (Remote) - 05/2020 - 01/2023
+Senior Full-Stack Engineer, Analytics
+- Built TotalVue Analytics from scratch, a real-time logistics platform (Angular, Java, Spring Boot) that gave healthcare networks visibility into supply chain bottlenecks and helped cut shipping costs by 15%.
+- Stood up ML pipelines for the Enterprise AI Center of Excellence, cutting model deployment time by 40%.
+- Migrated legacy data workflows to GCP and AWS, tripling processing speed and reducing downtime.
+- Tuned PostgreSQL/MySQL databases to handle 10M+ supply chain data points a day.
+- Mentored junior engineers on Angular/Java best practices and CI/CD, reducing post-release bugs by 25%.
+
+AccentCare, Dallas, TX - 08/2016 - 05/2020
+Software Engineer - Healthcare Systems Integration
+- Built secure RESTful APIs (Python, Flask) integrating third-party telehealth platforms with internal EHR systems.
+- Built internal web apps (React, Node.js, Express) that streamlined clinical workflows and patient care coordination.
+- Built dashboards (Angular, C#, .NET Core) that let administrators track patient risk stratification in real time.
+- Designed and optimized SQL Server/T-SQL databases handling sensitive patient and billing data.
+
+AccentCare, Dallas, TX - 11/2014 - 08/2016
+Software Engineer
+- Modernized legacy enterprise systems by rewriting core code in .NET/C#.
+- Built secure data pipelines syncing employee and financial data, including early Workday integrations.
+- Standardized team workflows around Git-based source control.
+
+AccentCare, Dallas, TX - 05/2014 - 11/2014
+Software Engineering Intern
+- Built and maintained internal tools that helped clinicians manage patient care plans.
+- Wrote efficient SQL Server queries to keep patient records loading quickly and securely.
+
+EDUCATION
+The University of Texas at Austin, Austin, TX - Bachelor of Science, Computer Science, 2014
+
+SKILLS
+Healthcare: EHR integration, telehealth, insurance credentialing, provider data, patient risk stratification, HIPAA, PHI security
+Backend: Python, FastAPI, Flask, Java, Spring Boot, Node.js, Express, C#, .NET Core, REST APIs
+Frontend: React, TypeScript, JavaScript, Angular
+Data: PostgreSQL, MySQL, SQL Server, T-SQL, Apache Kafka, Temporal
+Cloud & DevOps: AWS, GCP, Docker, CI/CD, Git
+AI: LLM integration (Anthropic Claude, Google Gemini), AI agents, ML pipelines, AI guardrails

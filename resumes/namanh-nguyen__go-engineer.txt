@@ -1,0 +1,54 @@
+Candidate: Namanh Nguyen
+Label: go
+Role: Senior Go Engineer (Golang, gRPC, Microservices, React)
+PDF: Namanh_Nguyen_Go.pdf
+---
+NAMANH NGUYEN
+SENIOR SOFTWARE ENGINEER | GO · gRPC · MICROSERVICES · REACT
+(817) 764-5808 | namanhnguyen93124@gmail.com | Pelham, AL | https://www.linkedin.com/in/namanh-nguyen-15756a27/
+
+Senior software engineer with 11+ years building payments and lending infrastructure at Zocks, Ramp, Stripe and PayPal. I write Go services that talk over gRPC and Protocol Buffers, built for low latency and high uptime, and I can own the React/TypeScript, Node.js and Python parts of the product as well.
+
+PROFESSIONAL EXPERIENCE
+
+Zocks | AI for Advisors, San Francisco, CA (Remote) - 02/2024 - Present
+Senior Software Engineer
+- Built Go workers and gRPC services that move AI-extracted client data through our message queues and into enterprise CRMs like Salesforce.
+- Engineered the backend pipeline that uses multi-modal AI to read tax forms and financial documents in under a minute.
+- Built our Model Context Protocol (MCP) server so external AI models can securely query structured client data.
+- Built Next.js/React dashboards with real-time WebSocket streaming and visual verification tools.
+
+Ramp, New York, NY (Remote) - 11/2021 - 07/2023
+Senior Software Engineer, Bill Pay
+- Scaled payment infrastructure for ACH and checks, including Go services for payment status tracking and bank file processing.
+- Designed document matching and fraud detection engines.
+- Built real-time sync integrations with NetSuite and QuickBooks.
+- Built the invoice ingestion pipeline using OCR and NLP, and ML logic to auto-categorize accounting codes.
+- Owned the React/TypeScript frontend for the dynamic approval workflow builder.
+
+Stripe, San Francisco, CA (Remote) - 06/2019 - 11/2021
+Software Engineer, Stripe Capital
+- Built and scaled Go and gRPC backend services that automate credit risk evaluation and real-time loan eligibility for thousands of merchants.
+- Defined Protobuf contracts between Capital services so teams could change things without breaking each other.
+- Integrated banking APIs and payout rails for compliant, low-latency cash distribution and automated loan repayments.
+- Optimized data ingestion pipelines for merchant processing histories, improving ML credit-limit models.
+- Added safer defaults, timeouts and automated alerts across Capital's internal APIs, keeping 99.99% uptime.
+
+PayPal, San Jose, CA - 06/2015 - 05/2019
+Software Engineer I, II
+- Built Java and Node.js services and React UIs for merchant checkout and account management.
+- Wrote early Go tooling for internal service health checks and load testing.
+- Grew from new grad to Software Engineer II in a high-volume payments environment.
+
+EDUCATION
+San José State University, San Jose, CA - Bachelor of Science, Computer Science, 2015
+
+SKILLS
+Go: Golang, gRPC, Protocol Buffers, goroutines/channels, Gin, Echo, sqlc, GORM, testify, pprof
+Architecture: microservices, distributed systems, event-driven design, idempotency, rate limiting
+Frontend: React, Next.js, TypeScript, JavaScript, Tailwind CSS
+Other backend: Node.js, Python, FastAPI, Java, REST APIs, GraphQL, WebSockets
+Data: PostgreSQL, Redis, Kafka, NATS, SQS
+Cloud & DevOps: AWS, GCP, Docker, Kubernetes, Helm, Terraform, GitHub Actions, Prometheus, Grafana, Datadog
+AI: LLM integration (OpenAI, Anthropic), RAG, MCP, OCR/NLP document extraction
+Fintech: payments, ACH, lending, NetSuite, QuickBooks, Salesforce

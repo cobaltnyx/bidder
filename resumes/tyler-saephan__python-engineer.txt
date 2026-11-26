@@ -1,0 +1,54 @@
+Candidate: Tyler Saephan
+Label: python
+Role: Senior Python Engineer (Django, FastAPI, React)
+PDF: Tyler_Saephan_Python.pdf
+---
+TYLER SAEPHAN
+SENIOR SOFTWARE ENGINEER | PYTHON · DJANGO · FASTAPI · REACT
++1-817-764-5808 | tylersaephan9558@gmail.com | Seattle, Washington | https://www.linkedin.com/in/tyler-s-4a9281140
+
+Senior software engineer with 8+ years building healthcare products at Truveta, Tomorrow Health, Twin Health and Uber Health. Python is my main language: I build Django and FastAPI services on PostgreSQL that handle patient data under HIPAA, and I own the React/TypeScript and Node.js pieces that sit on top of them.
+
+PROFESSIONAL EXPERIENCE
+
+Truveta, Bellevue, WA (Remote) - 05/2024 - Present
+Senior Software Engineer
+- Helped build Truveta Intelligence, a tool that lets researchers ask questions in plain English and get answers from live EHR data on 130M+ patients in minutes.
+- Wrote the FastAPI services that tie the front end to our query, language model (TLM) and data-governance services, with Pydantic models for every request and response.
+- Built the layer that checks AI-generated queries and RAG lookups before they ever touch real data.
+- Worked on the Python pipelines that bring in billions of clinical notes, adding retries and cleaner recovery.
+- Built React/TypeScript screens for long-running AI queries so users see progress and early results instead of a spinner.
+
+Tomorrow Health, New York, NY (Remote) - 06/2022 - 04/2024
+Senior Software Engineer
+- Built Django apps and the Django REST Framework APIs behind home-health equipment ordering, taking manual steps out of the process for ops teams.
+- Connected our platform to major EHR systems over FHIR R4, with Celery jobs for retries and validation when partner APIs were unreliable.
+- Wrote PostgreSQL sync jobs that kept old hospital databases and our new cloud platform in step during a big migration.
+- Built a Django admin-based review tool so ops staff could quickly check what our fax-reading models pulled out.
+- Locked down our AWS setup for HIPAA, including field-level encryption of patient data.
+
+Twin Health, San Francisco, CA (Remote) - 03/2020 - 05/2022
+Full Stack Engineer II
+- Wrote Python and Java APIs that took in a steady stream of readings from glucose monitors and wearables.
+- Handled the messy parts of device data in Python: late readings, duplicates and out-of-order timestamps.
+- Built the backend for food, activity and glucose tracking and the React screens members used.
+- Helped turn raw health data into personal tips members saw in the app.
+
+Uber Health, San Francisco, CA - 10/2017 - 02/2020
+Full Stack Engineer
+- Built FastAPI and PostgreSQL endpoints for the Uber Health B2B Dashboard that hospitals and clinics used to book patient rides.
+- Worked on the Python and Go services behind the Uber Health API.
+- Wrote a lot of pytest unit and integration tests and helped chase down production bugs.
+- Learned early how to handle patient data the right way under HIPAA.
+
+EDUCATION
+California Institute of Technology, Pasadena, CA - Bachelor of Science, Computer Science, 2017
+
+SKILLS
+Python: Python 3, Django, Django REST Framework, FastAPI, Flask, Pydantic, SQLAlchemy, Celery, asyncio, pytest
+Frontend: React, Next.js, TypeScript, JavaScript, Redux, React Query, Tailwind CSS
+Other backend: Node.js, Go, Java, REST APIs, GraphQL, WebSockets, microservices
+Data: PostgreSQL, Redis, Kafka, AWS SQS, query optimization
+Cloud & DevOps: AWS (EC2, ECS, Lambda, RDS, S3, KMS, IAM), Docker, GitHub Actions, Terraform
+AI: LLM integration (OpenAI, Anthropic), RAG, LangChain, natural-language-to-query, NLP/OCR pipelines
+Healthcare: FHIR R4, EHR integration, HL7, HIPAA, PHI security, field-level encryption

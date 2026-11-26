@@ -1,0 +1,54 @@
+Candidate: Tyler Saephan
+Label: data
+Role: Senior Data Engineer (Python, SQL, AWS)
+PDF: Tyler_Saephan_Data.pdf
+---
+TYLER SAEPHAN
+SENIOR DATA ENGINEER | PYTHON · SQL · AWS
++1-817-764-5808 | tylersaephan9558@gmail.com | Seattle, Washington | https://www.linkedin.com/in/tyler-s-4a9281140
+
+Data engineer who has spent most of my career moving and cleaning healthcare data. These days that means pipelines handling billions of clinical notes; before that it was device data, EHR feeds and a big legacy-to-cloud move. I take data quality and patient privacy seriously because in healthcare, bad data hurts people.
+
+PROFESSIONAL EXPERIENCE
+
+Truveta, Bellevue, WA (Remote) - 05/2024 - Present
+Senior Data Engineer
+- Scaled the pipelines that bring in billions of clinical notes and data points from health systems.
+- Built the data access layer behind Truveta Intelligence, so queries over EHR data for 130M+ patients only touch approved, de-identified data.
+- Used multi-agent AI to turn free-text clinical notes into clean, structured data.
+- Added data-quality checks and lineage tracking at each stage.
+- Sped up the pipelines and made them recover better from partial failures.
+- Worked with the governance team on de-identification rules.
+
+Tomorrow Health, New York, NY (Remote) - 06/2022 - 04/2024
+Senior Data Engineer
+- Wrote PostgreSQL sync and reconciliation jobs that kept old hospital databases and our new cloud platform matched up during the migration.
+- Mapped and validated incoming EHR data from FHIR R4 feeds.
+- Built OCR + NLP pipelines that turned medical faxes into structured data.
+- Added field-level encryption for patient data to meet HIPAA.
+- Built Python services that moved data between our systems and partner EHRs.
+
+Twin Health, San Francisco, CA (Remote) - 03/2020 - 05/2022
+Data Engineer II
+- Built pipelines for the constant stream of data from glucose monitors and wearables.
+- Handled late readings, duplicates and each device's quirks.
+- Rolled up device and lifestyle data into features for personal recommendations.
+- Wrote Java and Python APIs for device data.
+- Kept things fast and health data protected.
+
+Uber Health, San Francisco, CA - 10/2017 - 02/2020
+Backend Engineer
+- Supported the PostgreSQL database behind the Uber Health API and B2B Dashboard.
+- Wrote SQL queries and data fixes when production issues came up.
+- Built Python and Go services under strict HIPAA rules.
+
+EDUCATION
+California Institute of Technology, Pasadena, CA - Bachelor of Science, Computer Science, 2017
+
+SKILLS
+Languages: Python, SQL, Go, Java
+Pipelines: ETL/ELT, batch and streaming, Apache Spark, Airflow, dbt, Kafka, pandas
+Storage & warehouses: PostgreSQL, Snowflake, Redshift, Databricks, S3 data lake, Parquet
+Data quality: data governance, lineage, de-identification, Great Expectations
+Cloud: AWS (S3, Glue, Lambda, RDS), Docker, Terraform
+Healthcare data: EHR, FHIR R4, HL7, clinical notes, sensor time-series, HIPAA
