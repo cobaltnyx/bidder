@@ -55,8 +55,8 @@ function askSalaryText(s: SalaryInfo | null): string {
 }
 
 /** Sections on the history page that can be hidden. */
-const SHOW_RESUME_USAGE = false; // hidden
-const SHOW_TECH_STACK = false; // hidden
+const SHOW_RESUME_USAGE = true; // hidden
+const SHOW_TECH_STACK = true; // hidden
 
 type FollowUp = { askedAt: string; question: string; answer: string; kind?: "answer" | "reply" };
 
