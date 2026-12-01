@@ -12,7 +12,7 @@ import type { SalaryInfo } from "./salary";
 const MODEL = "claude-opus-5-5";
 export const MAX_EMAIL_WORDS = 110;
 /** Below this estimated ATS score the app recommends skipping the job and doesn't save it. */
-export const MIN_ATS_SCORE = 80;
+export const MIN_ATS_SCORE = 70;
 /** Skip jobs that require office days (hybrid or onsite). Set false to allow them. */
 export const SKIP_NON_REMOTE = true;
 
