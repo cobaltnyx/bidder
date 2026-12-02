@@ -62,8 +62,8 @@ export function dealBreakers(
       `This job is ${p.workplace}${p.location ? ` (${p.location})` : ""}, not fully remote.${p.workplaceNote ? ` Posting: "${p.workplaceNote}"` : ""}`,
     );
   }
-  //if (p.clearance === "required") {
-  //  reasons.push(`This job requires a security clearance.${p.clearanceNote ? ` Posting: "${p.clearanceNote}"` : ""}`);
-  //}
+  if (p.clearance === "required") {
+   reasons.push(`This job requires a security clearance.${p.clearanceNote ? ` Posting: "${p.clearanceNote}"` : ""}`);
+  }
   return reasons;
 }
