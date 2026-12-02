@@ -161,7 +161,7 @@ export async function POST(req: Request) {
       }
     }
 
-    // Too big: more than MAX_COMPANY_MEMBERS people on LinkedIn. Skip the job: stop the lookups, don't save.
+    // Too big: MAX_COMPANY_MEMBERS people or more on LinkedIn. Skip the job: stop the lookups, don't save.
     if (result.companySize && isTooLargeToApply(result.companySize)) {
       stopAll();
       const cs = result.companySize;
@@ -169,7 +169,7 @@ export async function POST(req: Request) {
       result.skipReasons = [
         `${cs.company || "The company"} has ${
           cs.linkedinMembers > 0 ? `${cs.linkedinMembers.toLocaleString()} people on LinkedIn` : `${cs.size} employees on LinkedIn`
-        } (more than ${MAX_COMPANY_MEMBERS}).`,
+        } (${MAX_COMPANY_MEMBERS} or more).`,
       ];
       return NextResponse.json(result);
     }

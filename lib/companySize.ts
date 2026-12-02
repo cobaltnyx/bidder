@@ -59,16 +59,16 @@ export function isLargeCompany(s: CompanySize): boolean {
   return s.linkedinMembers > SMALL_COMPANY_MAX;
 }
 
-/** Jobs at companies with more than this many people on LinkedIn are skipped. */
+/** Only companies with fewer than this many people on LinkedIn are applied to; this many or more is skipped. */
 export const MAX_COMPANY_MEMBERS = 100;
 
 /**
- * True if the company is known to be over MAX_COMPANY_MEMBERS. Uses the LinkedIn member count when
+ * True if the company is known to have MAX_COMPANY_MEMBERS people or more. Uses the LinkedIn member count when
  * there is one; otherwise LinkedIn's size range, but only when the whole range is above the limit
  * (201-500 and up). "51-200" with no member count, or an unknown size, is NOT too large.
  */
 export function isTooLargeToApply(s: CompanySize): boolean {
-  if (s.linkedinMembers > 0) return s.linkedinMembers > MAX_COMPANY_MEMBERS;
+  if (s.linkedinMembers > 0) return s.linkedinMembers >= MAX_COMPANY_MEMBERS;
   return !["unknown", "1", "2-10", "11-50", "51-200"].includes(s.size);
 }
 
