@@ -1,9 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
-import { analyzeJob, MIN_ATS_SCORE, SKIP_NON_REMOTE, type AnalyzeResult } from "@/lib/analyze";
+import { analyzeJob, MIN_ATS_SCORE, MIN_ATS_SCORE_NO_INDUSTRY_FIT, SKIP_NON_REMOTE, type AnalyzeResult } from "@/lib/analyze";
 import { containsEmail, findHiringContact, isLinkedInJob, isRemoteRocketshipJob, normalizeCompanyUrl } from "@/lib/contact";
 import { findAppliedCompany, saveJob } from "@/lib/jobLog";
-import { findCompanySize, isLargeCompany, type CompanySize } from "@/lib/companySize";
+import { findCompanySize, isLargeCompany, isTooLargeToApply, MAX_COMPANY_MEMBERS, type CompanySize } from "@/lib/companySize";
 import { verifyEmailDomain } from "@/lib/emailDomain";
 import { dealBreakers, prescreenJob } from "@/lib/prescreen";
 import { greet } from "@/lib/greet";
@@ -128,6 +128,15 @@ export async function POST(req: Request) {
     const skipReasons: string[] = [];
     if (result.best.atsScore !== null && result.best.atsScore < MIN_ATS_SCORE) {
       skipReasons.push(`The best resume scores only ${result.best.atsScore}% (below ${MIN_ATS_SCORE}%).`);
+    } else if (
+      result.analysis.industryMatch === "different" &&
+      result.best.atsScore !== null &&
+      result.best.atsScore < MIN_ATS_SCORE_NO_INDUSTRY_FIT
+    ) {
+      // No candidate with a same or related industry: only a very strong match is worth applying.
+      skipReasons.push(
+        `No candidate has a same or related industry (${result.analysis.job.industryCategory}), and the top resume scores only ${result.best.atsScore}% (below ${MIN_ATS_SCORE_NO_INDUSTRY_FIT}%).`,
+      );
     }
     // Remote / clearance again, from the analysis, in case the pre-check failed.
     skipReasons.push(...dealBreakers(result.analysis.job, SKIP_NON_REMOTE));
@@ -150,6 +159,19 @@ export async function POST(req: Request) {
       } catch (sizeErr) {
         console.error("Company size lookup failed:", sizeErr); // unknown size: the contact search still runs
       }
+    }
+
+    // Too big: more than MAX_COMPANY_MEMBERS people on LinkedIn. Skip the job: stop the lookups, don't save.
+    if (result.companySize && isTooLargeToApply(result.companySize)) {
+      stopAll();
+      const cs = result.companySize;
+      result.skipRecommended = true;
+      result.skipReasons = [
+        `${cs.company || "The company"} has ${
+          cs.linkedinMembers > 0 ? `${cs.linkedinMembers.toLocaleString()} people on LinkedIn` : `${cs.size} employees on LinkedIn`
+        } (more than ${MAX_COMPANY_MEMBERS}).`,
+      ];
+      return NextResponse.json(result);
     }
 
     result.fromLinkedIn = fromLinkedIn;

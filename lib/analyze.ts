@@ -12,7 +12,12 @@ import type { SalaryInfo } from "./salary";
 const MODEL = "claude-opus-5-5";
 export const MAX_EMAIL_WORDS = 110;
 /** Below this estimated ATS score the app recommends skipping the job and doesn't save it. */
-export const MIN_ATS_SCORE = 70;
+export const MIN_ATS_SCORE = 75;
+/**
+ * No suitable candidate (nobody with a same or related industry): fall back to the top ATS score,
+ * and skip the job unless it is at least this high.
+ */
+export const MIN_ATS_SCORE_NO_INDUSTRY_FIT = 85;
 /** Skip jobs that require office days (hybrid or onsite). Set false to allow them. */
 export const SKIP_NON_REMOTE = true;
 
@@ -23,10 +28,10 @@ export const INDUSTRY_CATEGORIES = [
 ] as const;
 
 /**
- * Safety net on top of the prompt rule: if a same-industry candidate's best resume scores within
- * this many points of a winner from a different industry, the same-industry resume wins.
+ * Industry match is the top priority when choosing the candidate: same beats related beats different,
+ * whatever the ATS scores. The resume is chosen afterwards, among that candidate's versions.
  */
-const INDUSTRY_SWITCH_MARGIN = 7;
+const INDUSTRY_TIER = { same: 0, related: 1, different: 2 } as const;
 
 const AnalysisSchema = z.object({
   job: z.object({
@@ -157,14 +162,16 @@ ${WORKPLACE_RULES}
    - fintech = payments, banking, lending, investing, wealth, accounting/finance software, crypto. insurance = non-health insurance.
    - Otherwise pick the closest category; "b2b saas (general)" only when nothing more specific fits.
    Then fill candidateIndustryFit for EACH candidate: list their employers with each one's category, and mark "same" if any employer is in the job's category (a candidate who worked at Truveta, Tomorrow Health, Twin Health or Uber Health is healthcare). Be literal: payments or financial-advisor software is "different" from healthcare and aging, not "related".
-2. Rank every eligible resume. Weigh: how closely the resume's role matches the job title and day-to-day work; required skills shown with real experience; domain match (healthcare, AI, fintech...); seniority and years of experience. Prefer the candidate whose real background fits best, then that candidate's best-fitting version.
-3. Give each resume an estimated ATS match score (0-100), the way a recruiter's ATS would rate it against this posting. Calibration: near-perfect match on stack and domain 93-97; strong match with a few missing extras 85-92; decent match missing some required items 75-84; important requirements missing 60-74; wrong field below 60.
+2. Give each eligible resume an estimated ATS match score (0-100), the way a recruiter's ATS would rate it against this posting. Weigh: how closely the resume's role matches the job title and day-to-day work; required skills shown with real experience; seniority and years of experience. Calibration: near-perfect match on stack and domain 93-97; strong match with a few missing extras 85-92; decent match missing some required items 75-84; important requirements missing 60-74; wrong field below 60.
    Industry match is part of the score, like a recruiter screening for domain experience. Check each resume's employers and projects against the job's industry:
    - same industry (has worked in it): no penalty;
    - related domain (e.g. health insurance vs. clinical data, payments vs. banking): minus 2-5 points;
    - different industry: minus 5-10 points;
    - if the posting REQUIRES experience in its industry (e.g. "must have healthcare experience", "fintech background required") and the resume has none: the score can't exceed 79.
-   Prefer a resume with the right industry over a slightly better tech-stack match in the wrong industry. When one candidate is "same" and another is not, the other candidate wins only if their resume scores at least ${INDUSTRY_SWITCH_MARGIN} points higher AFTER the penalty. Use candidateIndustryFit exactly as you set it.
+3. Choose in two stages. Industry match is the TOP priority and comes before tech stack, title and ATS score.
+   a. Choose the CANDIDATE first, by candidateIndustryFit exactly as you set it: a "same" candidate beats every "related" or "different" candidate, and a "related" candidate beats every "different" one, even when the other candidate's resumes score much higher. Only when several candidates share the best industry fit do you compare them, by whose real background fits the job best. One exception: a candidate with no resume scoring ${MIN_ATS_SCORE} or more is not usable; pass over them for the next candidate in industry order (if nobody reaches ${MIN_ATS_SCORE}, ignore this exception).
+      If NO usable candidate is "same" or "related" (no suitable candidate), choose the candidate who has the single highest-scoring resume. The job is then skipped unless that score is at least ${MIN_ATS_SCORE_NO_INDUSTRY_FIT}, so in that case also STOP (empty email.subject and email.body) when the best score is below ${MIN_ATS_SCORE_NO_INDUSTRY_FIT}.
+   b. Then choose the RESUME, among the chosen candidate's versions only, by TECH STACK: the version whose languages, frameworks and tools best match job.techStack and the required keywords (e.g. the Python version for a Python/FastAPI role, the JavaScript or full stack version for a Node/React role). This is normally also that candidate's highest ATS score; if two versions are close, the closer tech-stack match wins. bestResumeId must belong to the candidate chosen in 3a.
 4. If the best resume's ATS score is below ${MIN_ATS_SCORE}, STOP: the user will skip this job. Set email.subject and email.body to empty strings (still fill email.to if the posting has one). Otherwise, write the email as the chosen candidate, in first person, in natural American English.
    - Subject: "<Job Title> Application – <Candidate Name>" (use an en dash). Add the job ID if the posting gives one.
    - Greeting: "Hi <First name>," if the posting names a contact, otherwise "Hi <Company> Team," (or "Hi Hiring Team," if no company is named).
@@ -326,14 +333,29 @@ ${jobDescription}
   const fitOf = (c: string) =>
     analysis.candidateIndustryFit.find((f) => f.candidate.trim().toLowerCase() === c.trim().toLowerCase())?.match ?? "different";
 
-  // Safety net: the model sometimes still picks a different-industry resume over a close same-industry one.
-  // If a "same" candidate's top resume is within INDUSTRY_SWITCH_MARGIN points, switch to it and
-  // rewrite the email as that candidate (scores from this run are kept).
-  if (multiCandidate && fitOf(best.candidate) !== "same" && best.atsScore !== null) {
-    const sameTop = resumes.find((r) => r.atsScore !== null && fitOf(r.candidate) === "same");
-    if (sameTop && sameTop.atsScore! >= best.atsScore - INDUSTRY_SWITCH_MARGIN) {
+  // Enforce the two-stage choice in code: candidate by industry fit first, resume second.
+  // Usable resumes are those scoring MIN_ATS_SCORE or more (if none do, every scored resume counts,
+  // and the job gets skipped anyway). The candidate must come from the best industry tier present
+  // among them. If the model's pick doesn't, switch to that tier's top candidate and re-run for
+  // that candidate alone, which picks their best resume and rewrites the email as them.
+  if (multiCandidate) {
+    const tierOf = (r: RankedResume) => INDUSTRY_TIER[fitOf(r.candidate)];
+    const scored = resumes.filter((r) => r.atsScore !== null);
+    const usable = scored.filter((r) => r.atsScore! >= MIN_ATS_SCORE);
+    const pool = usable.length > 0 ? usable : scored;
+    const bestTier = Math.min(...pool.map(tierOf));
+    // `resumes` is sorted by score, so this is the best tier's highest-scoring resume.
+    const tierTop = pool.find((r) => tierOf(r) === bestTier);
+    // The model's candidate stands if they are in the best tier and have a resume in the pool.
+    // No suitable candidate (best tier is "different"): the candidate with the top ATS score must be used.
+    const bestOk =
+      tierOf(best) === bestTier &&
+      pool.some((r) => r.candidate === best.candidate) &&
+      (bestTier !== INDUSTRY_TIER.different || best.candidate === tierTop?.candidate);
+    if (tierTop && !bestOk) {
+      const sameTop = tierTop;
       console.log(
-        `Industry switch: ${best.id} (${best.atsScore}, ${fitOf(best.candidate)}) -> ${sameTop.candidate} (${sameTop.atsScore}, same industry: ${analysis.job.industryCategory})`,
+        `Industry switch: ${best.id} (${best.atsScore}, ${fitOf(best.candidate)}) -> ${sameTop.candidate} (${sameTop.atsScore}, ${fitOf(sameTop.candidate)} industry: ${analysis.job.industryCategory})`,
       );
       const redo = await analyzeJob(jobDescription, [sameTop.candidate], signal);
       const redoBest = resumes.find((r) => r.id === redo.best.id) ?? sameTop;

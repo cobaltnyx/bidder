@@ -59,6 +59,19 @@ export function isLargeCompany(s: CompanySize): boolean {
   return s.linkedinMembers > SMALL_COMPANY_MAX;
 }
 
+/** Jobs at companies with more than this many people on LinkedIn are skipped. */
+export const MAX_COMPANY_MEMBERS = 100;
+
+/**
+ * True if the company is known to be over MAX_COMPANY_MEMBERS. Uses the LinkedIn member count when
+ * there is one; otherwise LinkedIn's size range, but only when the whole range is above the limit
+ * (201-500 and up). "51-200" with no member count, or an unknown size, is NOT too large.
+ */
+export function isTooLargeToApply(s: CompanySize): boolean {
+  if (s.linkedinMembers > 0) return s.linkedinMembers > MAX_COMPANY_MEMBERS;
+  return !["unknown", "1", "2-10", "11-50", "51-200"].includes(s.size);
+}
+
 /** Remove spaces, commas and dash variants so "1,001–5,000" matches "1001-5000". */
 function squash(s: string): string {
   return s.toLowerCase().replace(/[\s,]/g, "").replace(/[‐-―]/g, "-");
