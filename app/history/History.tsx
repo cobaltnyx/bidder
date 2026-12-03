@@ -83,6 +83,7 @@ function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) 
 function FollowUpPanel({ rows }: { rows: HistoryRow[] }) {
   const [jobId, setJobId] = useState(rows[0]?.id ?? "");
   const [reply, setReply] = useState("");
+  const [draft, setDraft] = useState(""); // optional: the user's own answer, which the response is built on
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState<Record<string, FollowUp[]>>(() =>
@@ -123,7 +124,7 @@ function FollowUpPanel({ rows }: { rows: HistoryRow[] }) {
       const res = await fetch("/api/followup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ jobId, reply }),
+        body: JSON.stringify({ jobId, reply, draft }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Request failed");
@@ -133,6 +134,7 @@ function FollowUpPanel({ rows }: { rows: HistoryRow[] }) {
       setLatest(items.length);
       setKind(data.kind ?? "");
       setReply("");
+      setDraft("");
       if (!data.followUps) setError("Answered, but could not save to data/jobs.json.");
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -307,6 +309,17 @@ function FollowUpPanel({ rows }: { rows: HistoryRow[] }) {
         }}
         rows={6}
         placeholder={"Hi Tyler, thanks for applying! Before we schedule a call, could you answer a few questions:\n1. What's your experience with Kubernetes in production?\n2. What are your salary expectations?"}
+      />
+      <label className="field-label" htmlFor="followup-draft">Your draft answer (optional)</label>
+      <textarea
+        id="followup-draft"
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && reply.trim() && !loading) answer();
+        }}
+        rows={4}
+        placeholder={"Rough notes are fine. The answers and reply will follow your draft, e.g.:\n1. 3 years running EKS in production, Helm + ArgoCD\n2. around $130k"}
       />
       <div className="row">
         <button className="btn primary" onClick={answer} disabled={loading || !reply.trim() || !job}>

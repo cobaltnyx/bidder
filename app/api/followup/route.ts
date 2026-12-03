@@ -9,7 +9,7 @@ export const maxDuration = 120;
 
 /** Answer the bonus questions in a company's reply to an application already in data/jobs.json. */
 export async function POST(req: Request) {
-  let body: { jobId?: string; reply?: string };
+  let body: { jobId?: string; reply?: string; draft?: string };
   try {
     body = await req.json();
   } catch {
@@ -17,6 +17,7 @@ export async function POST(req: Request) {
   }
 
   const reply = (body.reply ?? "").trim();
+  const draft = (body.draft ?? "").trim();
   if (!body.jobId) return NextResponse.json({ error: "Pick the job the reply is about." }, { status: 400 });
   if (reply.length < 5) return NextResponse.json({ error: "Paste the client's reply or questions." }, { status: 400 });
 
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
 
   try {
     // Questions get answers; an announcement (or anything else) gets a reply email. Always both when relevant.
-    const r = await respondToClient(resume.id, job.jobDescription, reply, job.salary);
+    const r = await respondToClient(resume.id, job.jobDescription, reply, job.salary, draft);
     const items: Omit<FollowUp, "askedAt">[] = [
       ...r.answers.map((a) => ({ ...a, kind: "answer" as const })),
       ...(r.replyEmail ? [{ question: r.summary || "Reply to client", answer: r.replyEmail, kind: "reply" as const }] : []),

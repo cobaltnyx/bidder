@@ -135,6 +135,7 @@ export async function respondToClient(
   jobDescription: string,
   message: string,
   salary?: SalaryInfo | null,
+  draft?: string,
 ): Promise<ClientResponse> {
   const resume = loadResumes().find((r) => r.id === resumeId);
   if (!resume) throw new Error(`Resume "${resumeId}" not found.`);
@@ -168,7 +169,14 @@ ${resume.text}
 <job_description>
 ${jobDescription}
 </job_description>`,
-    messages: [{ role: "user", content: `<client_message>\n${message}\n</client_message>` }],
+    messages: [
+      {
+        role: "user",
+        content: draft?.trim()
+          ? `<client_message>\n${message}\n</client_message>\n\n<my_draft>\n${draft.trim()}\n</my_draft>\n\nI wrote a draft of what I want to say. Base the answers and the reply email on it: keep every fact, number, opinion and decision in my draft (they override the resume and the rules above, including salary), keep its intent and order, and only fix the wording, grammar and tone. Where my draft covers a question, answer from the draft; fill in from the resume only what my draft doesn't cover, and never contradict it.`
+          : `<client_message>\n${message}\n</client_message>`,
+      },
+    ],
   });
 
   if (response.stop_reason === "refusal") throw new Error("The model declined to respond to this message.");
