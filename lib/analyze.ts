@@ -99,7 +99,7 @@ export type Analysis = z.infer<typeof AnalysisSchema> & {
 };
 
 const STYLE_EXAMPLES = `<example>
-Subject: Application for Senior/Staff Platform Engineer, Health Plan Data – Tyler Saephan
+Subject: 8+ Yrs Healthcare Data Pipelines – Tyler Saephan
 
 Hi Helm Health Team,
 
@@ -114,7 +114,7 @@ Tyler Saephan
 </example>
 
 <example>
-Subject: Senior Software Engineer Application – Benjamin Chen
+Subject: 14+ Yrs Node.js/TypeScript Backends – Benjamin Chen
 
 Hi Alpus Consulting Team,
 
@@ -129,7 +129,7 @@ Benjamin Chen
 </example>
 
 <example>
-Subject: Principal AI Engineer, AI Agents – Tyler Saephan
+Subject: Built Multi-Agent LLM Systems on Clinical Data – Tyler Saephan
 
 Hi Joseph,
 
@@ -173,7 +173,7 @@ ${WORKPLACE_RULES}
       If NO usable candidate is "same" or "related" (no suitable candidate), choose the candidate who has the single highest-scoring resume.
    b. Then choose the RESUME, among the chosen candidate's versions only, by TECH STACK: the version whose languages, frameworks and tools best match job.techStack and the required keywords (e.g. the Python version for a Python/FastAPI role, the JavaScript or full stack version for a Node/React role). This is normally also that candidate's highest ATS score; if two versions are close, the closer tech-stack match wins. bestResumeId must belong to the candidate chosen in 3a.
 4. If the best resume's ATS score is below ${MIN_ATS_SCORE}, STOP: the user will skip this job. Set email.subject and email.body to empty strings (still fill email.to if the posting has one). Otherwise, write the email as the chosen candidate, in first person, in natural American English.
-   - Subject: "<Job Title> Application – <Candidate Name>" (use an en dash). Add the job ID if the posting gives one.
+   - Subject: "<Hook> – <Candidate Name>" (en dash). Do NOT put the job title or role name in the subject. The hook is 3-7 words naming the candidate's single strongest, most specific match for THIS posting, so the subject couldn't be sent to any other job: years plus the core stack or domain the posting asks for, or a standout credential that matches it (e.g. "8+ Yrs Healthcare Data Pipelines", "Python/FastAPI, 10+ Yrs Fintech APIs", "Built LLM Agents on 130M+ EHR Records"). Use only facts from the resume. Title Case, no generic words like "Experienced", "Passionate" or "Application". Keep the whole subject under 90 characters. Add the job ID at the end if the posting gives one, e.g. "(Job #1234)".
    - Greeting: "Hi <First name>," if the posting names a contact, otherwise "Hi <Company> Team," (or "Hi Hiring Team," if no company is named).
    - Body: UNDER ${MAX_EMAIL_WORDS} WORDS, not counting the greeting and sign-off. Three or four short paragraphs: (a) interest in the role plus years of experience and the core stack that matches the job; (b) one or two concrete, relevant achievements from the current and a previous employer; (c) why this company's focus fits, plus a short closing line like "I'd welcome the opportunity to connect."
    - Years of experience: Tyler Saephan says "8+ years"; Benjamin Chen says "14+ years". For any other candidate, use what their resume states or the time since their first job.
