@@ -1,19 +1,18 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { analyzeJob, MIN_ATS_SCORE, MIN_ATS_SCORE_NO_INDUSTRY_FIT, SKIP_NON_REMOTE, type AnalyzeResult } from "@/lib/analyze";
-import { containsEmail, findHiringContact, isLinkedInJob, isRemoteRocketshipJob, normalizeCompanyUrl } from "@/lib/contact";
+import { isRemoteRocketshipJob, normalizeCompanyUrl } from "@/lib/contact";
 import { findAppliedCompany, saveJob } from "@/lib/jobLog";
-import { findCompanySize, isLargeCompany, isTooLargeToApply, MAX_COMPANY_MEMBERS, type CompanySize } from "@/lib/companySize";
+import { findCompanySize, isTooLargeToApply, MAX_COMPANY_MEMBERS, type CompanySize } from "@/lib/companySize";
 import { verifyEmailDomain } from "@/lib/emailDomain";
 import { dealBreakers, prescreenJob } from "@/lib/prescreen";
-import { greet } from "@/lib/greet";
 import { researchSalary, salaryFromPosting, type SalaryInfo } from "@/lib/salary";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
 
 export async function POST(req: Request) {
-  let body: { jobDescription?: string; candidates?: string[]; candidate?: string; companyUrl?: string; fromLinkedIn?: boolean; fromRocketship?: boolean };
+  let body: { jobDescription?: string; candidates?: string[]; candidate?: string; companyUrl?: string };
   try {
     body = await req.json();
   } catch {
@@ -40,38 +39,17 @@ export async function POST(req: Request) {
     if (applied) return NextResponse.json({ alreadyApplied: applied });
   }
 
-  // A LinkedIn job: research the hiring manager even at a large company (the user emails them directly).
-  const fromLinkedIn = body.fromLinkedIn === true || isLinkedInJob(jd);
-  // A Remote Rocketship job: same rule, always find the person responsible for hiring, whatever the company size.
-  const fromRocketship = body.fromRocketship === true || rocketshipUrl || isRemoteRocketshipJob(jd);
-  const alwaysSearch = fromLinkedIn || fromRocketship;
-
   try {
-    // Contact email priority: the job posting's own contact email first; web search only when there is none.
-    // If the JD has no email at all, start the search right away so it runs alongside the analysis.
-    // If it has one, wait for the analysis to judge whether it is a real application contact
-    // (and not, say, an accommodations or privacy address).
-    // Company size (LinkedIn) decides whether the contact search is worth it: only for companies
-    // of SMALL_COMPANY_MAX employees or fewer. With a website, the size lookup starts now.
+    // Company size (LinkedIn): jobs at companies of MAX_COMPANY_MEMBERS or more are skipped.
+    // With a website, the size lookup starts now, alongside the analysis.
     const sizeAbort = new AbortController();
-    const contactAbort = new AbortController();
     const salaryAbort = new AbortController();
-    const stopAll = () => { sizeAbort.abort(); contactAbort.abort(); salaryAbort.abort(); };
+    const stopAll = () => { sizeAbort.abort(); salaryAbort.abort(); };
 
     let sizePromise: Promise<CompanySize> | null = companyUrl
       ? findCompanySize({ url: companyUrl }, sizeAbort.signal)
       : null;
     sizePromise?.catch(() => {});
-
-    // If the JD has no email, start the contact search right away too (for speed), and cancel it
-    // the moment the size lookup says the company is large.
-    // LinkedIn jobs are never cancelled for size.
-    let contactPromise =
-      companyUrl && !containsEmail(jd)
-        ? findHiringContact(companyUrl, jd, contactAbort.signal, { linkedin: alwaysSearch })
-        : null;
-    contactPromise?.catch(() => {}); // avoid an unhandled rejection if analyzeJob throws first
-    if (!alwaysSearch) sizePromise?.then((s) => { if (isLargeCompany(s)) contactAbort.abort(); }, () => {});
 
     // Deal-breaker pre-check (remote / clearance) on the JD alone, in parallel with the full analysis.
     // It finishes first; if the job must be skipped, the resume scoring is cancelled right away.
@@ -157,7 +135,7 @@ export async function POST(req: Request) {
       try {
         result.companySize = await sizePromise;
       } catch (sizeErr) {
-        console.error("Company size lookup failed:", sizeErr); // unknown size: the contact search still runs
+        console.error("Company size lookup failed:", sizeErr); // unknown size: the job is not skipped for size
       }
     }
 
@@ -174,35 +152,6 @@ export async function POST(req: Request) {
       return NextResponse.json(result);
     }
 
-    result.fromLinkedIn = fromLinkedIn;
-    result.fromRocketship = fromRocketship;
-    const companyName = result.analysis.job.company.trim();
-    // Without a website, a LinkedIn / Remote Rocketship job is still researched by company name.
-    const canSearch = !!companyUrl || (alwaysSearch && !!companyName);
-    if (canSearch && !contactPromise && result.analysis.email.to.trim()) {
-      result.contactSkipped = true; // the posting has its own contact email
-    } else if (canSearch && !alwaysSearch && result.companySize && isLargeCompany(result.companySize)) {
-      contactAbort.abort();
-      contactPromise = null;
-      result.contactSkippedLargeCompany = true;
-    } else if (canSearch && !contactPromise) {
-      contactPromise = findHiringContact(companyUrl ?? "", jd, contactAbort.signal, { linkedin: alwaysSearch, companyName });
-    }
-
-    if (contactPromise) {
-      try {
-        result.contact = await contactPromise;
-      } catch (contactErr) {
-        console.error("Hiring contact lookup failed:", contactErr);
-        result.contactError =
-          contactErr instanceof Anthropic.RateLimitError
-            ? "Rate limited while looking up the hiring contact. Try again in a moment."
-            : contactErr instanceof Error
-              ? contactErr.message
-              : "Hiring contact lookup failed.";
-      }
-    }
-
     try {
       result.salary = await salaryPromise;
     } catch (salaryErr) {
@@ -215,7 +164,6 @@ export async function POST(req: Request) {
       result.emailDomain = await verifyEmailDomain({
         companyUrl,
         postingEmail: result.analysis.email.to,
-        contactEmail: result.contact?.email,
       });
     } catch (domainErr) {
       console.error("Email domain check failed:", domainErr);
@@ -230,14 +178,10 @@ export async function POST(req: Request) {
         resumeLabel: result.best.label,
         resumeFile: result.best.pdf,
         atsScore: result.best.atsScore,
-        emailTo: result.analysis.email.to.trim() || result.contact?.email || "",
-        emailToSource: result.analysis.email.to.trim() ? "job posting" : result.contact?.email ? "web search" : "",
+        emailTo: result.analysis.email.to.trim(),
+        emailToSource: result.analysis.email.to.trim() ? "job posting" : "",
         emailSubject: result.analysis.email.subject,
-        // Same greeting the page applies: "Hi <contact first name>," when a contact was found.
-        emailBody:
-          result.contact?.found && result.contact.name && result.analysis.email.body
-            ? greet(result.analysis.email.body, result.contact.name.trim().split(/\s+/)[0])
-            : result.analysis.email.body,
+        emailBody: result.analysis.email.body,
         // The website typed in; otherwise the one the company-size lookup found; otherwise the verified email domain.
         companyUrl:
           companyUrl ||
@@ -258,17 +202,7 @@ export async function POST(req: Request) {
         industryMatch: result.analysis.industryMatch,
         workplace: result.analysis.job.workplace,
         location: result.analysis.job.location,
-        hiringContact: result.contact
-          ? {
-              name: result.contact.name,
-              role: result.contact.role,
-              email: result.contact.email,
-              linkedin: result.contact.linkedinUrl || result.contact.linkedinSearchUrl,
-              linkedinVerified: result.contact.linkedinVerified,
-              confidence: result.contact.confidence,
-              evidence: result.contact.evidence,
-            }
-          : null,
+        hiringContact: null,
         jobDescription: jd,
       });
       result.savedTo = "data/jobs.json";

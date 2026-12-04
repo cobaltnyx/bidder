@@ -3,19 +3,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { AnalyzeResult } from "@/lib/analyze";
-import type { HiringContact } from "@/lib/contact";
 import type { AlreadyApplied } from "@/lib/jobLog";
-import { isLinkedInJob, isRemoteRocketshipJob } from "@/lib/linkedin";
-import { greet } from "@/lib/greet";
 import { formatPay, formatPayRange } from "@/lib/pay";
 import type { SalaryInfo } from "@/lib/salary";
 
 type PreSkip = { title: string; company: string; reasons: string[] };
-
-/** Mirrors isLargeCompany in lib/companySize (server-only file). */
-function isLarge(s: { size: string; linkedinMembers: number }) {
-  return s.size !== "unknown" ? !["1", "2-10", "11-50"].includes(s.size) : s.linkedinMembers > 50;
-}
 
 const MAX_EMAIL_WORDS = 110;
 
@@ -128,92 +120,6 @@ function SalaryView({ s }: { s: SalaryInfo }) {
   );
 }
 
-function ContactCard({
-  contact,
-  error,
-  companyName,
-}: {
-  contact?: HiringContact;
-  error?: string;
-  companyName?: string;
-}) {
-  if (!contact) {
-    return (
-      <section className="card">
-        <h2>Hiring contact</h2>
-        <p className="error">{error}</p>
-      </section>
-    );
-  }
-  if (!contact.found || !contact.name) {
-    return (
-      <section className="card">
-        <h2>Hiring contact</h2>
-        <p className="muted">No verified contact found for {contact.company || contact.companyUrl}.</p>
-        {contact.email && <p className="small-text">Company email found: <span className="mono">{contact.email}</span></p>}
-        {contact.evidence && <p className="small-text muted">{contact.evidence}</p>}
-      </section>
-    );
-  }
-  const profile = contact.linkedinUrl || contact.linkedinSearchUrl;
-  return (
-    <section className="card">
-      <div className="row spread">
-        <h2>Hiring contact</h2>
-        <span className={`pill ${CONFIDENCE_CLASS[contact.confidence] ?? "low"}`}>{contact.confidence}</span>
-      </div>
-      <div className="facts">
-        <div className="fact"><span className="k">Name</span><span className="v">{contact.name}</span></div>
-        <div className="fact"><span className="k">Role</span><span className="v">{contact.role || "-"}</span></div>
-        <div className="fact">
-          <span className="k">Company</span>
-          <span className="v">
-            {contact.company || companyName || "-"}
-            {contact.companyUrl && (
-              <a className="small-text" href={contact.companyUrl} target="_blank" rel="noreferrer"> ({contact.companyUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")})</a>
-            )}
-          </span>
-        </div>
-        <div className="fact">
-          <span className="k">Email</span>
-          <span className="v">
-            {contact.email ? (
-              <>
-                <span className="mono">{contact.email}</span>
-                {contact.emailSource && (
-                  <a className="small-text" href={contact.emailSource} target="_blank" rel="noreferrer"> (source)</a>
-                )}
-              </>
-            ) : (
-              <span className="muted">No public email found</span>
-            )}
-          </span>
-        </div>
-        <div className="fact">
-          <span className="k">LinkedIn</span>
-          <span className="v">
-            <a href={profile} target="_blank" rel="noreferrer">
-              {contact.linkedinUrl ? contact.linkedinUrl : "Search LinkedIn"}
-            </a>
-            {!contact.linkedinUrl && <span className="muted small-text"> (direct profile not verified)</span>}
-          </span>
-        </div>
-      </div>
-      <p className="small-text">{contact.evidence}</p>
-      {contact.sources.length > 0 && (
-        <details>
-          <summary className="small-text">Sources ({contact.sources.length})</summary>
-          <ul className="small-text">
-            {contact.sources.map((s) => (
-              <li key={s}><a href={s} target="_blank" rel="noreferrer">{s}</a></li>
-            ))}
-          </ul>
-        </details>
-      )}
-    </section>
-  );
-}
-
 const MAX_ANSWER_WORDS = 30;
 
 type QA = { question: string; answer: string };
@@ -320,11 +226,7 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
   const [to, setTo] = useState("");
   const [toSource, setToSource] = useState("");
   const [applied, setApplied] = useState<AlreadyApplied | null>(null);
-  const [fromLinkedIn, setFromLinkedIn] = useState(false);
   const [preSkip, setPreSkip] = useState<PreSkip | null>(null);
-  const linkedinDetected = isLinkedInJob(jd);
-  const [fromRocketship, setFromRocketship] = useState(false);
-  const rocketshipDetected = isRemoteRocketshipJob(jd) || isRemoteRocketshipJob(companyUrl);
 
   async function analyze() {
     setLoading(true);
@@ -346,8 +248,6 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
           // Empty list = all resumes.
           candidates: picked.length === candidates.length ? [] : picked,
           companyUrl,
-          fromLinkedIn: fromLinkedIn || linkedinDetected,
-          fromRocketship: fromRocketship || rocketshipDetected,
         }),
       });
       const data = await res.json();
@@ -367,14 +267,11 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
       setApplied(r.alreadyApplied ?? null);
       setResult(r);
       setSubject(r.analysis.email.subject);
-      // Greet the hiring contact by first name when one was found ("Hi Sarah," instead of "Hi Acme Team,").
-      const contactFirst = r.contact?.found && r.contact.name ? r.contact.name.trim().split(/\s+/)[0] : "";
-      setBody(contactFirst && r.analysis.email.body ? greet(r.analysis.email.body, contactFirst) : r.analysis.email.body);
-      // The posting's own contact email wins; otherwise use the one the web search found.
+      setBody(r.analysis.email.body);
+      // The posting's own contact email, if it has one.
       const postingEmail = r.analysis.email.to.trim();
-      const foundEmail = r.contact?.email ?? "";
-      setTo(postingEmail || foundEmail);
-      setToSource(postingEmail ? "From the job posting" : foundEmail ? "Found by web search" : "");
+      setTo(postingEmail);
+      setToSource(postingEmail ? "From the job posting" : "");
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -398,7 +295,7 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
       </header>
 
       <section className="card">
-        <label className="field-label" htmlFor="company-url">Company website (optional, finds the hiring contact)</label>
+        <label className="field-label" htmlFor="company-url">Company website (optional, checks company size)</label>
         <input
           id="company-url"
           value={companyUrl}
@@ -431,26 +328,8 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
               {picked.length === candidates.length ? "None" : "All"}
             </button>
           </div>
-          <label className="inline" title="LinkedIn jobs: the hiring manager is researched even when the company has more than 50 employees">
-            <input
-              type="checkbox"
-              checked={fromLinkedIn || linkedinDetected}
-              disabled={linkedinDetected}
-              onChange={(e) => setFromLinkedIn(e.target.checked)}
-            />
-            From LinkedIn{linkedinDetected && <span className="muted small-text"> (detected)</span>}
-          </label>
-          <label className="inline" title="Remote Rocketship jobs: the person responsible for hiring is always researched, whatever the company size">
-            <input
-              type="checkbox"
-              checked={fromRocketship || rocketshipDetected}
-              disabled={rocketshipDetected}
-              onChange={(e) => setFromRocketship(e.target.checked)}
-            />
-            From Remote Rocketship{rocketshipDetected && <span className="muted small-text"> (detected)</span>}
-          </label>
           {jd && (
-            <button className="btn" onClick={() => { setJd(""); setCompanyUrl(""); setFromLinkedIn(false); setFromRocketship(false); setPreSkip(null); setResult(null); setApplied(null); setError(""); }} disabled={loading}>
+            <button className="btn" onClick={() => { setJd(""); setCompanyUrl(""); setPreSkip(null); setResult(null); setApplied(null); setError(""); }} disabled={loading}>
               Clear
             </button>
           )}
@@ -461,9 +340,7 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
         </div>
         {loading && (
           <p className="muted small-text">
-            {companyUrl.trim() || fromLinkedIn || linkedinDetected || fromRocketship || rocketshipDetected
-              ? "Researching the company's hiring contact too. This can take 1-3 minutes."
-              : "This usually takes 20-60 seconds."}
+            This usually takes 30-90 seconds.
           </p>
         )}
         {error && <p className="error">{error}</p>}
@@ -474,13 +351,13 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
           <h2>Skip: already applied to {applied.company || "this company"}</h2>
           <p>
             <strong>{applied.jobTitle}</strong> ({applied.candidate}) was saved on {applied.savedAt}, matched by{" "}
-            {applied.matchedBy}. This job was not saved, and no hiring contact search was run.
+            {applied.matchedBy}. This job was not saved.
           </p>
         </section>
       )}
 
       {/* Skipped (deal-breaker found by the pre-check, or low score / deal-breaker after the analysis):
-          show only why. No resume card, contact or email. */}
+          show only why. No resume card or email. */}
       {(preSkip || (result?.skipRecommended && !applied)) && (
         <section className="card skip">
           <h2>Recommend skipping this job</h2>
@@ -494,7 +371,7 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
             <p key={r}><strong>{r}</strong></p>
           ))}
           <p className="small-text">
-            {preSkip ? "Resumes were not scored. " : ""}No email was written, the job was not saved, and no hiring contact search was run.
+            {preSkip ? "Resumes were not scored. " : ""}No email was written and the job was not saved.
           </p>
         </section>
       )}
@@ -686,43 +563,6 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
             </div>
           </section>
 
-          {result.contactSkipped && (
-            <section className="card">
-              <h2>Hiring contact</h2>
-              <p className="muted small-text">
-                The job posting lists a contact email ({result.analysis.email.to}), so the web search was skipped.
-              </p>
-            </section>
-          )}
-
-          {result.contactSkippedLargeCompany && result.companySize && (
-            <section className="card">
-              <h2>Hiring contact</h2>
-              <p className="muted small-text">
-                {result.companySize.company || "This company"} has{" "}
-                {result.companySize.size !== "unknown"
-                  ? `${result.companySize.size} employees`
-                  : `${result.companySize.linkedinMembers.toLocaleString()} people on LinkedIn`}{" "}
-                (over 50), so the contact search was skipped. Apply through the posting. If this job is from LinkedIn,
-                tick &quot;From LinkedIn&quot; and analyze again to find the hiring manager.
-              </p>
-            </section>
-          )}
-
-          {(result.fromLinkedIn || result.fromRocketship) && result.contact && result.companySize && isLarge(result.companySize) && (
-            <p className="muted small-text">
-              {result.fromLinkedIn ? "LinkedIn" : "Remote Rocketship"} job: the hiring manager was researched even though {result.companySize.company || "the company"} has over 50 employees.
-            </p>
-          )}
-
-          {(result.contact || result.contactError) && (
-            <ContactCard
-              contact={result.contact}
-              error={result.contactError}
-              companyName={result.analysis.job.company}
-            />
-          )}
-
           {!result.skipRecommended && (
           <section className="card">
             <div className="row spread">
@@ -742,7 +582,7 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
                 id="to"
                 value={to}
                 readOnly
-                placeholder={companyUrl.trim() ? "No email in the posting or found online" : "No contact email in the posting"}
+                placeholder="No contact email in the posting"
               />
               <CopyButton text={to} />
             </div>

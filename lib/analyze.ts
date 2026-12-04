@@ -3,7 +3,6 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { loadResumes, type Resume } from "./resumes";
 import { scoreResume, type Keyword } from "./ats";
-import type { HiringContact } from "./contact";
 import type { AlreadyApplied } from "./jobLog";
 import type { CompanySize } from "./companySize";
 import type { EmailDomain } from "./emailDomain";
@@ -270,19 +269,13 @@ export type AnalyzeResult = {
   resumes: RankedResume[];
   best: RankedResume;
   savedTo?: string; // set by the API route after logging the job
-  contact?: HiringContact; // set by the API route when a company website was given
-  contactError?: string;
   companySize?: CompanySize; // set by the API route: LinkedIn company size
   emailDomain?: EmailDomain; // set by the API route: company email domain verified by DNS MX lookup
   salary?: SalaryInfo; // set by the API route: posted pay, or researched market pay + what to ask for
   salaryError?: string;
-  fromLinkedIn?: boolean; // JD came from LinkedIn: hiring manager researched regardless of company size
-  fromRocketship?: boolean; // JD came from Remote Rocketship: same rule as LinkedIn
-  contactSkippedLargeCompany?: boolean; // more than SMALL_COMPANY_MAX employees, so no contact search
-  contactSkipped?: boolean; // the job posting already had a contact email, so no search ran
-  skipRecommended?: boolean; // best ATS score below MIN_ATS_SCORE, or onsite/hybrid: not saved, no contact search
+  skipRecommended?: boolean; // weak match, too large, onsite/hybrid, excluded title...: not saved
   skipReasons?: string[]; // why skipping is recommended, shown to the user
-  alreadyApplied?: AlreadyApplied; // company already in data/jobs.json: not saved, no contact search
+  alreadyApplied?: AlreadyApplied; // company already in data/jobs.json: not saved
   usage: { input: number; cachedInput: number; output: number };
 };
 

@@ -47,18 +47,6 @@ If LinkedIn doesn't show it, give the best estimate from another source (Crunchb
 Also note the company's own official website (the "Website" field on the LinkedIn page, or its homepage).
 Never make up a number or a URL. Finish with a short summary: company name, official website, LinkedIn company URL, size range, member count, and the source.`;
 
-/** The hiring contact search only runs for companies up to this many employees. */
-export const SMALL_COMPANY_MAX = 50;
-
-/**
- * True if the company is known to have more than SMALL_COMPANY_MAX employees.
- * Uses LinkedIn's size range; falls back to the LinkedIn member count. Unknown size is NOT large.
- */
-export function isLargeCompany(s: CompanySize): boolean {
-  if (s.size !== "unknown") return !["1", "2-10", "11-50"].includes(s.size);
-  return s.linkedinMembers > SMALL_COMPANY_MAX;
-}
-
 /** Only companies with fewer than this many people on LinkedIn are applied to; this many or more is skipped. */
 export const MAX_COMPANY_MEMBERS = 100;
 
