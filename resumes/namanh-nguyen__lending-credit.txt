@@ -1,5 +1,5 @@
 Candidate: Namanh Nguyen
-Label: lending & credit
+Label: namanh-2
 Role: Software Engineer | Lending & Credit Systems | Risk Evaluation | Fintech
 PDF: Namanh_Nguyen_Lending_Credit.pdf
 ---
