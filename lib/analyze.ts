@@ -35,7 +35,7 @@ const INDUSTRY_TIER = { same: 0, related: 1, different: 2 } as const;
 /** Task fit (has the candidate done what the JD wants done?) outranks industry when choosing the candidate. */
 const TASK_TIER = { strong: 0, partial: 1, weak: 2 } as const;
 
-const AnalysisSchema = z.object({
+export const AnalysisSchema = z.object({
   job: z.object({
     title: z.string().describe("Job title as written in the posting"),
     company: z.string().describe("Company name, or empty string if not stated"),
@@ -62,9 +62,9 @@ const AnalysisSchema = z.object({
   }),
   hiringIntent: z
     .object({
-      primaryAction: z
-        .enum(["BUILD", "UPDATE", "INTEGRATE", "MIGRATE", "OPERATE"])
-        .describe("What the engineer must mainly do, per the action labels in the instructions"),
+      // Plain strings, not enums: with the rest of the schema, extra enums and nested objects
+      // push the structured-output grammar over the API's size limit. Normalized after parsing.
+      primaryAction: z.string().describe("One word: BUILD, UPDATE, INTEGRATE, MIGRATE or OPERATE"),
       primaryDeliverable: z
         .string()
         .describe("The main thing to deliver, as '<ACTION> <specific product/feature/service/workflow/system> using <technologies named in the JD>'"),
@@ -73,25 +73,21 @@ const AnalysisSchema = z.object({
         .string()
         .describe("Prototype, new production system, extend a live product, maintain/operate in production, etc., as the JD implies"),
       coreRequirement: z.string().describe("The core hiring requirement in one or two sentences: why this seat exists, not a summary of the JD"),
-      problem: z.string().describe("The business or technical problem the company wants this hire to solve"),
-      problemBasis: z.enum(["explicit", "inferred"]).describe("explicit = the JD states the problem; inferred = read between the lines"),
+      problem: z
+        .string()
+        .describe("The business or technical problem the company wants this hire to solve; end with ' (explicit)' if the JD states it, ' (inferred)' if read between the lines"),
       revealingQuotes: z
         .array(z.string())
         .describe("The one or two sentences from the JD that best reveal the requirement, copied EXACTLY, word for word"),
       differentiators: z
-        .array(
-          z.object({
-            item: z.string().describe("A skill or experience that separates the hire from an average applicant"),
-            basis: z.enum(["explicit", "inferred"]),
-          }),
-        )
-        .describe("The top three differentiating skills or experiences, most important first"),
+        .array(z.string())
+        .describe("The top three skills or experiences that separate the hire from an average applicant, most important first; end each with ' (explicit)' or ' (inferred)'"),
       mandatory: z.array(z.string()).describe("Mandatory screening requirements the JD states explicitly (must-haves, knock-outs, exclusions)"),
       interviewEvidence: z
         .array(z.string())
         .describe("2-4 concrete things a candidate must show on the resume or in the email to get an interview"),
       secondary: z.array(z.string()).describe("Secondary or optional requirements (nice to have, bonus, preferred)"),
-      confidence: z.enum(["high", "medium", "low"]).describe("Confidence in this interpretation of the hiring intent"),
+      confidence: z.string().describe("One word: high, medium or low confidence in this interpretation"),
     })
     .describe("Hiring-manager read of WHY the company is hiring, done before scoring"),
   candidateIndustryFit: z
@@ -99,8 +95,8 @@ const AnalysisSchema = z.object({
       z.object({
         candidate: z.string().describe("Candidate name exactly as in the resume library"),
         taskFit: z
-          .enum(["strong", "partial", "weak"])
-          .describe("Has this candidate actually done the job's primaryAction + primaryDeliverable (or the same kind of work)? strong = clearly done it; partial = similar or part of it; weak = not really"),
+          .string()
+          .describe("One word: strong, partial or weak. Has this candidate actually done the job's primaryAction + primaryDeliverable (or the same kind of work)? strong = clearly done it; partial = similar or part of it; weak = not really"),
         taskEvidence: z
           .string()
           .describe("The resume work (employer + what they built/integrated/...) that best matches the deliverable, or why it doesn't"),
@@ -374,6 +370,12 @@ ${jobDescription}
     .filter((q) => q && jdLoose.includes(loose(q)))
     .slice(0, 2);
   analysis.hiringIntent.differentiators = analysis.hiringIntent.differentiators.slice(0, 3);
+  // Plain-string fields that stand in for enums (see the schema): normalize their values.
+  const h = analysis.hiringIntent;
+  const action = h.primaryAction.trim().toUpperCase();
+  h.primaryAction = ["BUILD", "UPDATE", "INTEGRATE", "MIGRATE", "OPERATE"].find((a) => action.startsWith(a)) ?? "BUILD";
+  const conf = h.confidence.trim().toLowerCase();
+  h.confidence = conf.startsWith("high") ? "high" : conf.startsWith("low") ? "low" : "medium";
   const keywords: Keyword[] = analysis.keywords;
   const byId = new Map(
     analysis.atsScores
@@ -411,7 +413,10 @@ ${jobDescription}
   const entryOf = (c: string) =>
     analysis.candidateIndustryFit.find((f) => f.candidate.trim().toLowerCase() === c.trim().toLowerCase());
   const fitOf = (c: string) => entryOf(c)?.match ?? "different";
-  const taskOf = (c: string) => entryOf(c)?.taskFit ?? "weak";
+  const taskOf = (c: string): keyof typeof TASK_TIER => {
+    const t = (entryOf(c)?.taskFit ?? "").trim().toLowerCase();
+    return t.startsWith("strong") ? "strong" : t.startsWith("partial") ? "partial" : "weak";
+  };
 
   // Enforce the two-stage choice in code: candidate by task fit, then industry fit; resume second.
   // Usable resumes are those scoring MIN_ATS_SCORE or more (if none do, every scored resume counts,

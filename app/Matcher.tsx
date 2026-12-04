@@ -538,9 +538,13 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
                 )}
                 {result.analysis.hiringIntent && (() => {
                   const h = result.analysis.hiringIntent;
-                  const basis = (b: "explicit" | "inferred") => (
-                    <span className={`pill ${b === "explicit" ? "good" : "ok"}`}>{b}</span>
-                  );
+                  // "text (explicit)" / "text (inferred)" -> text + a pill.
+                  const withBasis = (s: string) => {
+                    const m = s.match(/^(.*?)\s*\((explicit|inferred)\)\s*\.?$/i);
+                    if (!m) return <>{s}</>;
+                    const b = m[2].toLowerCase();
+                    return <>{m[1]} <span className={`pill ${b === "explicit" ? "good" : "ok"}`}>{b}</span></>;
+                  };
                   const list = (title: string, items: string[]) =>
                     items.length > 0 && (
                       <div className="small-text">
@@ -559,8 +563,8 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
                         <details>
                           <summary className="muted small-text">Hiring manager&apos;s read</summary>
                           <div className="small-text">
-                            <strong>Problem to solve</strong> {basis(h.problemBasis)}
-                            <div>{h.problem}</div>
+                            <strong>Problem to solve</strong>
+                            <div>{withBasis(h.problem)}</div>
                           </div>
                           {h.revealingQuotes.length > 0 && (
                             <div className="small-text">
@@ -571,7 +575,7 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
                           {h.differentiators.length > 0 && (
                             <div className="small-text">
                               <strong>Top differentiators</strong>
-                              <ol>{h.differentiators.map((d) => <li key={d.item}>{d.item} {basis(d.basis)}</li>)}</ol>
+                              <ol>{h.differentiators.map((d) => <li key={d}>{withBasis(d)}</li>)}</ol>
                             </div>
                           )}
                           {list("Mandatory screening", h.mandatory)}
