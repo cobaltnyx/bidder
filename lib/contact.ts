@@ -23,7 +23,7 @@ const ContactSchema = z.object({
   confidence: z
     .enum(["confirmed", "high", "likely", "unverified"])
     .describe(
-      "confirmed = explicit evidence they hire/recruit engineers; high = engineering leader with strong signals; likely = plausible by title or company size; unverified = weak evidence",
+      "confirmed = active on this role or recently posted/shared engineering openings; high = clear past hiring activity or runs recruiting there; likely = no hiring activity seen, chosen by title or company size; unverified = weak evidence",
     ),
   evidence: z.string().describe("One or two sentences: why this person, citing the concrete evidence found"),
   sources: z.array(z.string()).describe("URLs that support the choice"),
@@ -42,11 +42,13 @@ const RESEARCH_PROMPT = `You find the single best person to contact about a soft
 
 Research the company's own website first (about, team, leadership, careers pages), then its blog, job postings and LinkedIn, using web search and web fetch.
 
-Choose ONE person who is most responsible for hiring software engineers. Priority:
-1. Someone with explicit evidence of hiring or recruiting engineers: named hiring manager on the posting, someone who personally posted or shared engineering openings, a technical recruiter for engineering, or a job post saying engineers report to them.
-2. The current engineering leader: CTO, VP Engineering, Head/Director of Engineering.
-3. At very small companies with no engineering leader: the founder or CEO.
-Prefer explicit hiring evidence over title alone. If the job posting is given, consider who this specific role would report to.
+Choose ONE person: whoever is most ACTIVE in the company's hiring process, right now or, failing that, historically. Judge by what they actually do, not by their title. A technical manager who has never been seen hiring is NOT a good pick just because of their title.
+Look for hiring activity, strongest first:
+1. Active on THIS role: named as the hiring contact or job poster on the posting ("Meet the hiring team", "questions? email ..."), or personally posted / shared this opening.
+2. Actively hiring now: recently posted "we're hiring" / "my team is hiring" / "DM me" posts or shared the company's current engineering openings on LinkedIn, X or the blog; the recruiter or talent acquisition person running the company's current openings; listed as the contact on other current job posts.
+3. Hiring history: has repeatedly posted or shared the company's openings in the past, ran past hiring rounds, is the company's recruiter / talent / people lead, or has written about interviewing or building the team.
+4. Only if nobody shows any hiring activity: whoever this role would report to (engineering manager / head of engineering), and at very small companies the founder or CEO.
+Search for the activity itself, e.g. site:linkedin.com "<company>" hiring engineer, "<company>" "we're hiring", recruiter or talent acquisition at <company>, and who posted the company's recent openings. When two people qualify, pick the one with more recent and more frequent hiring activity. State that activity, with dates if you find them, in the evidence.
 
 Rules:
 - The person must CURRENTLY work at this company. Do not choose former employees.
@@ -98,8 +100,8 @@ export function normalizeCompanyUrl(input: string): string | null {
 
 const LINKEDIN_FOCUS = `This job was posted on LinkedIn. Focus on the hiring manager for THIS specific role, even at a large company:
 - If the posting text includes "Meet the hiring team" or a job poster, that person is the top candidate: confirm they work there and find their profile.
-- Otherwise search LinkedIn (site:linkedin.com/in, and LinkedIn posts saying "we're hiring" for this role) for the manager this role reports to: the engineering manager or director of the team named in the posting, or the recruiter who posted it.
-- At a large company, do NOT pick the CEO, CTO or a company-wide VP unless the posting says the role reports to them. Pick the manager of this team.
+- Otherwise search LinkedIn (site:linkedin.com/in, and LinkedIn posts saying "we're hiring" for this role or this team) for whoever is actively hiring for it: the recruiter or person who posted or shared it, or a manager on this team posting about hiring. Only fall back to the team's manager by title if nobody shows hiring activity.
+- At a large company, do NOT pick the CEO, CTO or a company-wide VP unless they are the ones posting about this role or the posting says it reports to them.
 `;
 
 export async function findHiringContact(
