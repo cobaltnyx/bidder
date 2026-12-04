@@ -308,7 +308,7 @@ function FollowUpPanel({ rows }: { rows: HistoryRow[] }) {
           if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && reply.trim() && !loading) answer();
         }}
         rows={6}
-        placeholder={"Hi Tyler, thanks for applying! Before we schedule a call, could you answer a few questions:\n1. What's your experience with Kubernetes in production?\n2. What are your salary expectations?"}
+        placeholder={"Hi Michael, thanks for applying! Before we schedule a call, could you answer a few questions:\n1. What's your experience with Kubernetes in production?\n2. What are your salary expectations?"}
       />
       <label className="field-label" htmlFor="followup-draft">Your draft answer (optional)</label>
       <textarea

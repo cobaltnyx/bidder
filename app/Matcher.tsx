@@ -521,6 +521,21 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
                     {result.analysis.job.techStack.map((t) => <span key={t} className="tag">{t}</span>)}
                   </span>
                 </div>
+                {result.analysis.hiringIntent?.primaryDeliverable && (
+                  <div className="fact">
+                    <span className="k">Task</span>
+                    <span className="v">
+                      <span className="tag sm">{result.analysis.hiringIntent.primaryAction}</span> {result.analysis.hiringIntent.primaryDeliverable}{" "}
+                      <span className={`pill ${result.analysis.taskMatch === "strong" ? "good" : result.analysis.taskMatch === "partial" ? "ok" : "low"}`}>
+                        {result.analysis.taskMatch === "strong" ? "✓ has done this" : result.analysis.taskMatch === "partial" ? "similar work" : "hasn't done this"}
+                      </span>
+                      {result.analysis.taskEvidence && <div className="muted small-text">{result.analysis.taskEvidence}</div>}
+                      {result.analysis.hiringIntent.secondaryDeliverables.length > 0 && (
+                        <div className="muted small-text">Also: {result.analysis.hiringIntent.secondaryDeliverables.join(" · ")}</div>
+                      )}
+                    </span>
+                  </div>
+                )}
                 {result.analysis.hiringIntent && (() => {
                   const h = result.analysis.hiringIntent;
                   const basis = (b: "explicit" | "inferred") => (
