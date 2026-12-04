@@ -58,6 +58,30 @@ const AnalysisSchema = z.object({
       ),
     clearanceNote: z.string().describe("Short quote of the posting's clearance wording, or empty string"),
   }),
+  hiringIntent: z
+    .object({
+      coreRequirement: z.string().describe("The core hiring requirement in one or two sentences: why this seat exists, not a summary of the JD"),
+      problem: z.string().describe("The business or technical problem the company wants this hire to solve"),
+      problemBasis: z.enum(["explicit", "inferred"]).describe("explicit = the JD states the problem; inferred = read between the lines"),
+      revealingQuotes: z
+        .array(z.string())
+        .describe("The one or two sentences from the JD that best reveal the requirement, copied EXACTLY, word for word"),
+      differentiators: z
+        .array(
+          z.object({
+            item: z.string().describe("A skill or experience that separates the hire from an average applicant"),
+            basis: z.enum(["explicit", "inferred"]),
+          }),
+        )
+        .describe("The top three differentiating skills or experiences, most important first"),
+      mandatory: z.array(z.string()).describe("Mandatory screening requirements the JD states explicitly (must-haves, knock-outs, exclusions)"),
+      interviewEvidence: z
+        .array(z.string())
+        .describe("2-4 concrete things a candidate must show on the resume or in the email to get an interview"),
+      secondary: z.array(z.string()).describe("Secondary or optional requirements (nice to have, bonus, preferred)"),
+      confidence: z.enum(["high", "medium", "low"]).describe("Confidence in this interpretation of the hiring intent"),
+    })
+    .describe("Hiring-manager read of WHY the company is hiring, done before scoring"),
   candidateIndustryFit: z
     .array(
       z.object({
@@ -162,7 +186,13 @@ ${WORKPLACE_RULES}
    - fintech = payments, banking, lending, investing, wealth, accounting/finance software, crypto. insurance = non-health insurance.
    - Otherwise pick the closest category; "b2b saas (general)" only when nothing more specific fits.
    Then fill candidateIndustryFit for EACH candidate: list their employers with each one's category, and mark "same" if any employer is in the job's category (a candidate who worked at Truveta, Tomorrow Health, Twin Health or Uber Health is healthcare). Be literal: payments or financial-advisor software is "different" from healthcare and aging, not "related".
-2. Give each eligible resume an estimated ATS match score (0-100), the way a recruiter's ATS would rate it against this posting. Weigh: how closely the resume's role matches the job title and day-to-day work; required skills shown with real experience; seniority and years of experience. Calibration: near-perfect match on stack and domain 93-97; strong match with a few missing extras 85-92; decent match missing some required items 75-84; important requirements missing 60-74; wrong field below 60.
+1c. Hiring intent, BEFORE any scoring. Read the JD as an experienced technical hiring manager and fill hiringIntent: the actual reason the company is hiring, not a summary of the JD or a list of the stack.
+   - Prioritize concrete deliverables, explicit exclusions ("not a ... role", "no ..."), ownership ("own", "lead", "from scratch", "first engineer"), specialized experience, requirements repeated in several places, and measurable outcomes.
+   - Ignore generic company descriptions, mission statements, benefits, EEO text and other boilerplate.
+   - Keep explicit requirements apart from inferred intent: mandatory lists only what the JD states; mark each differentiator and the problem "explicit" or "inferred".
+   - revealingQuotes are copied word for word from the JD. Never invent requirements, and don't describe any candidate here.
+   - confidence: high = the JD states the problem and priorities clearly; medium = partly inferred; low = vague or generic JD.
+2. Give each eligible resume an estimated ATS match score (0-100), the way a recruiter's ATS would rate it against this posting. Weigh most heavily hiringIntent.mandatory and hiringIntent.differentiators: a resume that shows the differentiators beats one that only matches more keywords. Also weigh: how closely the resume's role matches the job title and day-to-day work; required skills shown with real experience; seniority and years of experience. Calibration: near-perfect match on stack and domain 93-97; strong match with a few missing extras 85-92; decent match missing some required items 75-84; important requirements missing 60-74; wrong field below 60.
    Industry match is part of the score, like a recruiter screening for domain experience. Check each resume's employers and projects against the job's industry:
    - same industry (has worked in it): no penalty;
    - related domain (e.g. health insurance vs. clinical data, payments vs. banking): minus 2-5 points;
@@ -175,7 +205,7 @@ ${WORKPLACE_RULES}
 4. If the best resume's ATS score is below ${MIN_ATS_SCORE}, STOP: the user will skip this job. Set email.subject and email.body to empty strings (still fill email.to if the posting has one). Otherwise, write the email as the chosen candidate, in first person, in natural American English.
    - Subject: "<Hook> – <Candidate Name>" (en dash). Do NOT put the job title or role name in the subject, and do NOT mention years of experience (no "8+ Yrs", "10 years", "Senior-level" etc.). The hook is 3-7 words naming the candidate's single strongest, most specific match for THIS posting, so the subject couldn't be sent to any other job: the core stack or domain the posting asks for, or a standout achievement that matches it (e.g. "Healthcare Data Pipelines on AWS", "Python/FastAPI Fintech APIs", "Built LLM Agents on 130M+ EHR Records"). Use only facts from the resume. Title Case, no generic words like "Experienced", "Passionate" or "Application". Keep the whole subject under 90 characters. Add the job ID at the end if the posting gives one, e.g. "(Job #1234)".
    - Greeting: "Hi <First name>," if the posting names a contact, otherwise "Hi <Company> Team," (or "Hi Hiring Team," if no company is named).
-   - Body: UNDER ${MAX_EMAIL_WORDS} WORDS, not counting the greeting and sign-off. Three or four short paragraphs: (a) interest in the role plus years of experience and the core stack that matches the job; (b) one or two concrete, relevant achievements from the current and a previous employer; (c) why this company's focus fits, plus a short closing line like "I'd welcome the opportunity to connect."
+   - Body: UNDER ${MAX_EMAIL_WORDS} WORDS, not counting the greeting and sign-off. Three or four short paragraphs: (a) interest in the role plus years of experience and the core stack that matches the job; (b) one or two concrete, relevant achievements from the current and a previous employer, chosen to show the evidence in hiringIntent.interviewEvidence and the problem the company wants solved (only what the resume really contains); (c) why this company's focus fits, plus a short closing line like "I'd welcome the opportunity to connect."
    - Years of experience: Tyler Saephan says "8+ years"; Benjamin Chen says "14+ years". For any other candidate, use what their resume states or the time since their first job.
    - Sign-off: "Best," then the candidate's full name on the next line. Nothing else.
    - Never invent experience, tools, employers, credentials or numbers that the chosen resume does not contain. Only name tools that appear in that resume.
@@ -296,6 +326,15 @@ ${jobDescription}
 
   const analysis: Analysis = { ...parsed, industryMatch: "different" }; // industryMatch set below
   analysis.job.techStack = analysis.job.techStack.slice(0, 5);
+  // Keep only quotes that really appear in the JD (ignoring spacing, case and quote/dash styles).
+  const loose = (s: string) =>
+    s.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[‐-―]/g, "-").replace(/\s+/g, " ").trim().replace(/[.;:,]+$/, "");
+  const jdLoose = loose(jobDescription);
+  analysis.hiringIntent.revealingQuotes = analysis.hiringIntent.revealingQuotes
+    .map((q) => q.trim().replace(/^["“]|["”]$/g, ""))
+    .filter((q) => q && jdLoose.includes(loose(q)))
+    .slice(0, 2);
+  analysis.hiringIntent.differentiators = analysis.hiringIntent.differentiators.slice(0, 3);
   const keywords: Keyword[] = analysis.keywords;
   const byId = new Map(
     analysis.atsScores
