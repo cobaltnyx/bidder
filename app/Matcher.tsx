@@ -367,7 +367,7 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
               {(preSkip?.company || result?.analysis.job.company) && <> · {preSkip?.company || result?.analysis.job.company}</>}
             </p>
           )}
-          {(preSkip?.reasons ?? result?.skipReasons ?? [`The best resume scores only ${best?.atsScore}% (below 75%).`]).map((r) => (
+          {(preSkip?.reasons ?? result?.skipReasons ?? ["No resume shows the work this job wants."]).map((r) => (
             <p key={r}><strong>{r}</strong></p>
           ))}
           <p className="small-text">
