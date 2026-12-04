@@ -52,11 +52,21 @@ export async function prescreenJob(jobDescription: string, signal?: AbortSignal)
 }
 
 /** Reasons to skip, empty if none. */
+/**
+ * Job titles that are skipped outright (the job title only, never the duties): Data Engineer and
+ * DevOps Engineer, with any seniority ("Senior Data Engineer", "Staff DevOps Engineer"...).
+ * Other titles stay in scope even if their duties include data pipelines or CI/CD.
+ */
+const EXCLUDED_TITLE = /\b(data|dev\s*-?\s*ops)\s+engineer/i;
+
 export function dealBreakers(
-  p: { workplace: string; location: string; workplaceNote: string; clearance: string; clearanceNote: string },
+  p: { title?: string; workplace: string; location: string; workplaceNote: string; clearance: string; clearanceNote: string },
   skipNonRemote: boolean,
 ): string[] {
   const reasons: string[] = [];
+  if (p.title && EXCLUDED_TITLE.test(p.title)) {
+    reasons.push(`"${p.title}" is a Data Engineer / DevOps Engineer title, which is out of scope.`);
+  }
   if (skipNonRemote && (p.workplace === "hybrid" || p.workplace === "onsite")) {
     reasons.push(
       `This job is ${p.workplace}${p.location ? ` (${p.location})` : ""}, not fully remote.${p.workplaceNote ? ` Posting: "${p.workplaceNote}"` : ""}`,

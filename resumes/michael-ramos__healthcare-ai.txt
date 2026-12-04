@@ -1,0 +1,97 @@
+Candidate: Michael Ramos
+Label: healthcare ai
+Role: Senior Software Engineer | Healthcare AI & Intelligent Automation
+PDF: Michael_Ramos_Healthcare_AI.pdf
+---
+Michael Ramos Senior Software Engineer | Healthcare AI & Intelligent Automation
+
+michaelsoft712@gmail.com
+
+(817) 764-5808
+
+Las Vegas, Nevada
+
+LinkedIn
+
+Summary
+Software Engineer experienced in healthcare applications, AI-powered clinical documentation, workflow automation, and data-driven platforms. Skilled in React, Python, LLMs, RAG, LangChain, LangGraph, and AI agent development.
+
+Work Experience
+
+Senior Software Engineer, Headway
+
+02/2023 – Present | New York, NY (Remote)
+
+• Integrated AI-assisted note generation into Scribe using LLMs, LangChain, and LangSmith.
+
+• Orchestrated Eddy agent workflows across internal tools and knowledge sources using LangGraph, MCP, and RAG.
+
+• Automated credentialing and claims workflows with durable retries and recovery using Celery and PostgreSQL.
+
+• Engineered provider workflows for credentialing, payer enrollment, scheduling, and claims using React, TypeScript,
+
+Python, and FastAPI.
+
+• Developed marketplace search, therapist matching, and booking experiences using Next.js and Node.js.
+
+• Enhanced Headway EHR workflows for clinical notes, scheduling, telehealth, and billing using Python, FastAPI, and
+
+PostgreSQL.
+
+• Directed AI product reviews and cloud release practices using AWS, Docker, Kubernetes, and GitHub Actions.
+
+Senior Software Engineer, Cardinal Health
+
+05/2020 – 01/2023 | Fort Worth, TX (Remote)
+
+•Developed TotalVue data pipelines and peer benchmarking using BigQuery, Dataproc, and Vertex AI.
+
+•Delivered TotalVue Analytics views for shipment trends, freight spend, and logistics savings using Next.js.
+
+•Built WaveMark inventory workflows for scan-and-go, lot lookup, expiry alerts, and replenishment using Python and FastAPI.
+
+•Connected WaveMark RFID and barcode capture with inventory and financial workflows, supporting lot traceability and
+
+supply alerts.
+
+•Enhanced Order Express pharmacy ordering for catalog search, cart, pricing, backorders, and purchase history using
+
+React, TypeScript, Node.js, and PostgreSQL.
+
+• Migrated Order Express to Google Compute Engine and GKE, enabling weekly releases through Cloud Build and NitroDX.
+
+Software Engineer, AccentCare
+
+08/2014 – 05/2020 | Dallas, TX
+
+•Implemented Advanced Community Care Model dashboards for biometric monitoring and patient progress using Python,
+
+Pandas, and PostgreSQL.
+
+• Integrated Santrax EVV visit verification, caregiver check-in/out, and exception reporting using Node.js, Express, and
+
+PostgreSQL.
+
+• Developed Synzi MyPatient and MyCareTeam integrations for virtual visit scheduling and notifications using Python,
+
+Django, and REST APIs.
+
+• Enhanced Homecare Homebase interfaces for patient charts, care plans, referrals, and visit scheduling using AngularJS,
+
+JavaScript, and SQL Server.
+
+• Built clinician dashboards for chart review, visit documentation, and care-plan updates using React, TypeScript, and REST
+
+APIs.
+
+• Contributed to mobile clinician workflows for patient record access and visit synchronization using Java, Android SDK, and
+
+SQLite.
+
+Education
+Bachelor of Science in Computer Science, The University of Texas at Austin
+
+09/2010 – 05/2014 | Austin, TX
+
+Skills
+Languages — Python, TypeScript, JavaScript, SQL Frontend — React, AngularJS, Next.js Backend — FastAPI, Django, Node.js, Express, REST APIs AI — LLMs, LangChain, LangSmith, LangGraph, MCP, RAG Cloud & DevOps — AWS, Docker, Kubernetes, GitHub Actions, Jenkins, GKE, Cloud Build Database — PostgreSQL, SQL Server, SQLite, BigQuery Other — Git, GitHub, Jira, Slack, Postman, VS Code, Claude Code, Cursor

@@ -1,0 +1,134 @@
+Candidate: Namanh Nguyen
+Label: fintech full stack
+Role: Senior Fintech Full-Stack Engineer | Financial Products
+PDF: Namanh_Nguyen_Fintech_Full_Stack.pdf
+---
+Namanh Nguyen
+Senior Fintech Full-Stack Engineer | Financial Products
+namanhnguyen93124@gmail.com | 817 764 5808 | Pelham, AL | Linkedin
+
+SUMMARY
+Senior Software Engineer with 11+ years of fintech experience building scalable full-stack platforms, financial products, payment workflows, and real-time business dashboards. Experienced in React and Next.js interfaces, Python and Node.js services, REST APIs, PostgreSQL, financial data integrations, and AI-powered product features across Zocks, Ramp, Stripe, and PayPal.
+
+EXPERIENCE
+
+Zocks⁠ , Senior Software Engineer
+
+07/2023 – Present | Remote
+
+• Developed responsive web dashboards with Next.js using WebSockets for real-time data streaming and
+
+building visual validation tools for financial advisors.
+
+• Engineered a fast backend data pipeline using Python, FastAPI, and LangChain that scans complex financial
+
+PDFs and tax forms in under a minute with Claude 3.5 multi-modal AI.
+
+•Created robust REST APIs and webhooks to automatically sync newly extracted AI data directly into
+
+enterprise wealth management CRMs like Salesforce.
+
+• Designed and built our custom Model Context Protocol (MCP) server using TypeScript and Node.js to let
+
+external AI models safely query structured client data over secure JSON-RPC connections.
+
+•Set up asynchronous background workers with Redis and Celery to process heavy document payloads
+
+without slowing down the main user interface.
+
+Ramp⁠ , Senior Software Engineer
+
+11/2021 – 07/2023 | Remote
+
+• Designed complex, real-time dashboard interfaces using React to let business users seamlessly manage multi-
+
+line vendor invoices and file viewers.
+
+• Led the architecture and feature development for the core Bill Pay product, using Python (Flask) and
+
+PostgreSQL to build reliable, high-volume B2B payment systems.
+
+• Partnered with product managers and cross-functional engineering teams to design clean REST APIs that
+
+accelerated feature delivery across the entire business unit.
+
+• Built and maintained two-way data sync pipelines with major accounting systems like NetSuite and
+
+QuickBooks, keeping ledger accounts and tracking categories perfectly in line.
+
+•Implemented strict state-machine controls and asynchronous task queues to secure multi-rail B2B payments,
+
+eliminating double-payments and race conditions.
+
+• Optimized database queries and background event workers to process automated invoice OCR parsing and
+
+multi-user approval routing smoothly at scale.
+
+Stripe⁠ , Software Engineer
+
+06/2019 – 11/2021 | Remote
+
+• Architected credit evaluation engines using Ruby and Sorbet, automating real-time risk assessment and loan
+
+eligibility for over 10,000 global merchants within Stripe’s monolithic backend.
+
+• Engineered low-latency banking API integrations and local payout rails in Go, orchestrating compliant cash
+
+distributions and automated loan repayments backed by strict transactional PostgreSQL ledgers.
+
+•Optimized data ingestion pipelines via Apache Kafka streaming merchant transaction histories to accelerate
+
+and refine Python-based ML credit-limit models.
+
+• Shipped safer architectural defaults and automated alerts across Stripe Capital's internal APIs, slashing incident rates and maintaining 99.99% uptime. •Pioneered async engineering practices and heavy documentation culture as an early member of Stripe's newly launched Remote Engineering Hub.
+
+Paypal⁠
+
+Software Engineer II
+
+08/2017 – 05/2019 | San Jose, CA
+
+• Developed high-throughput microservices using Java, the Spring Framework, and Akka to transition core
+
+financial systems away from a legacy monolith.
+
+•Engineered unified data access patterns across REST and GraphQL APIs, optimizing queries against both
+
+relational Oracle databases and distributed Cassandra clusters.
+
+• Redesigned fragmented CI/CD pipelines by migrating teams to a centralized Jenkins automation platform,
+
+increasing overall developer velocity by 30%.
+
+•Streamlined Docker container orchestration on Apache Mesos / Aurora to ensure low-latency
+
+performance across private cloud infrastructure.
+
+Software Engineer I
+
+09/2015 – 07/2017 | San Jose, CA
+
+• Migrated legacy Java web applications to a modern, decoupled frontend utilizing Node.js, Express, and
+
+Kraken.js framework.
+
+• Modernized legacy XML/SOAP services into RESTful APIs, reducing API response times by 35% and
+
+simplifying downstream integrations.
+
+•Delivered high-quality features in an accelerated Agile/Scrum environment utilizing Apache Kafka for
+
+real-time event logging during a major corporate reorg.
+
+EDUCATION
+San José State University, Bachelor of Science in Computer Science
+
+09/2011 – 05/2015 | San Jose, CA
+
+SKILLS
+Frontend React, Next.js, TypeScript, JavaScript, Vue, Angular, Redux, Tailwind CSS, Bootstrap, SCSS, Material UI
+Backend & APIs Python, Node.js, FastAPI, Flask, Go, Ruby on Rails (Sorbet), Java, Spring Framework, REST APIs, GraphQL, Express, Microservices
+Databases & Messaging PostgreSQL, MySQL, MongoDB, DynamoDB, Oracle, Cassandra, Redis, Apache Kafka
+AI RAG, Fine-tuning, VectorDB, Pinecone, LLM Integration, MCP, OCR, LangChain, Claude, GPT, OpenAI
+Cloud & DevOps Docker, AWS, GCP, Microsoft Azure, CI/CD, Terraform, Jenkins
+Other WebSockets, Celery, Salesforce, NetSuite, QuickBooks, GitHub, Slack, Jira
