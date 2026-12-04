@@ -1,5 +1,5 @@
 Candidate: Namanh Nguyen
-Label: fintech full stack
+Label: namanh-5
 Role: Senior Fintech Full-Stack Engineer | Financial Products
 PDF: Namanh_Nguyen_Fintech_Full_Stack.pdf
 ---

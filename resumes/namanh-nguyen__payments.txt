@@ -1,5 +1,5 @@
 Candidate: Namanh Nguyen
-Label: payments
+Label: namanh-1
 Role: Software Engineer | Fintech & Payment Processing | Banking APIs
 PDF: Namanh_Nguyen_Payments.pdf
 ---

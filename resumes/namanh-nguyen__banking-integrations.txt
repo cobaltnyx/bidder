@@ -1,5 +1,5 @@
 Candidate: Namanh Nguyen
-Label: banking integrations
+Label: namanh-4
 Role: Software Engineer | Banking APIs & Financial Integrations
 PDF: Namanh_Nguyen_Banking_Integrations.pdf
 ---

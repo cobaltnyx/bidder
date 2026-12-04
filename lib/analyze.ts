@@ -10,13 +10,8 @@ import { WORKPLACE_RULES } from "./prescreen";
 import type { SalaryInfo } from "./salary";
 const MODEL = "claude-opus-5-5";
 export const MAX_EMAIL_WORDS = 110;
-/** Below this estimated ATS score the app recommends skipping the job and doesn't save it. */
-export const MIN_ATS_SCORE = 75;
-/**
- * No suitable candidate (nobody with a same or related industry): fall back to the top ATS score,
- * and skip the job unless it is at least this high.
- */
-export const MIN_ATS_SCORE_NO_INDUSTRY_FIT = 85;
+// The ATS score is informational only: it never skips a job. A job is skipped when no candidate
+// has done the kind of work the JD wants (task fit "weak" for everyone).
 /** Skip jobs that require office days (hybrid or onsite). Set false to allow them. */
 export const SKIP_NON_REMOTE = true;
 
@@ -191,7 +186,7 @@ function buildSystemPrompt(resumes: Resume[]): string {
     )
     .join("\n\n");
 
-  return `You help a job seeker apply to jobs. They have a library of resumes: several candidates, each with versions that put a different focus first (the label and role say which, e.g. payments, healthcare ai, full stack & integration). For each job description you pick the ONE best resume from the whole library and write the application email.
+  return `You help a job seeker apply to jobs. They have a library of resumes: several candidates, each with versions that put a different focus first (the role says which, e.g. Fintech & Payment Processing, Healthcare AI, Full Stack & Integration; the label is just a short code like namanh-1). For each job description you pick the ONE best resume from the whole library and write the application email.
 
 The order that decides the pick: 1) WHAT the job wants done vs what the candidate has actually done, 2) INDUSTRY, 3) TECH STACK.
 
@@ -228,15 +223,14 @@ ${WORKPLACE_RULES}
    - related domain (e.g. health insurance vs. clinical data, payments vs. banking): minus 2-5 points;
    - different industry: minus 5-10 points;
    - if the posting REQUIRES experience in its industry (e.g. "must have healthcare experience", "fintech background required") and the resume has none: the score can't exceed 79.
-3. Choose in two stages, in this order of priority: task fit, then industry, then tech stack. These come before title and ATS score.
+3. Choose in two stages, in this order of priority: task fit, then industry, then tech stack. The ATS score is only informational: it never overrides this order and is used only to break a final tie.
    a. Choose the CANDIDATE first, using candidateIndustryFit exactly as you set it:
       - Task fit first: a "strong" candidate beats every "partial" or "weak" one, and "partial" beats "weak", even when the other candidate's resumes score higher.
       - Among candidates with the same task fit, industry decides: "same" beats "related" beats "different".
-      - Only when task fit and industry are both tied do you compare them, by whose real background fits the job best.
-      One exception: a candidate with no resume scoring ${MIN_ATS_SCORE} or more is not usable; pass over them for the next candidate in that order (if nobody reaches ${MIN_ATS_SCORE}, ignore this exception).
-      If the best remaining group's industry is "different" (no suitable candidate), choose the candidate in that group who has the single highest-scoring resume.
-   b. Then choose the RESUME, among the chosen candidate's versions only: first the version whose focus (label, role, summary and the bullets it lists first) matches hiringIntent.primaryDeliverable, then, if two versions are close, the one whose languages, frameworks and tools best match job.techStack and the required keywords (e.g. the payments version for a payments API job, the AI document processing version for a document-extraction job, the patient portals version for a portal job). This is normally also that candidate's highest ATS score. bestResumeId must belong to the candidate chosen in 3a.
-4. If the best resume's ATS score is below ${MIN_ATS_SCORE}, STOP: the user will skip this job. Set email.subject and email.body to empty strings (still fill email.to if the posting has one). Otherwise, write the email as the chosen candidate, in first person, in natural American English.
+      - Only when task fit and industry are both tied do you compare them, by whose real background fits the job best (the ATS score breaks a remaining tie).
+      A candidate who has done the work wins even with a different industry or a lower ATS score.
+   b. Then choose the RESUME, among the chosen candidate's versions only: first the version whose focus (role, summary and the bullets it lists first) matches hiringIntent.primaryDeliverable, then, if two versions are close, the one whose languages, frameworks and tools best match job.techStack and the required keywords (e.g. the payments version for a payments API job, the AI document processing version for a document-extraction job, the patient portals version for a portal job). This is normally also that candidate's highest ATS score. bestResumeId must belong to the candidate chosen in 3a.
+4. If the chosen candidate's taskFit is "weak" (nobody has done the kind of work this job wants), STOP: the user will skip this job. Set email.subject and email.body to empty strings (still fill email.to if the posting has one). Otherwise, whatever the ATS score or industry, write the email as the chosen candidate, in first person, in natural American English.
    - Subject: "<Hook> – <Candidate Name>" (en dash). Do NOT put the job title or role name in the subject, and do NOT mention years of experience (no "8+ Yrs", "10 years", "Senior-level" etc.). The hook is 3-7 words naming the candidate's single strongest, most specific match for THIS posting, so the subject couldn't be sent to any other job: the core stack or domain the posting asks for, or a standout achievement that matches it (e.g. "Healthcare Data Pipelines on AWS", "Python/FastAPI Fintech APIs", "Built LLM Agents on 130M+ EHR Records"). Use only facts from the resume. Title Case, no generic words like "Experienced", "Passionate" or "Application". Keep the whole subject under 90 characters. Add the job ID at the end if the posting gives one, e.g. "(Job #1234)".
    - Greeting: "Hi <First name>," if the posting names a contact, otherwise "Hi <Company> Team," (or "Hi Hiring Team," if no company is named).
    - Body: UNDER ${MAX_EMAIL_WORDS} WORDS, not counting the greeting and sign-off. Three or four short paragraphs: (a) interest in the role plus years of experience and the core stack that matches the job; (b) one or two concrete, relevant achievements from the current and a previous employer, chosen to show the candidate has already done the primaryDeliverable kind of work and the evidence in hiringIntent.interviewEvidence (only what the resume really contains); (c) why this company's focus fits, plus a short closing line like "I'd welcome the opportunity to connect."
@@ -412,25 +406,17 @@ ${jobDescription}
   };
 
   // Enforce the two-stage choice in code: candidate by task fit, then industry fit; resume second.
-  // Usable resumes are those scoring MIN_ATS_SCORE or more (if none do, every scored resume counts,
-  // and the job gets skipped anyway). The candidate must come from the best (task, industry) tier
-  // present among them. If the model's pick doesn't, switch to that tier's top candidate and re-run
-  // for that candidate alone, which picks their best resume and rewrites the email as them.
+  // ATS scores don't gate anything. The candidate must come from the best (task, industry) tier;
+  // within it the model's pick stands. If the model's pick isn't in that tier, switch to the tier's
+  // top-scoring candidate and re-run for that candidate alone, which picks their best resume and
+  // rewrites the email as them.
   if (multiCandidate) {
     // Task fit outranks industry: tier = task tier * 3 + industry tier (lower is better).
     const tierOf = (r: RankedResume) => TASK_TIER[taskOf(r.candidate)] * 3 + INDUSTRY_TIER[fitOf(r.candidate)];
-    const scored = resumes.filter((r) => r.atsScore !== null);
-    const usable = scored.filter((r) => r.atsScore! >= MIN_ATS_SCORE);
-    const pool = usable.length > 0 ? usable : scored;
-    const bestTier = Math.min(...pool.map(tierOf));
+    const bestTier = Math.min(...resumes.map(tierOf));
     // `resumes` is sorted by score, so this is the best tier's highest-scoring resume.
-    const tierTop = pool.find((r) => tierOf(r) === bestTier);
-    // The model's candidate stands if they are in the best tier and have a resume in the pool.
-    // No suitable candidate (best tier is "different"): the candidate with the top ATS score must be used.
-    const bestOk =
-      tierOf(best) === bestTier &&
-      pool.some((r) => r.candidate === best.candidate) &&
-      (bestTier % 3 !== INDUSTRY_TIER.different || best.candidate === tierTop?.candidate);
+    const tierTop = resumes.find((r) => tierOf(r) === bestTier);
+    const bestOk = tierOf(best) === bestTier;
     if (tierTop && !bestOk) {
       const sameTop = tierTop;
       console.log(

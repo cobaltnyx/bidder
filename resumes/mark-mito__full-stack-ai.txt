@@ -1,5 +1,5 @@
 Candidate: Mark Mito
-Label: full stack & ai
+Label: mark-2
 Role: Full Stack & AI Engineer
 PDF: Mark_Mito_Full_Stack_AI.pdf
 ---

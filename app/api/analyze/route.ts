@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
-import { analyzeJob, MIN_ATS_SCORE, MIN_ATS_SCORE_NO_INDUSTRY_FIT, SKIP_NON_REMOTE, type AnalyzeResult } from "@/lib/analyze";
+import { analyzeJob, SKIP_NON_REMOTE, type AnalyzeResult } from "@/lib/analyze";
 import { isRemoteRocketshipJob, normalizeCompanyUrl } from "@/lib/contact";
 import { findAppliedCompany, saveJob } from "@/lib/jobLog";
 import { findCompanySize, isTooLargeToApply, MAX_COMPANY_MEMBERS, type CompanySize } from "@/lib/companySize";
@@ -100,21 +100,13 @@ export async function POST(req: Request) {
       return NextResponse.json(result);
     }
 
-    // Weak match: recommend skipping. Stop the lookups and don't save the job.
-    // A missing score (null) is "unknown", not 0: never recommend skipping on it.
+    // No resume shows the work the job wants (task fit "weak" even for the best candidate): recommend
+    // skipping. Stop the lookups and don't save the job. The ATS score and industry never skip a job.
     // Hybrid / onsite: the user only applies to fully remote jobs. Same handling.
     const skipReasons: string[] = [];
-    if (result.best.atsScore !== null && result.best.atsScore < MIN_ATS_SCORE) {
-      skipReasons.push(`The best resume scores only ${result.best.atsScore}% (below ${MIN_ATS_SCORE}%).`);
-    } else if (
-      result.analysis.industryMatch === "different" &&
-      result.best.atsScore !== null &&
-      result.best.atsScore < MIN_ATS_SCORE_NO_INDUSTRY_FIT
-    ) {
-      // No candidate with a same or related industry: only a very strong match is worth applying.
-      skipReasons.push(
-        `No candidate has a same or related industry (${result.analysis.job.industryCategory}), and the top resume scores only ${result.best.atsScore}% (below ${MIN_ATS_SCORE_NO_INDUSTRY_FIT}%).`,
-      );
+    if (result.analysis.taskMatch === "weak") {
+      const wants = result.analysis.hiringIntent.primaryDeliverable;
+      skipReasons.push(`No resume shows the work this job wants${wants ? `: ${wants}` : ""}.`);
     }
     // Remote / clearance again, from the analysis, in case the pre-check failed.
     skipReasons.push(...dealBreakers(result.analysis.job, SKIP_NON_REMOTE));
