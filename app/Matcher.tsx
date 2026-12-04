@@ -521,6 +521,52 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
                     {result.analysis.job.techStack.map((t) => <span key={t} className="tag">{t}</span>)}
                   </span>
                 </div>
+                {result.analysis.hiringIntent && (() => {
+                  const h = result.analysis.hiringIntent;
+                  const basis = (b: "explicit" | "inferred") => (
+                    <span className={`pill ${b === "explicit" ? "good" : "ok"}`}>{b}</span>
+                  );
+                  const list = (title: string, items: string[]) =>
+                    items.length > 0 && (
+                      <div className="small-text">
+                        <strong>{title}</strong>
+                        <ul>{items.map((t) => <li key={t}>{t}</li>)}</ul>
+                      </div>
+                    );
+                  return (
+                    <div className="fact">
+                      <span className="k">Hiring for</span>
+                      <span className="v">
+                        {h.coreRequirement}{" "}
+                        <span className={`pill ${h.confidence === "high" ? "good" : h.confidence === "medium" ? "ok" : "low"}`}>
+                          {h.confidence} confidence
+                        </span>
+                        <details>
+                          <summary className="muted small-text">Hiring manager&apos;s read</summary>
+                          <div className="small-text">
+                            <strong>Problem to solve</strong> {basis(h.problemBasis)}
+                            <div>{h.problem}</div>
+                          </div>
+                          {h.revealingQuotes.length > 0 && (
+                            <div className="small-text">
+                              <strong>From the JD</strong>
+                              {h.revealingQuotes.map((q) => <blockquote key={q} className="muted">“{q}”</blockquote>)}
+                            </div>
+                          )}
+                          {h.differentiators.length > 0 && (
+                            <div className="small-text">
+                              <strong>Top differentiators</strong>
+                              <ol>{h.differentiators.map((d) => <li key={d.item}>{d.item} {basis(d.basis)}</li>)}</ol>
+                            </div>
+                          )}
+                          {list("Mandatory screening", h.mandatory)}
+                          {list("Evidence to get an interview", h.interviewEvidence)}
+                          {list("Secondary / optional", h.secondary)}
+                        </details>
+                      </span>
+                    </div>
+                  );
+                })()}
                 {result.analysis.job.industry && (
                   <div className="fact">
                     <span className="k">Industry</span>
