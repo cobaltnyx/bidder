@@ -205,7 +205,7 @@ function InterviewCard({ resumeId, candidate, jobDescription }: { resumeId: stri
 }
 
 /** Candidates checked by default under "Choose from". Others start unchecked. */
-const DEFAULT_CANDIDATES = ["Michael Ramos", "Namanh Nguyen"];
+const DEFAULT_CANDIDATES = ["Michael Ramos", "Namanh Nguyen", "Mark Mito"];
 
 export default function Matcher({ candidates }: { candidates: string[] }) {
   const [jd, setJd] = useState("");
