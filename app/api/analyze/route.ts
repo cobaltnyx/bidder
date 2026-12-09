@@ -3,7 +3,6 @@ import { NextResponse } from "next/server";
 import { analyzeJob, SKIP_NON_REMOTE, type AnalyzeResult } from "@/lib/analyze";
 import { isRemoteRocketshipJob, normalizeCompanyUrl } from "@/lib/contact";
 import { findAppliedCompany, saveJob } from "@/lib/jobLog";
-import { findCompanySize, isTooLargeToApply, MAX_COMPANY_MEMBERS, type CompanySize } from "@/lib/companySize";
 import { verifyEmailDomain } from "@/lib/emailDomain";
 import { dealBreakers, prescreenJob } from "@/lib/prescreen";
 import { researchSalary, salaryFromPosting, type SalaryInfo } from "@/lib/salary";
@@ -40,16 +39,8 @@ export async function POST(req: Request) {
   }
 
   try {
-    // Company size (LinkedIn): jobs at companies of MAX_COMPANY_MEMBERS or more are skipped.
-    // With a website, the size lookup starts now, alongside the analysis.
-    const sizeAbort = new AbortController();
     const salaryAbort = new AbortController();
-    const stopAll = () => { sizeAbort.abort(); salaryAbort.abort(); };
-
-    let sizePromise: Promise<CompanySize> | null = companyUrl
-      ? findCompanySize({ url: companyUrl }, sizeAbort.signal)
-      : null;
-    sizePromise?.catch(() => {});
+    const stopAll = () => { salaryAbort.abort(); };
 
     // Deal-breaker pre-check (remote / clearance) on the JD alone, in parallel with the full analysis.
     // It finishes first; if the job must be skipped, the resume scoring is cancelled right away.
@@ -117,33 +108,6 @@ export async function POST(req: Request) {
       return NextResponse.json(result);
     }
 
-    // No website: look up the size by the company name from the posting.
-    if (!sizePromise && result.analysis.job.company.trim()) {
-      sizePromise = findCompanySize({ name: result.analysis.job.company }, sizeAbort.signal);
-      sizePromise.catch(() => {});
-    }
-
-    if (sizePromise) {
-      try {
-        result.companySize = await sizePromise;
-      } catch (sizeErr) {
-        console.error("Company size lookup failed:", sizeErr); // unknown size: the job is not skipped for size
-      }
-    }
-
-    // Too big: MAX_COMPANY_MEMBERS people or more on LinkedIn. Skip the job: stop the lookups, don't save.
-    if (result.companySize && isTooLargeToApply(result.companySize)) {
-      stopAll();
-      const cs = result.companySize;
-      result.skipRecommended = true;
-      result.skipReasons = [
-        `${cs.company || "The company"} has ${
-          cs.linkedinMembers > 0 ? `${cs.linkedinMembers.toLocaleString()} people on LinkedIn` : `${cs.size} employees on LinkedIn`
-        } (${MAX_COMPANY_MEMBERS} or more).`,
-      ];
-      return NextResponse.json(result);
-    }
-
     try {
       result.salary = await salaryPromise;
     } catch (salaryErr) {
@@ -174,20 +138,8 @@ export async function POST(req: Request) {
         emailToSource: result.analysis.email.to.trim() ? "job posting" : "",
         emailSubject: result.analysis.email.subject,
         emailBody: result.analysis.email.body,
-        // The website typed in; otherwise the one the company-size lookup found; otherwise the verified email domain.
-        companyUrl:
-          companyUrl ||
-          result.companySize?.website ||
-          (result.emailDomain?.domain ? `https://${result.emailDomain.domain}` : ""),
-        companySize: result.companySize
-          ? {
-              size: result.companySize.size,
-              linkedinMembers: result.companySize.linkedinMembers,
-              linkedinUrl: result.companySize.linkedinUrl,
-              source: result.companySize.sizeSource,
-              verified: result.companySize.verified,
-            }
-          : null,
+        // The website typed in; otherwise the verified email domain.
+        companyUrl: companyUrl || (result.emailDomain?.domain ? `https://${result.emailDomain.domain}` : ""),
         emailDomain: result.emailDomain?.domain ?? "",
         salary: result.salary,
         industry: result.analysis.job.industry,

@@ -4,7 +4,6 @@ import { z } from "zod";
 import { loadResumes, type Resume } from "./resumes";
 import { scoreResume, type Keyword } from "./ats";
 import type { AlreadyApplied } from "./jobLog";
-import type { CompanySize } from "./companySize";
 import type { EmailDomain } from "./emailDomain";
 import { WORKPLACE_RULES } from "./prescreen";
 import type { SalaryInfo } from "./salary";
@@ -263,7 +262,6 @@ export type AnalyzeResult = {
   resumes: RankedResume[];
   best: RankedResume;
   savedTo?: string; // set by the API route after logging the job
-  companySize?: CompanySize; // set by the API route: LinkedIn company size
   emailDomain?: EmailDomain; // set by the API route: company email domain verified by DNS MX lookup
   salary?: SalaryInfo; // set by the API route: posted pay, or researched market pay + what to ask for
   salaryError?: string;
