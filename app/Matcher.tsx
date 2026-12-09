@@ -295,7 +295,7 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
       </header>
 
       <section className="card">
-        <label className="field-label" htmlFor="company-url">Company website (optional, checks company size)</label>
+        <label className="field-label" htmlFor="company-url">Company website (optional)</label>
         <input
           id="company-url"
           value={companyUrl}
@@ -504,31 +504,6 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
                     <span className="k">Salary</span>
                     <span className="v">
                       {result.salary ? <SalaryView s={result.salary} /> : <span className="muted small-text">Salary research failed: {result.salaryError}</span>}
-                    </span>
-                  </div>
-                )}
-                {result.companySize && (
-                  <div className="fact">
-                    <span className="k">Size</span>
-                    <span className="v" title={result.companySize.note}>
-                      {result.companySize.size === "unknown" ? (
-                        <span className="muted">Unknown</span>
-                      ) : (
-                        <>{result.companySize.size} employees</>
-                      )}
-                      {result.companySize.linkedinMembers > 0 && (
-                        <span className="muted"> · {result.companySize.linkedinMembers.toLocaleString()} on LinkedIn</span>
-                      )}
-                      {result.companySize.sizeSource === "other" && <span className="muted small-text"> (not from LinkedIn)</span>}
-                      {result.companySize.size !== "unknown" && !result.companySize.verified && (
-                        <span className="muted small-text"> (unverified)</span>
-                      )}
-                      {result.companySize.linkedinUrl && (
-                        <>
-                          {" "}
-                          <a className="small-text" href={result.companySize.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>
-                        </>
-                      )}
                     </span>
                   </div>
                 )}
