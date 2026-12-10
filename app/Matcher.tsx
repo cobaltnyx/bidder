@@ -204,6 +204,57 @@ function InterviewCard({ resumeId, candidate, jobDescription }: { resumeId: stri
   );
 }
 
+const MATCH_TEXT: Record<string, string> = { same: "same industry", related: "related industry", different: "different industry" };
+const MATCH_CLASS: Record<string, string> = { same: "good", related: "ok", different: "low" };
+const TASK_TEXT: Record<string, string> = { strong: "has done this work", partial: "similar work", weak: "hasn't done this work" };
+
+/** The job's industry and, for every candidate analyzed, their employers' industries, industry match and task fit. */
+function IndustryCard({ result }: { result: AnalyzeResult }) {
+  const { job, candidateIndustryFit } = result.analysis;
+  if (!job.industry && candidateIndustryFit.length === 0) return null;
+  const chosen = result.best?.candidate;
+  // Each candidate's best ATS score, for reference only.
+  const topScore = (c: string) =>
+    result.resumes.filter((r) => r.candidate.toLowerCase() === c.trim().toLowerCase() && r.atsScore !== null)
+      .reduce<number | null>((m, r) => (m === null || r.atsScore! > m ? r.atsScore : m), null);
+  const task = (t: string) => {
+    const k = t.trim().toLowerCase();
+    return k.startsWith("strong") ? "strong" : k.startsWith("partial") ? "partial" : "weak";
+  };
+  return (
+    <section className="card">
+      <h2>Industry</h2>
+      <div className="facts">
+        <div className="fact">
+          <span className="k">Job</span>
+          <span className="v">
+            {job.industry || "Not stated"} {job.industryCategory && <span className="tag sm">{job.industryCategory}</span>}
+          </span>
+        </div>
+        {candidateIndustryFit.map((f) => {
+          const t = task(f.taskFit);
+          const score = topScore(f.candidate);
+          return (
+            <div className="fact" key={f.candidate}>
+              <span className="k">{f.candidate}</span>
+              <span className="v">
+                <span className={`pill ${MATCH_CLASS[f.match] ?? "low"}`}>{MATCH_TEXT[f.match] ?? f.match}</span>{" "}
+                <span className={`pill ${t === "strong" ? "good" : t === "partial" ? "ok" : "low"}`}>{TASK_TEXT[t]}</span>
+                {score !== null && <span className="muted small-text"> · best ATS {score}%</span>}
+                {f.candidate.trim().toLowerCase() === chosen?.toLowerCase() && !result.skipRecommended && (
+                  <span className="tag sm"> chosen</span>
+                )}
+                {f.employers && <div className="muted small-text">{f.employers}</div>}
+                {f.taskEvidence && <div className="muted small-text">{f.taskEvidence}</div>}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 /** Candidates checked by default under "Choose from". Others start unchecked. */
 const DEFAULT_CANDIDATES = ["Michael Ramos", "Namanh Nguyen", "Mark Mito"];
 
@@ -375,6 +426,8 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
           </p>
         </section>
       )}
+      {/* Skipped after the analysis: still show the industry read for each candidate. */}
+      {!preSkip && result?.skipRecommended && !applied && <IndustryCard result={result} />}
 
       {result && best && !result.skipRecommended && (
         <>
@@ -537,6 +590,8 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
               <ScoreRing value={best.atsScore} label="Est. ATS score" />
             </div>
           </section>
+
+          <IndustryCard result={result} />
 
           {!result.skipRecommended && (
           <section className="card">
