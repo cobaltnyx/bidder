@@ -28,6 +28,9 @@ export default async function HistoryPage() {
     emailSubject: j.emailSubject ?? "",
     emailBody: j.emailBody ?? "", // only saved for jobs analyzed after 2026-11-18
     salary: j.salary ?? null, // posted pay and/or market research, plus the ask; absent on older jobs
+    industry: j.industry ?? "",
+    industryCategory: j.industryCategory ?? "",
+    industryMatch: j.industryMatch ?? "",
   }));
   const resumes: ResumeInfo[] = loadResumes().map((r) => ({ candidate: r.candidate, label: r.label, pdf: r.pdf }));
   return <History rows={rows} resumes={resumes} />;

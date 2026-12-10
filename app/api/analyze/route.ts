@@ -143,6 +143,7 @@ export async function POST(req: Request) {
         emailDomain: result.emailDomain?.domain ?? "",
         salary: result.salary,
         industry: result.analysis.job.industry,
+        industryCategory: result.analysis.job.industryCategory,
         industryMatch: result.analysis.industryMatch,
         workplace: result.analysis.job.workplace,
         location: result.analysis.job.location,

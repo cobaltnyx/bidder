@@ -156,6 +156,7 @@ th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--bor
 th { font-size: 12px; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
 tr.clickable { cursor: pointer; }
 tr.clickable:hover td { background: color-mix(in srgb, var(--accent) 4%, transparent); }
+tr.clickable.on td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 tr.is-best { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .wrap.wide { max-width: 1240px; }
 .top.row.spread { align-items: flex-end; }
