@@ -27,6 +27,7 @@ export type JobLogEntry = {
     verified: boolean;
   } | null;
   industry?: string; // company's business domain
+  industryCategory?: string; // one of INDUSTRY_CATEGORIES (lib/analyze.ts), e.g. "healthcare", "fintech"
   industryMatch?: string; // "same" | "related" | "different" for the chosen resume
   workplace?: string; // "remote" | "hybrid" | "onsite" | "unknown"
   location?: string;

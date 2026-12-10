@@ -27,6 +27,9 @@ export type HistoryRow = {
   emailSubject: string;
   emailBody: string;
   salary: SalaryInfo | null;
+  industry: string; // the company's business in plain words; "" on older jobs
+  industryCategory: string; // e.g. "healthcare", "fintech"; "" when not recorded
+  industryMatch: string; // chosen candidate vs the job's industry: "same" | "related" | "different" | ""
 };
 
 /** "$150k–$180k (quote)" from the posting itself, or why there is none. */
@@ -696,6 +699,147 @@ function Timeline({ rows }: { rows: HistoryRow[] }) {
   );
 }
 
+/* ---------- Applications by industry ---------- */
+
+const NOT_RECORDED = "not recorded";
+
+type IndustryStat = {
+  key: string; // industryCategory, or NOT_RECORDED
+  count: number;
+  byCandidate: Record<string, number>;
+  sameMatch: number; // jobs where the chosen candidate had worked in this industry
+  matchKnown: number; // jobs with an industry match recorded
+  avgAts: number | null;
+  examples: string[]; // a few of the companies' plain-words industries
+};
+
+function industryStats(rows: HistoryRow[]): IndustryStat[] {
+  const map = new Map<string, IndustryStat & { scores: number[] }>();
+  for (const r of rows) {
+    const key = r.industryCategory || NOT_RECORDED;
+    let s = map.get(key);
+    if (!s) {
+      s = { key, count: 0, byCandidate: {}, sameMatch: 0, matchKnown: 0, avgAts: null, examples: [], scores: [] };
+      map.set(key, s);
+    }
+    s.count++;
+    s.byCandidate[r.candidate] = (s.byCandidate[r.candidate] ?? 0) + 1;
+    if (r.industryMatch) {
+      s.matchKnown++;
+      if (r.industryMatch === "same") s.sameMatch++;
+    }
+    if (r.atsScore !== null) s.scores.push(r.atsScore);
+    if (r.industry && s.examples.length < 5) s.examples.push(`${r.company}: ${r.industry}`);
+  }
+  return [...map.values()]
+    .map(({ scores, ...s }) => ({ ...s, avgAts: scores.length ? Math.round(scores.reduce((a, x) => a + x, 0) / scores.length) : null }))
+    .sort((a, b) => (a.key === NOT_RECORDED ? 1 : b.key === NOT_RECORDED ? -1 : b.count - a.count));
+}
+
+function IndustryBreakdown({
+  rows,
+  picked,
+  onPick,
+}: {
+  rows: HistoryRow[];
+  picked: string;
+  onPick: (key: string) => void;
+}) {
+  const stats = industryStats(rows);
+  const max = Math.max(1, ...stats.map((s) => s.count));
+  // Same candidate colors as "Applications over time".
+  const candidates = [...new Set(rows.map((r) => r.candidate))].sort();
+  const color = (c: string) => `var(--series-${(candidates.indexOf(c) % 4) + 1})`;
+  const total = rows.length;
+
+  return (
+    <section className="card">
+      <div className="row spread">
+        <h2>Applications by industry</h2>
+        <span className="muted small-text">
+          {stats.filter((s) => s.key !== NOT_RECORDED).length} industries across {total} jobs
+          {picked && (
+            <>
+              {" · "}
+              <button type="button" className="link-btn" onClick={() => onPick("")}>Show all industries</button>
+            </>
+          )}
+        </span>
+      </div>
+      <p className="muted small-text">
+        Which industries you applied to, split by candidate. &quot;Same-industry pick&quot; = how often the chosen candidate had
+        worked in that industry. Click a row to narrow the page to that industry.
+      </p>
+      {stats.length === 0 ? (
+        <p className="muted">No jobs to analyze.</p>
+      ) : (
+        <>
+          {candidates.length > 1 && (
+            <div className="legend">
+              {candidates.map((c) => (
+                <span key={c} className="legend-item"><span className="swatch" style={{ background: color(c) }} /> {c}</span>
+              ))}
+            </div>
+          )}
+          <div className="table-wrap">
+            <table className="history usage">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Industry</th>
+                  <th>Jobs</th>
+                  <th className="bar-col"></th>
+                  <th>Same-industry pick</th>
+                  <th>Avg ATS</th>
+                </tr>
+              </thead>
+              <tbody>
+                {stats.map((s, i) => (
+                  <tr
+                    key={s.key}
+                    className={`clickable ${picked === s.key ? "on" : ""}`}
+                    onClick={() => onPick(picked === s.key ? "" : s.key)}
+                    title={[
+                      ...Object.entries(s.byCandidate).sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c}: ${n}`),
+                      ...(s.examples.length ? ["", ...s.examples] : []),
+                    ].join("\n")}
+                  >
+                    <td className="muted small-text">{i + 1}</td>
+                    <td>
+                      {s.key === NOT_RECORDED ? <span className="muted">Not recorded</span> : <span className="tag sm">{s.key}</span>}
+                    </td>
+                    <td className="num">
+                      {s.count}
+                      <span className="muted small-text"> ({total ? Math.round((s.count / total) * 100) : 0}%)</span>
+                    </td>
+                    <td className="bar-col">
+                      <div className="bar-track" style={{ display: "flex", width: `${(s.count / max) * 100}%` }}>
+                        {candidates.filter((c) => s.byCandidate[c]).map((c) => (
+                          <div key={c} style={{ flexGrow: s.byCandidate[c], background: color(c) }} />
+                        ))}
+                      </div>
+                    </td>
+                    <td>
+                      {s.matchKnown === 0 ? (
+                        <span className="muted">-</span>
+                      ) : (
+                        <span className={`pill ${s.sameMatch / s.matchKnown >= 0.6 ? "good" : s.sameMatch / s.matchKnown >= 0.3 ? "ok" : "low"}`}>
+                          {Math.round((s.sameMatch / s.matchKnown) * 100)}%
+                        </span>
+                      )}
+                    </td>
+                    <td>{s.avgAts === null ? <span className="muted">-</span> : <span className={`pill ${scoreClass(s.avgAts)}`}>{s.avgAts}</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
 /** Merge common spellings of the same technology. */
 const TECH_ALIASES: Record<string, string> = {
   postgres: "postgresql",
@@ -848,6 +992,7 @@ export default function History({ rows, resumes }: { rows: HistoryRow[]; resumes
   const [sizes, setSizes] = useState<string[]>([]); // empty = all sizes
   const [candidate, setCandidate] = useState("");
   const [query, setQuery] = useState("");
+  const [industry, setIndustry] = useState(""); // an industryCategory, NOT_RECORDED, or "" for all
 
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -859,6 +1004,7 @@ export default function History({ rows, resumes }: { rows: HistoryRow[]; resumes
   const shown = rows.filter((r) => {
     if (sizes.length && !sizes.includes(sizeGroup(r.size))) return false;
     if (candidate && r.candidate !== candidate) return false;
+    if (industry && (r.industryCategory || NOT_RECORDED) !== industry) return false;
     const q = query.trim().toLowerCase();
     if (
       q &&
@@ -936,6 +1082,8 @@ export default function History({ rows, resumes }: { rows: HistoryRow[]; resumes
       </section>
 
       <Timeline rows={shown} />
+
+      <IndustryBreakdown rows={shown} picked={industry} onPick={setIndustry} />
 
       {SHOW_RESUME_USAGE && <ResumeUsage usage={usage} total={shown.length} />}
 
