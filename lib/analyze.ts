@@ -88,20 +88,18 @@ export const AnalysisSchema = z.object({
     .array(
       z.object({
         candidate: z.string().describe("Candidate name exactly as in the resume library"),
+        // Plain strings, not enums or extra fields: this array sits near the structured-output grammar
+        // size limit (adding two fields here broke it). Level + evidence share one string, split after parsing.
         employers: z.string().describe("The candidate's employers with each one's industry category, e.g. 'Truveta (healthcare), Uber Health (healthcare)'"),
         match: z
-          .enum(["same", "related", "different"])
-          .describe("same = has worked at a company in the job's industryCategory; related = adjacent; different = none"),
-        stackFit: z
           .string()
-          .describe("One word: strong, partial or weak. Does this candidate's real work (bullets, not skills lists) use job.techStack, the most central technologies first? strong = the core stack used in real work; partial = some of it, or close equivalents; weak = little of it"),
-        stackEvidence: z.string().describe("Which of job.techStack the candidate used, at which employer, and what is missing"),
-        taskFit: z
+          .describe("One word: same = has worked at a company in the job's industryCategory; related = adjacent; different = none"),
+        stack: z
           .string()
-          .describe("One word: strong, partial or weak. Has this candidate actually done the job's primaryAction + primaryDeliverable (or the same kind of work)? strong = clearly done it; partial = similar or part of it; weak = not really"),
-        taskEvidence: z
+          .describe("'strong', 'partial' or 'weak', then ' - ' and the evidence. Does this candidate's real work (bullets, not skills lists) use job.techStack, most central first? strong = the core stack used in real work; partial = some of it or close equivalents; weak = little of it. Evidence: which of job.techStack they used, at which employer, and what is missing"),
+        task: z
           .string()
-          .describe("The resume work (employer + what they built/integrated/...) that best matches the deliverable, or why it doesn't"),
+          .describe("'strong', 'partial' or 'weak', then ' - ' and the evidence. Has this candidate actually done the job's primaryAction + primaryDeliverable (or the same kind of work)? strong = clearly done it; partial = similar or part of it; weak = not really. Evidence: the resume work (employer + what they built) that best matches, or why nothing does"),
       }),
     )
     .describe("One entry per eligible candidate (not per resume): industry fit, then stack fit, then task fit, decided BEFORE scoring"),
@@ -129,7 +127,45 @@ export const AnalysisSchema = z.object({
   }),
 });
 
-export type Analysis = z.infer<typeof AnalysisSchema> & {
+export type FitLevel = "strong" | "partial" | "weak";
+
+/** candidateIndustryFit as returned to the app: the model's combined strings split into level + evidence. */
+export type CandidateFit = {
+  candidate: string;
+  employers: string;
+  match: "same" | "related" | "different";
+  stackFit: FitLevel;
+  stackEvidence: string;
+  taskFit: FitLevel;
+  taskEvidence: string;
+};
+
+/** "strong - used React at Zocks" -> { level: "strong", evidence: "used React at Zocks" } */
+function splitFit(s: string): { level: FitLevel; evidence: string } {
+  const t = s.trim();
+  const m = t.match(/^\W*(strong|partial|weak)\b\W*/i);
+  return m
+    ? { level: m[1].toLowerCase() as FitLevel, evidence: t.slice(m[0].length).trim() }
+    : { level: "weak", evidence: t };
+}
+
+function normalizeFit(f: z.infer<typeof AnalysisSchema>["candidateIndustryFit"][number]): CandidateFit {
+  const m = f.match.trim().toLowerCase();
+  const stack = splitFit(f.stack);
+  const task = splitFit(f.task);
+  return {
+    candidate: f.candidate,
+    employers: f.employers,
+    match: m.startsWith("same") ? "same" : m.startsWith("related") ? "related" : "different",
+    stackFit: stack.level,
+    stackEvidence: stack.evidence,
+    taskFit: task.level,
+    taskEvidence: task.evidence,
+  };
+}
+
+export type Analysis = Omit<z.infer<typeof AnalysisSchema>, "candidateIndustryFit"> & {
+  candidateIndustryFit: CandidateFit[];
   /** Industry fit of the chosen resume's candidate (from candidateIndustryFit). */
   industryMatch: "same" | "related" | "different";
   /** Stack fit of the chosen resume's candidate: has used the job's core tech stack in real work. */
@@ -230,9 +266,9 @@ ${WORKPLACE_RULES}
    - Keep explicit requirements apart from inferred intent: mandatory lists only what the JD states; mark each differentiator and the problem "explicit" or "inferred".
    - revealingQuotes are copied word for word from the JD. Never invent requirements, and don't describe any candidate here.
    - confidence: high = the JD states the problem and priorities clearly; medium = partly inferred; low = vague or generic JD.
-1d. Stack fit, BEFORE any scoring. For EACH candidate set stackFit and stackEvidence in candidateIndustryFit: compare job.techStack (most central first) and the required keywords with the technologies the candidate used in real work at their employers, read from the bullets of all their versions, not from skills lists. Every candidate has a version for each main language, so judge the work done with the stack, not whether a version lists it.
+1d. Stack fit, BEFORE any scoring. For EACH candidate set "stack" in candidateIndustryFit (level, then " - " and the evidence): compare job.techStack (most central first) and the required keywords with the technologies the candidate used in real work at their employers, read from the bullets of all their versions, not from skills lists. Every candidate has a version for each main language, so judge the work done with the stack, not whether a version lists it.
    - strong = the job's core language/framework and most of the rest used in real work; partial = some of it, or close equivalents (e.g. NestJS for Express, GCP for AWS); weak = little of it.
-1e. Task fit, BEFORE any scoring. For EACH candidate set taskFit and taskEvidence in candidateIndustryFit: compare hiringIntent.primaryAction + primaryDeliverable (and the secondary ones) with what the candidate actually did at their employers, read from the bullets, not from titles or skills lists.
+1e. Task fit, BEFORE any scoring. For EACH candidate set "task" in candidateIndustryFit (level, then " - " and the evidence): compare hiringIntent.primaryAction + primaryDeliverable (and the secondary ones) with what the candidate actually did at their employers, read from the bullets, not from titles or skills lists.
    - strong = they have done this kind of work: the same action on the same kind of deliverable (e.g. JD wants to BUILD an AI document-extraction pipeline and they built one; JD wants to INTEGRATE EHR systems and they integrated EHR/clinical systems).
    - partial = similar or adjacent work (same action on a different kind of system, or the same system type with a different action), or only part of it.
    - weak = nothing comparable.
@@ -250,7 +286,7 @@ ${WORKPLACE_RULES}
       - Among candidates with the same industry and stack fit, task fit decides: "strong" beats "partial" beats "weak".
       - Only when all three are tied do you compare them, by whose real background fits the job best (the ATS score breaks a remaining tie).
    b. Then choose the RESUME, among the chosen candidate's versions only (industry is the same in all of them): first the version whose main language and framework match job.techStack and the required keywords, then, if two versions are close, the one whose bullets best show hiringIntent.primaryDeliverable (e.g. the Python / AI version for an LLM-agent or ML job, the Java version for a Spring Boot job, the Go / DevOps version for a Kubernetes/Terraform platform job, the Full Stack version for a React + Node.js product job). This is normally also that candidate's highest ATS score. bestResumeId must belong to the candidate chosen in 3a.
-4. If EVERY eligible candidate's taskFit is "weak" (nobody has done the kind of work this job wants), STOP: the user will skip this job. Set email.subject and email.body to empty strings (still fill email.to if the posting has one). Otherwise, whatever the ATS score, industry or the chosen candidate's own task fit, write the email as the chosen candidate, in first person, in natural American English.
+4. If EVERY eligible candidate's task level is "weak" (nobody has done the kind of work this job wants), STOP: the user will skip this job. Set email.subject and email.body to empty strings (still fill email.to if the posting has one). Otherwise, whatever the ATS score, industry or the chosen candidate's own task level, write the email as the chosen candidate, in first person, in natural American English.
 ${EMAIL_RULES}
 
 Here are emails the user has approved before. Match their tone, structure and length:
@@ -340,7 +376,7 @@ export async function analyzeJob(
         {
           role: "user",
           content: `Eligible resume ids: ${eligible.map((r) => r.id).join(", ")}
-${opts.writeEmail ? "\nThis candidate was chosen over others by industry and tech stack. Write the email for them even if their taskFit is weak: the STOP in step 4 does not apply.\n" : ""}
+${opts.writeEmail ? "\nThis candidate was chosen over others by industry and tech stack. Write the email for them even if their task level is weak: the STOP in step 4 does not apply.\n" : ""}
 
 <job_description>
 ${jobDescription}
@@ -380,7 +416,15 @@ ${jobDescription}
   if (!response || !parsed) throw new Error("The model's answer was malformed twice. Please try again.");
 
   // set below
-  const analysis: Analysis = { ...parsed, industryMatch: "different", stackMatch: "weak", taskMatch: "weak", taskEvidence: "", noTaskFit: false };
+  const analysis: Analysis = {
+    ...parsed,
+    candidateIndustryFit: parsed.candidateIndustryFit.map(normalizeFit),
+    industryMatch: "different",
+    stackMatch: "weak",
+    taskMatch: "weak",
+    taskEvidence: "",
+    noTaskFit: false,
+  };
   analysis.job.techStack = analysis.job.techStack.slice(0, 5);
   // Keep only quotes that really appear in the JD (ignoring spacing, case and quote/dash styles).
   const loose = (s: string) =>
@@ -434,12 +478,8 @@ ${jobDescription}
   const entryOf = (c: string) =>
     analysis.candidateIndustryFit.find((f) => f.candidate.trim().toLowerCase() === c.trim().toLowerCase());
   const fitOf = (c: string) => entryOf(c)?.match ?? "different";
-  const level = (s: string | undefined): keyof typeof FIT_TIER => {
-    const t = (s ?? "").trim().toLowerCase();
-    return t.startsWith("strong") ? "strong" : t.startsWith("partial") ? "partial" : "weak";
-  };
-  const stackOf = (c: string) => level(entryOf(c)?.stackFit);
-  const taskOf = (c: string) => level(entryOf(c)?.taskFit);
+  const stackOf = (c: string): FitLevel => entryOf(c)?.stackFit ?? "weak";
+  const taskOf = (c: string): FitLevel => entryOf(c)?.taskFit ?? "weak";
   // Skip only when nobody has done this kind of work. Asked by a parent run (candidate switch),
   // so this run writes the email even if its single candidate's own task fit is weak.
   const noTaskFit = !opts.writeEmail && [...new Set(eligible.map((r) => r.candidate))].every((c) => taskOf(c) === "weak");
