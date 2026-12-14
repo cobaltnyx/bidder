@@ -1,0 +1,69 @@
+Candidate: John Senter
+Label: john-7
+Role: Senior Software Engineer, PHP / Laravel
+PDF: output_profile2/7_PHP_Resume.pdf
+---
+John Senter
+Senior Software Engineer, PHP / Laravel
+
+SUMMARY
+PHP engineer with 10 years of experience across Amazon, Medtronic, Anyscale, and Palantir, including three years as one of the first 10–15 engineers at Anyscale. I build Laravel apps and Shopify and WooCommerce integrations, write production Python as well, and connect e-commerce data to AI agents. I use Claude Code, Cursor, and Copilot every day.
+
+SKILLS
+Languages: PHP, Python, TypeScript, SQL
+Backend: Laravel, Symfony, RabbitMQ, Shopify, WooCommerce
+Frontend: Vue.js, Nuxt.js
+Data & Cloud: MySQL, Redis, AWS, Docker
+AI & Testing: LLM Agents, RAG, Pest, PHPUnit
+
+EXPERIENCE
+
+Senior Software Engineer, Palantir Technologies | Jul 2023 – Present
+- Connect retail customers' e-commerce systems to Palantir Foundry and AIP.
+- Built Laravel services that pull Shopify and WooCommerce orders, returns, and inventory into Foundry.
+- Built an AIP agent that answers questions about returns using live order data and RAG over store policies.
+- Built a Vue and Nuxt portal where store managers review and approve the AI agent's restock suggestions.
+- Added RabbitMQ between integration services so spikes in order volume are absorbed smoothly.
+- Tuned MySQL indexes and added Redis caching to keep the busiest pages fast.
+- Wrote Pest and Playwright tests that run in GitHub Actions on every pull request.
+- Moved two older Symfony integrations to Laravel so they share one codebase and test suite.
+- Use Claude Code and Cursor daily for framework upgrades and tests.
+
+Software Engineer (Early Engineer), Anyscale | Remote | Mar 2020 – Jun 2023
+- Joined Anyscale as one of about 12 engineers and worked across the managed Ray platform during its early growth.
+- Built the usage billing service in Laravel.
+- Built the docs site on WordPress with a custom plugin for versioned documentation.
+- Wrote Python services for Ray cluster management.
+- Built parts of the customer console in React.
+- Set up Docker builds and CI/CD so every merge was built and tested automatically.
+- Worked with early customers on their deployments and helped interview and onboard new engineers.
+
+Software Engineer, Medtronic | Minneapolis, MN | Apr 2018 – Mar 2020
+- Worked on CareLink, Medtronic's platform that collects insulin pump and CGM data for patients and their care teams.
+- Built a Laravel app that handles patient enrollment for clinics.
+- Built a WordPress site with patient education content about insulin pumps and CGMs.
+- Wrote PHPUnit tests and documentation to meet FDA design controls.
+- Handled patient data under HIPAA, including role-based access controls.
+
+Junior Software Engineer (started as Software Engineer Intern), Amazon | Minneapolis, MN | May 2016 – Mar 2018
+- Started as a software engineer intern and joined full time on a Seller Central team serving third-party sellers.
+- Worked on Multi-Channel Fulfillment, which lets Shopify and WooCommerce sellers fulfil their orders through Amazon.
+- Wrote Java services on AWS that generate seller inventory and sales reports.
+- As an intern, built a bulk listing upload checker that catches formatting errors before sellers submit large catalog files.
+
+PROJECTS
+
+E-Commerce Order Sync | Jul 2023 – Mar 2024
+Built Laravel services that pull Shopify and WooCommerce orders, returns, and inventory into Palantir Foundry.
+- Connected retail customers' Shopify and WooCommerce stores to Foundry through Laravel integration services.
+- Added RabbitMQ between integration services so spikes in order volume are absorbed smoothly.
+- Moved two older Symfony integrations to Laravel so they share one codebase and test suite.
+
+Returns Agent and Restock Portal | Apr 2024 – Present
+Built an AIP returns agent and the portal where store managers approve its restock suggestions.
+- The agent answers returns questions using live order data and RAG over store policies.
+- Built a Vue and Nuxt portal where store managers review and approve restock suggestions.
+- Covered both with Pest and Playwright tests running in GitHub Actions on every pull request.
+
+EDUCATION
+B.S., University of Minnesota Twin Cities, Minneapolis, MN | Sep 2012 – May 2016

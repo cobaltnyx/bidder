@@ -1,0 +1,58 @@
+Candidate: Brad
+Label: brad-5
+Role: Senior Software Engineer, Go / DevOps
+PDF: output/5_Go_DevOps_Resume.pdf
+---
+Brad
+Senior Software Engineer, Go / DevOps
+
+SUMMARY
+Senior engineer with 13+ years of experience building backend systems and the infrastructure under them. I started at Google on Google Flights, then spent a decade at startups under 100 people, including a founding engineer role at Northbeam where I built most of the infrastructure from scratch. I prefer boring, repeatable infrastructure: everything in Terraform, GitOps deploys, SLOs that page on user pain rather than CPU graphs. I write Go for high-throughput services and have written production Python since Klaviyo. At Vibe I also run the infrastructure behind our AI features. I use Claude Code, Cursor, and Copilot daily, mostly for Terraform and tests.
+
+SKILLS
+Languages: Go, Python, TypeScript, JavaScript, Bash, SQL
+Frontend: React, Next.js, Tailwind CSS
+Backend: Go (Fiber), gRPC, Node.js, FastAPI, Kafka, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, ECS, EKS, S3, Lambda, RDS), GCP (Cloud Run, GKE), Docker, Kubernetes, Terraform, IaC, Argo CD, GitHub Actions, GitLab CI, Jenkins, Prometheus, Grafana, Datadog, PostgreSQL, Redis
+AI & Data Science: LLMs, OpenAI API, AI Agents, MCP, LangChain, LangGraph
+Testing: Testify, Jest, pytest
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Vibe.co | Remote | May 2024 – Present
+- Built Vibe's ad event ingestion in Go (Fiber) with Kafka as the buffer, so publisher traffic spikes, hundreds of millions of events a day, turn into lag instead of lost events.
+- Split the campaign backend into Go services over gRPC with deadlines and retries set per call; p99 on the campaign API dropped about 60%.
+- Own the AWS setup in Terraform (EKS, RDS, networking, IAM) with Argo CD GitOps, so every change is a reviewed PR and drift shows up right away.
+- Built the infrastructure for Vibe's AI ad creative tool: autoscaling render workers on EKS driven by queue depth, a Python LangGraph agent service, and per-customer OpenAI rate limits so one big advertiser can't exhaust our quota.
+- Wrote an on-call agent that reads Datadog alerts and Kubernetes state through MCP with read-only access and posts a first diagnosis in Slack; it now does the first look on most pages.
+- Defined SLOs for every service in Prometheus and Grafana and moved alerts from resource metrics to error budget burn, which cut noisy pages in half.
+- Cut the AWS bill about 30% with spot nodes for stateless workloads, right-sizing from real usage data, and deleting orphaned resources.
+- Rebuilt CI in GitHub Actions with layer caching and test sharding; pipelines went from 25 minutes to 7.
+- Use Claude Code and Cursor for Terraform modules, Go tests, and migration scripts, always with plan output and review before apply.
+
+Senior Software Engineer (Founding Engineer), Northbeam | Remote | Mar 2020 – Apr 2024
+- Founding engineer at Northbeam; built the infrastructure, CI/CD, and monitoring as the attribution platform grew to hundreds of DTC brands.
+- Wrote the Go collector behind the tracking pixel with Kafka buffering and at-least-once delivery, handling billions of touchpoints a month without losing data during spikes.
+- Started on GCP Cloud Run to keep ops light, then moved to GKE once steady traffic made it cheaper; all of it in Terraform.
+- Built Python ingestion services for Meta, Google Ads, and TikTok with per-account backoff.
+- Set up Datadog, the on-call rotation, and runbooks, and ran blameless postmortems after every major incident.
+- Helped launch Apex, which sends attribution data back to ad platforms to improve bidding.
+- Hired and onboarded engineers as the company grew to about 60 people.
+
+Software Engineer, Klaviyo | Boston, MA | Oct 2016 – Feb 2020
+- Worked on Klaviyo Flows and segmentation in Python and Django.
+- Moved services from hand-managed EC2 boxes into Docker images with Jenkins pipelines, making builds reproducible.
+- Wrote a Go event ingestion service that absorbed Black Friday traffic without extra servers.
+- Made segment refreshes incremental, cutting update time from minutes to seconds.
+- Built sync jobs for the Shopify integration.
+
+Junior Software Engineer, Google | Boston, MA | Sep 2013 – Sep 2016
+- Worked on Google Flights with the former ITA Software team.
+- Wrote some of the team's first Go services for QPX Express API tooling, picked for simple deploys and low memory use.
+- Built Python pipelines that checked fare data quality.
+- Took on-call shifts and added monitoring for the flight search frontend.
+
+Software Engineer Intern, Google | Boston, MA | Jun 2013 – Aug 2013
+- Built a tool that diffed fare results between Google Flights search releases.
+- Automated the comparison runs so the team could use it on every release.

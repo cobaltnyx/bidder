@@ -43,6 +43,15 @@ export type JobLogEntry = {
     evidence: string;
   } | null;
   jobDescription: string;
+  /** Extra cover letters, one per other candidate, when 2+ candidates scored above the ATS bar (lib/analyze.ts). */
+  coverLetters?: {
+    candidate: string;
+    resumeLabel: string;
+    resumeFile: string;
+    atsScore: number | null;
+    emailSubject: string;
+    emailBody: string;
+  }[];
   /** Bonus questions the company asked after the application, with the answers given. */
   followUps?: FollowUp[];
 };

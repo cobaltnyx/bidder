@@ -1,0 +1,58 @@
+Candidate: Brad
+Label: brad-3
+Role: Senior Software Engineer, Java
+PDF: output/3_Java_Resume.pdf
+---
+Brad
+Senior Software Engineer, Java
+
+SUMMARY
+Senior backend engineer with 13+ years of experience, starting in Java at Google on Google Flights and later building Spring Boot and Kafka systems at startups under 100 people, including a founding engineer role at Northbeam. I think in terms of failure modes first: what happens on retry, on a duplicate event, on a slow dependency. I've also written production Python for years (Django at Klaviyo, ML and LLM services since), and at Vibe I connect our Java backend to LLM agents and RAG. I use Claude Code, Cursor, and Copilot every day and review their output as carefully as a teammate's.
+
+SKILLS
+Languages: Java, Kotlin, Python, TypeScript, JavaScript, SQL
+Frontend: React, Next.js, Angular, Tailwind CSS
+Backend: Spring Boot, Spring MVC, Hibernate, Node.js, Kafka, RabbitMQ, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS, SQS), Docker, Kubernetes, GitHub Actions, Jenkins, PostgreSQL, MySQL, Redis
+AI & Data Science: LLMs, OpenAI API, AI Agents, MCP, LangChain, LangGraph, RAG
+Testing & Build: JUnit, Jest, Playwright, Maven, Gradle
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Vibe.co | Remote | May 2024 – Present
+- Build Java and Spring Boot services for Vibe's self-serve streaming TV ad platform (campaigns, budgets, targeting), with clear ownership of each table so services don't write to each other's data.
+- Designed the Kafka pipeline for impression and delivery events from streaming publishers, hundreds of millions a day, partitioned by campaign so rollups stay ordered without global locks.
+- Rebuilt budget pacing as a control loop that adjusts spend rate every few minutes instead of a hard daily cap; over-delivery dropped from around 8% to under 1%.
+- Built the Spring Boot side of Vibe's AI ad creative tool as an async job API: Java accepts and tracks jobs, a Python LangGraph agent does the OpenAI work, and the two only share a queue and a status table. That kept slow LLM calls out of our request threads.
+- Added a RAG campaign assistant that answers advertiser questions from their own reporting data, with internal APIs exposed as MCP tools that are read-only by design.
+- Moved services from EC2 to Kubernetes with readiness probes and graceful shutdown, and switched CI from Jenkins to GitHub Actions; deploys went from 40 minutes to about 8.
+- Found the slow reporting endpoints were Hibernate N+1 queries, fixed the fetch plans, and added Redis only where data was read-heavy and safe to cache.
+- Pitch in on the React and Next.js dashboard when a feature needs both sides.
+- Use Claude Code and Copilot for test generation and large refactors behind full JUnit coverage, and mentor two newer engineers.
+
+Senior Software Engineer (Founding Engineer), Northbeam | Remote | Mar 2020 – Apr 2024
+- Founding engineer at Northbeam; built the attribution backend in Kotlin and Spring Boot and set the service boundaries that held as we grew to hundreds of DTC brands.
+- Designed the Kafka pipeline behind the tracking pixel with at-least-once delivery and dedup downstream, which was simpler and safer than chasing exactly-once.
+- Built Meta, Google Ads, and TikTok integrations as SQS-backed Java workers with per-account rate limiting, so one noisy account couldn't starve the rest.
+- Wrote Shopify order webhook handlers keyed on order ID and version, so duplicates and out-of-order events never double counted revenue.
+- Helped launch Apex, which sends attribution data back to ad platforms; designed the batching so we stayed under each platform's API limits.
+- Wrote Python jobs for model training data and nightly rollups next to the Java services.
+- Helped hire and onboard most of the engineering team as the company grew to about 60 people.
+
+Software Engineer, Klaviyo | Boston, MA | Oct 2016 – Feb 2020
+- Worked on Flows, Klaviyo's email automation product, adding triggers and conditional splits without breaking flows already running.
+- Built Python/Django APIs for the segment builder, and a Java ingestion service sized for Black Friday peaks with backpressure instead of dropped events.
+- Switched segment refreshes to incremental updates, cutting refresh time from minutes to seconds.
+- Made Shopify and Magento sync jobs resumable with checkpoints.
+- Moved the flow editor UI to React and Redux.
+
+Junior Software Engineer, Google | Boston, MA | Sep 2013 – Sep 2016
+- Wrote Java backend code for Google Flights with the former ITA Software team, mostly the fare calendar and price graph, where response time was a hard requirement.
+- Built internal tooling for the QPX Express API used by airlines and travel sites.
+- Added JUnit tests around fare edge cases (time zones, multi-city) that caught several regressions before release.
+- Fixed production bugs and took on-call shifts.
+
+Software Engineer Intern, Google | Boston, MA | Jun 2013 – Aug 2013
+- Built a Java tool that diffed fare results between Google Flights search releases.
+- Learned code review and testing at Google scale and returned full time after graduation.

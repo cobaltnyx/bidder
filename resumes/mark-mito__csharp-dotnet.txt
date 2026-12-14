@@ -1,0 +1,54 @@
+Candidate: Mark Mito
+Label: mark-4
+Role: Senior Software Engineer, C# / .NET
+PDF: output_profile3/4_CSharp_DotNet_Resume.pdf
+---
+Mark Mito
+Senior Software Engineer, C# / .NET
+
+SUMMARY
+He is a senior software engineer with 12 years of experience who learned to ship C# at scale on Microsoft's Power BI team. After that he wrote production Python at DataRobot and then joined two startups under 100 people, Skan AI and now Anrok. He builds ASP.NET Core services on Azure with React on the front end, and at Anrok he works on LLM features built on Azure OpenAI, agents, and RAG. Claude Code, Cursor, and Copilot are part of his daily routine, held to the same review standard as any other code.
+
+SKILLS
+Languages: C#, Python, TypeScript, JavaScript, SQL
+Frontend: React, Next.js, Angular, Tailwind CSS
+Backend: .NET, ASP.NET Core, Entity Framework, Node.js, RabbitMQ, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: Azure, Azure Functions, AKS, AWS, Docker, Azure DevOps, Azure Pipelines, GitHub Actions, SQL Server, Azure SQL, PostgreSQL, Redis
+AI & Data Science: LLMs, Azure OpenAI, OpenAI API, AI Agents, MCP, LangChain, LangGraph, RAG
+Testing: xUnit, Jest, Playwright
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Anrok | Apr 2023 – Present
+- Built ASP.NET Core services for Anrok's sales tax and VAT platform for SaaS companies.
+- Developed the NetSuite and Dynamics 365 integrations in C#, saving customers on those ERPs from exporting invoices by hand every month.
+- Created the AI taxability tool on Azure OpenAI, which suggests a tax category for each product with a short reason a finance lead can check in seconds.
+- Added a tax assistant agent that answers customer questions through tool calls against Anrok's APIs and RAG over state tax rules.
+- Moved nightly nexus calculations to Azure Functions, cutting the run from 3 hours to 25 minutes.
+- Put RabbitMQ between billing sync and filing, so one slow ERP no longer delayed anyone's filing.
+- Ran services on AKS with Azure DevOps pipelines and xUnit tests on every pull request.
+- Built React screens for the nexus dashboard.
+- Used Claude Code and Copilot for refactors and tests, and coached newer engineers on using them well.
+
+Senior Software Engineer, Skan AI | Jan 2020 – Mar 2023
+- Joined Skan AI early to build its process intelligence platform for operations teams at banks, insurers, and health systems.
+- Built the Windows desktop agent in C# and .NET, light enough to run all day without employees noticing it.
+- Wrote ASP.NET Core APIs that took in agent data and served process maps to analysts.
+- Paired with the data science team on Python jobs that turned raw events into process maps.
+- Stored process data in Azure SQL and SQL Server with Entity Framework, with Redis caching for fast map views.
+- Delivered the rollout and update system IT teams used across thousands of machines.
+- Supported customer IT teams through security reviews during pilots.
+
+Software Engineer, DataRobot | Apr 2017 – Jan 2020
+- Worked on DataRobot's AutoML platform, mostly in Python.
+- Built C# scoring code exports so customers could run DataRobot models inside their .NET apps.
+- Helped launch DataRobot MLOps in 2019 with parts of the deployment dashboard for model health and drift.
+- Built model insights pages in React.
+- Wrote pytest and xUnit tests for the scoring code.
+
+Software Engineer, Microsoft | May 2014 – Apr 2017
+- Joined Microsoft's Power BI team before its 2015 general release, writing C# and TypeScript.
+- Built C# data connectors for popular SaaS and database sources.
+- Developed report and dashboard features in the Power BI service on Azure.
+- Wrote tests and took on-call shifts.

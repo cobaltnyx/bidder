@@ -1,0 +1,71 @@
+Candidate: Michael Ramos
+Label: michael-1
+Role: Senior Full Stack Engineer
+PDF: output_profile5/1_FullStack_Resume.pdf
+---
+Michael Ramos
+Senior Full Stack Engineer
+
+SUMMARY
+Full stack engineer with 9+ years building healthcare software that gets patients care faster and helps researchers answer questions sooner, from launching Uber Health at Uber to shipping AI research tools at Truveta. At Tomorrow Health, a startup of about 40 people, helped cut equipment order approval time by 30% and halve patient support calls, working across React, Node.js, and production Python services. Ships LLM features researchers trust, and uses Claude Code, Cursor, and Copilot daily to move faster without lowering the review bar.
+
+SKILLS
+Languages: TypeScript, JavaScript, Python, SQL
+Frontend: React, Next.js, Redux, React Native
+Backend: Node.js, NestJS, FastAPI, WebSocket, HL7/FHIR
+Cloud & Data: AWS, Docker, PostgreSQL
+AI & Testing: LLM Agents, LangGraph, RAG, Playwright
+
+EXPERIENCE
+
+Senior Software Engineer, Truveta | May 2024 – Present
+- Cut the time to build a patient cohort in Truveta Studio from hours to minutes by shipping natural-language cohort building: a LangGraph agent turns a plain-English question into a cohort definition through tool calls against our concept search API, and the researcher approves it before it runs.
+- Stopped the agent from guessing at medical codes by adding RAG over study protocols and Truveta's concept dictionary, with embeddings in pgvector.
+- Made Studio usable for researchers without SQL skills by building the cohort builder in React, TypeScript, and Redux, with drag-and-drop criteria and live patient counts.
+- Kept PHI out of every LLM prompt and response with guardrails that run automated checks on each release.
+- Ended the "is my analysis done yet?" refresh habit by streaming query progress over WebSockets.
+- Gave researchers saved studies, sharing, and exports through new NestJS and FastAPI services.
+- Caught workflow regressions before researchers did with Playwright and Cypress suites in GitHub Actions.
+- Shipped faster using Claude Code and Cursor for refactors and tests, and helped teammates build good review habits around them.
+- Gave mobile-first researchers a quick status view through a small React Native companion app.
+
+Senior Software Engineer, Tomorrow Health | Jun 2022 – Apr 2024
+- Turned a process of phone calls and faxes into a few minutes of clicks by building the React and TypeScript order flow hospital discharge teams use to order oxygen, wheelchairs, and diabetes supplies.
+- Cut order approval time by about 30% with Node.js services for insurance eligibility and prior authorization tracking.
+- Halved "where's my order?" calls with a patient delivery tracking page and SMS updates.
+- Removed double data entry for hospitals through HL7 and FHIR integrations that pull patient and order data straight from their EHRs.
+- Got patients matched to the right supplier automatically with Python jobs that weigh coverage area, product, and insurance.
+- Raised frontend code quality by running the team's frontend code reviews.
+- Helped a startup of about 40 people grow by interviewing and onboarding new engineers.
+
+Software Engineer II, Twin Health | San Francisco Bay Area | Mar 2020 – May 2022
+- Helped members of Twin Health's Whole Body Digital Twin program see their progress reversing type 2 diabetes by building daily glucose views and meal logging in the React Native app.
+- Gave coaches and clinicians one place to review each member's data by building the care team dashboard in React.
+- Put real-time CGM, scale, blood pressure, and fitness data in front of care teams with Python (Django) services that ingest vendor APIs.
+- Brought the ML team's personalized meal recommendations to members through new app screens.
+- Stopped vendor API changes from silently breaking data sync by adding Jest and pytest coverage.
+- Shortened coach onboarding with a simpler member setup flow in the dashboard.
+
+Software Engineer I, Uber Health | San Francisco, CA | Oct 2017 – Feb 2020
+- Helped clinics get patients to appointments by launching Uber Health in March 2018, a HIPAA-compliant dashboard for booking non-emergency rides.
+- Reached patients without smartphones by building React screens for scheduled rides with trip details sent by text or phone call.
+- Let health systems book rides from their own software by building Node.js endpoints for the Uber Health API.
+- Met HIPAA requirements with audit logging and access controls, and gave customers usage reports through Python scripts.
+
+Software Engineer Intern, Uber Health | San Francisco, CA | Jul 2017 – Sep 2017
+- Gave the team a working ride scheduling dashboard to pilot with early healthcare partners before launch.
+- Caught bad trip data during the pilot with Python validation scripts.
+
+PROJECTS
+
+Natural-Language Cohort Builder | Remote | Sep 2024 – Present
+Led the full stack build of Truveta Studio's plain-English cohort builder, from the React UI to the LangGraph agent.
+- Built drag-and-drop criteria and live patient counts in React and TypeScript.
+- Agent drafts cohort definitions through tool calls; researchers approve before running.
+- Added PHI guardrails with automated checks on every release.
+
+Patient Delivery Tracking | Remote | Mar 2023 – Oct 2023
+Built Tomorrow Health's patient-facing order tracking page and SMS updates for home medical equipment.
+- Halved "where's my order?" support calls after launch.
+- Built Node.js webhooks that push supplier status changes to patients by SMS.
+- Shipped a mobile-first React page patients open straight from the text.

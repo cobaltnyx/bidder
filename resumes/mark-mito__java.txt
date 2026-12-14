@@ -1,0 +1,54 @@
+Candidate: Mark Mito
+Label: mark-3
+Role: Senior Software Engineer, Java
+PDF: output_profile3/3_Java_Resume.pdf
+---
+Mark Mito
+Senior Software Engineer, Java
+
+SUMMARY
+He is a senior backend engineer with 12 years of experience who started out at Microsoft on Power BI. Over the past six years he has worked at two startups under 100 people, Skan AI and now Anrok, where he builds Java and Spring Boot services with Kafka and PostgreSQL. He has also written production Python for years, mostly at DataRobot and Skan AI, and today he connects Anrok's Java backend to its LLM agents and RAG features. He uses Claude Code, Cursor, and Copilot daily and reviews their work as carefully as a teammate's.
+
+SKILLS
+Languages: Java, Kotlin, Python, TypeScript, JavaScript, SQL
+Frontend: React, Next.js, Angular, Tailwind CSS
+Backend: Spring Boot, Spring MVC, Hibernate, Node.js, Kafka, RabbitMQ, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS, SQS), Docker, Kubernetes, GitHub Actions, Jenkins, PostgreSQL, MySQL, Redis
+AI & Data Science: LLMs, OpenAI API, AI Agents, MCP, LangChain, LangGraph, RAG
+Testing & Build: JUnit, Jest, Playwright, Maven, Gradle
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Anrok | Apr 2023 – Present
+- Built Java and Spring Boot services for Anrok, the sales tax and VAT platform SaaS companies use to stay compliant.
+- Rewrote the tax calculation API in Spring Boot so customers could send 3x the traffic and still get answers back at a p95 under 100ms.
+- Designed the Kafka pipeline that keeps each customer's tax ledger current as invoices arrive from Stripe, Chargebee, and NetSuite.
+- Created the backend for the AI taxability tool, sending product data to a Python LangGraph agent that classifies it through the OpenAI API and queues it for a person to review.
+- Exposed calculation and filing APIs to the tax assistant agent through MCP, so customers got answers grounded in their own data plus RAG over state tax rules.
+- Moved services from EC2 to Kubernetes and switched CI from Jenkins to GitHub Actions.
+- Cut the nexus report from 20 seconds to under 2 by fixing slow Hibernate queries, a change finance teams noticed right away.
+- Built React screens when a feature needed both sides.
+- Used Claude Code and Copilot for test generation and large refactors, and mentored two newer engineers.
+
+Senior Software Engineer, Skan AI | Jan 2020 – Mar 2023
+- Joined Skan AI early to build its process intelligence platform for operations teams at banks, insurers, and health systems.
+- Developed Spring Boot services that took in desktop activity from thousands of agents on employee machines.
+- Added Kafka between collectors and processing, so busy customers stopped losing events.
+- Wrote Python jobs that turned events into process maps for analysts.
+- Built the agent management service that pushed config and updates out to every desktop.
+- Created the process map API on PostgreSQL and Hibernate.
+- Guided customer IT teams through security reviews during pilots.
+
+Software Engineer, DataRobot | Apr 2017 – Jan 2020
+- Worked on DataRobot's AutoML platform, mostly in Python, with Java services for model scoring.
+- Built Java scoring code exports that let customers run DataRobot models inside their own JVM apps.
+- Helped launch DataRobot MLOps in 2019 by writing the services that collected prediction data for drift monitoring.
+- Contributed to the model leaderboard and insights pages.
+- Wrote JUnit and pytest coverage for the scoring code.
+
+Software Engineer, Microsoft | May 2014 – Apr 2017
+- Joined Microsoft's Power BI team before its 2015 general release.
+- Built report and dashboard features for business analysts in the Power BI service.
+- Wrote data connector code for popular SaaS sources.
+- Wrote tests and took on-call shifts.

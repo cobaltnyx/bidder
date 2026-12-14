@@ -1,0 +1,54 @@
+Candidate: Mark Mito
+Label: mark-7
+Role: Senior Software Engineer, PHP / Laravel
+PDF: output_profile3/7_PHP_Resume.pdf
+---
+Mark Mito
+Senior Software Engineer, PHP / Laravel
+
+SUMMARY
+He is a senior software engineer with 12 years of experience whose career began on Microsoft's Power BI team. He went on to write production Python at DataRobot and has spent the past six years at startups under 100 people, Skan AI and now Anrok. He builds Laravel backends, Vue and React front ends, and the billing and e-commerce integrations that connect them, and at Anrok he works on LLM features built on agents and RAG. He uses Claude Code, Cursor, and Copilot every day and reviews their work like anyone else's.
+
+SKILLS
+Languages: PHP, Python, TypeScript, JavaScript, SQL
+Frontend: Vue.js, Nuxt.js, React, Next.js, Tailwind CSS
+Backend: Laravel, Symfony, Node.js, RabbitMQ, Shopify, WordPress, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS), Docker, GitHub Actions, MySQL, MariaDB, PostgreSQL, Redis
+AI & Data Science: LLMs, OpenAI API, AI Agents, MCP, LangChain, LangGraph, RAG
+Testing & Build: PHPUnit, Pest, Jest, Playwright, Composer
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Anrok | Apr 2023 – Present
+- Built integrations that connect Anrok's sales tax and VAT platform to the billing systems SaaS and digital goods companies already use.
+- Developed Laravel services for the Shopify and WooCommerce integrations, giving sellers of digital products correct tax at checkout.
+- Created a Laravel queue pipeline for the AI taxability tool, which asks an LLM (OpenAI API) for each product's tax category and a short reason.
+- Added a tax assistant agent that answers customer questions through tool calls against live invoice data and RAG over state tax rules.
+- Redesigned customer onboarding in Vue and Nuxt, cutting time to first synced invoice by about a third.
+- Put RabbitMQ between integrations and filing so one slow billing API didn't hold up everyone else.
+- Tuned MySQL indexes and added Redis caching on reporting queries.
+- Wrote Pest and Playwright tests that run in GitHub Actions on every pull request.
+- Used Claude Code and Cursor for framework upgrades and test writing.
+
+Senior Software Engineer, Skan AI | Jan 2020 – Mar 2023
+- Joined Skan AI early to build its process intelligence platform for operations teams at banks, insurers, and health systems.
+- Built the admin and account service in Laravel, covering customers, users, and agent licenses.
+- Developed the process map dashboard in Vue for ops analysts.
+- Wrote Python pipelines with the data team that turned desktop events into process maps.
+- Launched the customer docs site on WordPress with a custom plugin for versioned release notes.
+- Set up Docker builds and GitHub Actions CI/CD.
+- Supported customer ops teams during pilots.
+
+Software Engineer, DataRobot | Apr 2017 – Jan 2020
+- Worked on DataRobot's AutoML platform, mostly in Python.
+- Built a PHP client library that let customers get DataRobot predictions inside their PHP web apps.
+- Helped launch DataRobot MLOps in 2019 with parts of the deployment dashboard.
+- Built model insights pages in React.
+- Wrote pytest and PHPUnit tests.
+
+Software Engineer, Microsoft | May 2014 – Apr 2017
+- Joined Microsoft's Power BI team before its 2015 general release.
+- Built report and dashboard features for business analysts in the Power BI service.
+- Wrote data connectors for common sources, including MySQL and web APIs.
+- Wrote tests and took on-call shifts.

@@ -1,0 +1,69 @@
+Candidate: John Senter
+Label: john-3
+Role: Senior Software Engineer, Java
+PDF: output_profile2/3_Java_Resume.pdf
+---
+John Senter
+Senior Software Engineer, Java
+
+SUMMARY
+Java engineer with 10 years of experience across Amazon, Medtronic, Anyscale, and Palantir, including three years as one of the first 10–15 engineers at Anyscale. I build Spring Boot services and event-driven backends, write production Python as well, and more and more build the backends that AI agents call as tools. I use Claude Code, Cursor, and Copilot every day.
+
+SKILLS
+Languages: Java, Kotlin, Python, SQL
+Backend: Spring Boot, Hibernate, Kafka, RabbitMQ, REST
+Cloud & Data: AWS, Kubernetes, Docker, PostgreSQL, Redis
+AI: LLM Agents, MCP, RAG
+Frontend & Testing: React, JUnit
+
+EXPERIENCE
+
+Senior Software Engineer, Palantir Technologies | Jul 2023 – Present
+- Build Spring Boot services behind Palantir Foundry and AIP applications for manufacturing and supply chain customers.
+- Built the backend for an AIP shortage agent that calls Java services as tools through MCP to check stock, suppliers, and open orders.
+- Added RAG over SOPs and supplier contracts so the agent's recommendations cite their sources.
+- Built Kafka pipelines that stream about 50M events a day from plant and ERP systems into the Foundry Ontology.
+- Replaced nightly batch jobs with Kafka consumers, cutting data sync time from hours to minutes.
+- Tuned Hibernate queries and added Redis caching to the busiest endpoints to keep responses fast as usage grew.
+- Deploy services on Kubernetes through Palantir's Apollo platform across customer environments.
+- Build React screens when a feature needs them, so a backend change ships together with its UI.
+- Use Claude Code and Copilot daily for tests and refactors, and review every AI-written change carefully.
+
+Software Engineer (Early Engineer), Anyscale | Remote | Mar 2020 – Jun 2023
+- Joined Anyscale as one of about 12 engineers and worked across the managed Ray platform during its early growth.
+- Fixed bugs and added features in Ray's Java API for teams running Ray from JVM applications.
+- Built Spring Boot services for cluster management and usage billing on the Anyscale platform.
+- Moved cluster setup to SQS and RabbitMQ queues so slow provisioning no longer blocked API requests.
+- Wrote Python services for Ray Serve model deployments.
+- Built sign-in with OAuth 2.0 and JWT, plus team and permission management.
+- Worked with early customers on their deployments and helped interview and onboard new engineers.
+
+Software Engineer, Medtronic | Minneapolis, MN | Apr 2018 – Mar 2020
+- Built Spring Boot services for CareLink, Medtronic's platform for insulin pump and CGM data.
+- Built Kotlin features in the Guardian Connect Android app for patients tracking their CGM readings.
+- Moved large reports to asynchronous jobs, ending the timeouts clinicians hit on long patient histories.
+- Wrote JUnit tests and documentation to meet FDA design controls.
+- Built Angular screens for the glucose reports clinicians review with patients.
+
+Junior Software Engineer (started as Software Engineer Intern), Amazon | Minneapolis, MN | May 2016 – Mar 2018
+- Started as a software engineer intern and joined full time on a Seller Central team serving third-party sellers.
+- Wrote Java services on AWS that generate seller inventory and sales reports.
+- Built the backend for the inventory health dashboard, which shows sellers which products are aging or at risk of running out.
+- As an intern, built a bulk listing upload checker that catches formatting errors before sellers submit large catalog files.
+
+PROJECTS
+
+Real-Time ERP Sync | Sep 2023 – Jun 2024
+Replaced nightly batch jobs with Kafka streaming from plant and ERP systems into the Foundry Ontology.
+- Built Kafka pipelines with Spring Boot consumers that stream about 50M events a day.
+- Cut data sync time from hours to minutes by retiring the old nightly batch jobs.
+- Tuned Hibernate queries and added Redis caching to keep the busiest endpoints fast under load.
+
+Shortage Agent Tool Services | Jan 2024 – Present
+Built the Java backend that a Palantir AIP shortage agent calls as tools through MCP.
+- Exposed stock, supplier, and open-order lookups as MCP tools the AIP agent can call.
+- Added RAG over SOPs and supplier contracts so the agent's recommendations cite their sources.
+- Deployed the services on Kubernetes through Palantir's Apollo platform across customer environments.
+
+EDUCATION
+B.S., University of Minnesota Twin Cities, Minneapolis, MN | Sep 2012 – May 2016

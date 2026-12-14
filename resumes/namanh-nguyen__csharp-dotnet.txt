@@ -1,0 +1,58 @@
+Candidate: Namanh Nguyen
+Label: namanh-4
+Role: Senior Software Engineer, C# / .NET
+PDF: output_profile4/4_CSharp_DotNet_Resume.pdf
+---
+Namanh Nguyen
+Senior Software Engineer, C# / .NET
+
+SUMMARY
+Senior software engineer with 11 years in payments, fintech, and wealth management: PayPal (2015–2019), Stripe Billing (2019–2021), Ramp (2021–2023), and since July 2023 Zocks, a startup of under 100 people building an AI assistant for financial advisors. I build C# and ASP.NET Core services on Azure with React front ends, mostly for enterprise firms that run on Microsoft 365 and need data to stay inside their own tenant. I've written production Python since Ramp, and at Zocks I work on LLM features built on Azure OpenAI, agents, and RAG. I use Claude Code, Cursor, and GitHub Copilot daily and hold their output to the same review bar as anyone's.
+
+SKILLS
+Languages: C#, Python, TypeScript, JavaScript, SQL
+Frontend: React, Next.js, Angular, Tailwind CSS
+Backend: .NET, ASP.NET Core, Entity Framework, Node.js, RabbitMQ, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: Azure, Azure Functions, AKS, AWS, Docker, Azure DevOps, Azure Pipelines, GitHub Actions, SQL Server, Azure SQL, PostgreSQL, Redis
+AI & Data Science: LLMs, Azure OpenAI, OpenAI API, AI Agents, MCP, LangChain, LangGraph, RAG
+Testing: xUnit, Jest, Playwright
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Zocks | Jul 2023 – Present
+- Build ASP.NET Core services for Zocks' AI meeting assistant, focused on enterprise wealth management firms with 200 to 2,000 advisors that run on Microsoft 365 and Azure.
+- Built Microsoft Teams and Outlook calendar integration through Microsoft Graph, including subscription renewals and recurring meeting changes, so the assistant joins scheduled client meetings automatically.
+- Built an Azure OpenAI deployment option for firms that require data to stay in their own tenant; a LangGraph agent extracts notes and 100+ client fields and writes them to the CRM through tool calls.
+- Added RAG over past meetings, scoped by firm and household, so follow-up emails and prep briefs reflect earlier conversations.
+- Moved transcript processing to Azure Functions behind RabbitMQ queues, so a Monday morning spike of 1,500+ meetings no longer slows down the web app.
+- Built audit logging in Azure SQL with Entity Framework that records every CRM change, who approved it, and when, for SEC and FINRA reviews.
+- Run services on AKS with Azure Pipelines and xUnit suites on every pull request.
+- Build React screens for the advisor review flow.
+- Use Claude Code and Copilot for refactors and xUnit test writing, and run short sessions to help newer engineers use them well.
+
+Senior Software Engineer, Ramp | Nov 2021 – Jul 2023
+- Worked on Ramp's expense management and Bill Pay products from November 2021 to July 2023, while the customer base grew past 15,000 businesses.
+- Wrote Python services for receipt matching with OCR on texted and emailed receipts, scoring on amount, merchant, date, and currency; auto-match went from about 70% to over 90%.
+- Built the NetSuite and QuickBooks syncs, plus a C# connector for customers on Microsoft Dynamics 365 Business Central, with retries that never duplicate journal entries.
+- Helped launch Ramp Bill Pay in 2022, building invoice approval workflows with multi-step approvers and delegation.
+- Built spend control screens in React for limits by department, merchant, and category.
+- Added Redis caching to transaction search, bringing p95 from about 1.2s to 250ms.
+- Wrote integration tests for accounting sync edge cases such as closed periods and deleted vendors.
+
+Software Engineer, Stripe | Jun 2019 – Nov 2021
+- Worked on Stripe Billing, building subscription and invoicing features.
+- Built and maintained Billing API support in the Stripe .NET library (stripe-dotnet), used by thousands of C# developers, including typed models for new subscription and invoice fields.
+- Worked on proration and invoice previews for mid-cycle plan and quantity changes.
+- Improved dunning emails and Smart Retries settings.
+- Wrote Python scripts for recovered revenue reporting by decline code.
+
+Software Engineer II, PayPal | San Jose, CA | Aug 2017 – May 2019
+- Worked on PayPal Checkout and the 2018 launch of Smart Payment Buttons.
+- Updated PayPal's .NET SDK samples and helped merchants on ASP.NET move from Express Checkout to the new buttons.
+- Built backend services for merchant integration settings.
+- Fixed production bugs and took on-call shifts for checkout.
+
+Software Engineer I, PayPal | San Jose, CA | Sep 2015 – Jul 2017
+- Built small features for Express Checkout, mostly on the buyer review page.
+- Worked on merchant onboarding, cutting the flow from seven steps to four.

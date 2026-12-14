@@ -1,0 +1,58 @@
+Candidate: Brad
+Label: brad-4
+Role: Senior Software Engineer, C# / .NET
+PDF: output/4_CSharp_DotNet_Resume.pdf
+---
+Brad
+Senior Software Engineer, C# / .NET
+
+SUMMARY
+Senior software engineer with 13+ years of experience across Google and startups under 100 people, including a founding engineer role at Northbeam. I build C# and ASP.NET Core services on Azure with a bias toward simple, observable designs: async work goes on a queue, writes are idempotent, and every service has a clear owner of its data. I've also written production Python for years, starting with Django at Klaviyo, and at Vibe I build AI features on Azure OpenAI, agents, and RAG. Claude Code, Cursor, and Copilot are part of my daily work, held to the same review bar as anything else.
+
+SKILLS
+Languages: C#, Python, TypeScript, JavaScript, SQL
+Frontend: React, Next.js, Angular, Tailwind CSS
+Backend: .NET, ASP.NET Core, Entity Framework, Node.js, RabbitMQ, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: Azure, Azure Functions, AKS, AWS, Docker, Azure DevOps, Azure Pipelines, GitHub Actions, SQL Server, Azure SQL, PostgreSQL, Redis
+AI & Data Science: LLMs, Azure OpenAI, OpenAI API, AI Agents, MCP, LangChain, LangGraph, RAG
+Testing: xUnit, Jest, Playwright
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Vibe.co | Remote | May 2024 – Present
+- Build ASP.NET Core services for Vibe's self-serve streaming TV ad platform (campaigns, budgets, targeting) for thousands of small business advertisers.
+- Designed job orchestration for Vibe's AI ad creative tool on Azure Functions with durable state, so a long generation survives restarts. The functions call a Python LangGraph agent that writes scripts and picks visuals through Azure OpenAI.
+- Added RAG over brand guidelines and past campaigns, scoped per advertiser at the query level so one tenant's data can never show up in another's ad; regenerations per ad fell about 40%.
+- Modeled reporting in Azure SQL with Entity Framework, keeping write tables normalized and serving dashboards from read-optimized views plus Redis, which kept loads under a second.
+- Put RabbitMQ between campaign, billing, and reporting so a slow downstream service causes a delay, not a failed launch.
+- Moved services to AKS with Azure Pipelines and health checks that gate rollouts; releases went from weekly to daily.
+- Built React and Next.js screens for the campaign builder.
+- Wrote xUnit and Playwright suites that run on every pull request.
+- Use Claude Code and Copilot for refactors and test writing, and help newer engineers learn where they help and where they don't.
+
+Senior Software Engineer (Founding Engineer), Northbeam | Remote | Mar 2020 – Apr 2024
+- Founding engineer at Northbeam; made early design calls on the attribution platform that scaled to hundreds of DTC brands.
+- Built .NET ingestion services that pull spend from Meta, Google Ads, and TikTok hourly for 500+ accounts, with per-account retry and backoff.
+- Designed Shopify order processing around idempotent webhook handling plus nightly reconciliation, first on SQL Server and later PostgreSQL.
+- Built the attribution dashboard in React and TypeScript on an ASP.NET Core API backed by pre-aggregated tables.
+- Helped launch Apex, which sends attribution data back to ad platforms with batching and dedup to stay within their limits.
+- Wrote Python jobs for nightly attribution rollups and model training data.
+- Hired and onboarded engineers as the team grew from 5 to about 60.
+
+Software Engineer, Klaviyo | Boston, MA | Oct 2016 – Feb 2020
+- Worked on Klaviyo Flows, building triggers and conditional splits while keeping live flows backward compatible.
+- Wrote Python/Django APIs for segmentation and flow analytics.
+- Built a C# integration service for .NET e-commerce platforms with checkpointed syncs, so a failed import resumed instead of restarting.
+- Made segment refreshes incremental, cutting updates from minutes to seconds.
+- Moved the flow editor UI to React.
+
+Junior Software Engineer, Google | Boston, MA | Sep 2013 – Sep 2016
+- Worked on Google Flights with the former ITA Software team, on the fare calendar and price graph.
+- Built internal tools for the QPX Express API used by airlines and travel sites.
+- Wrote Python data checks that stopped bad fare data at ingestion.
+- Fixed bugs, wrote tests, and took on-call shifts.
+
+Software Engineer Intern, Google | Boston, MA | Jun 2013 – Aug 2013
+- Built a tool that diffed fare results between Google Flights search releases.
+- Shipped production code through Google code review and got a return offer.

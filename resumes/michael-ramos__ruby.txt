@@ -1,0 +1,70 @@
+Candidate: Michael Ramos
+Label: michael-6
+Role: Senior Software Engineer, Ruby on Rails
+PDF: output_profile5/6_Ruby_Resume.pdf
+---
+Michael Ramos
+Senior Software Engineer, Ruby on Rails
+
+SUMMARY
+Rails engineer with 9+ years in healthcare, building the tools that get equipment to patients and clinical data to researchers, from the Uber Health launch at Uber to AI-assisted data quality at Truveta. Made partner portal pages 5x faster at Truveta and built the Rails backend that halved patient support calls at Tomorrow Health, a startup of about 40 people, with production Python for data jobs. Uses Claude Code, Cursor, and Copilot daily and holds their output to the same review bar as hand-written code.
+
+SKILLS
+Languages: Ruby, Python, TypeScript, SQL
+Backend: Ruby on Rails, Sidekiq, Kafka, HL7/FHIR
+Data & Cloud: PostgreSQL, Redis, Elasticsearch, AWS
+AI: LLM Agents, OpenAI API, RAG
+Frontend & Testing: React, RSpec, Playwright
+
+EXPERIENCE
+
+Senior Software Engineer, Truveta | May 2024 – Present
+- Helped Truveta's member health systems fix their own data problems with a data quality assistant in the Rails partner portal: an LLM agent explains mapping failures using tool calls against our APIs and RAG over mapping docs.
+- Kept PHI away from every model by running the agent in Sidekiq jobs with PHI checks before any text is sent.
+- Made the slowest portal pages about 5x faster by fixing N+1 queries and adding Redis caching.
+- Let staff search millions of clinical codes instantly by moving concept search to Elasticsearch.
+- Gave health systems live ingest status with Kafka consumers that keep the portal in sync with the data platform.
+- Gave health systems a clear view of data sharing and research use through new portal features.
+- Sent health systems regular data quality reports generated with Python scripts.
+- Raised RSpec coverage from about 50% to 85% and added Playwright tests for the React screens.
+- Shipped faster with Claude Code and Cursor for Rails upgrades and specs, and mentored two engineers.
+
+Senior Software Engineer, Tomorrow Health | Jun 2022 – Apr 2024
+- Turned phone-and-fax equipment orders into a few minutes of clicks with a React order flow for hospital discharge teams.
+- Freed staff from calling insurers with Rails APIs and Sidekiq jobs that check eligibility and prior authorization with payers.
+- Removed double data entry for hospitals through HL7 and FHIR integrations with their EHRs.
+- Halved patient support calls by adding SMS delivery updates.
+- Matched patients to the right supplier automatically with Python jobs that weigh coverage area and insurance.
+- Built much of the Rails backend at a startup of about 40 people.
+- Helped the team grow by interviewing and onboarding engineers.
+
+Software Engineer II, Twin Health | San Francisco Bay Area | Mar 2020 – May 2022
+- Helped members of Twin Health's Whole Body Digital Twin program start reversing type 2 diabetes sooner with a Rails app for managing onboarding and device shipments.
+- Made CGM, meal, and activity data usable for coaching with Python pipelines.
+- Gave coaches and clinicians faster member reviews with new React dashboard screens.
+- Stopped onboarding and sync bugs from reaching members with RSpec and pytest coverage.
+- Cut the time coaches spent on member setup with simpler admin workflows.
+
+Software Engineer I, Uber Health | San Francisco, CA | Oct 2017 – Feb 2020
+- Helped clinics get patients to appointments by launching Uber Health in March 2018, a HIPAA-compliant dashboard for booking rides.
+- Reached patients without smartphones with React screens for scheduled rides.
+- Let health systems book rides from their own software through new Uber Health API endpoints.
+- Met HIPAA requirements with audit logging, and gave customers usage reports with Python scripts.
+
+Software Engineer Intern, Uber Health | San Francisco, CA | Jul 2017 – Sep 2017
+- Got the ride scheduling dashboard ready for early partners by shipping small features before launch.
+- Caught bad trip data during the pilot with Python validation scripts.
+
+PROJECTS
+
+Data Quality Assistant | Remote | Oct 2024 – Present
+Built an LLM assistant in Truveta's Rails partner portal that helps health systems fix their own data problems.
+- Agent explains mapping failures and suggests fixes in plain language.
+- Ran the agent in Sidekiq jobs with PHI checks first.
+- Moved concept search to Elasticsearch for instant code lookup.
+
+Member Onboarding App | San Francisco Bay Area | Jun 2020 – Mar 2021
+Built Twin Health's Rails app for managing member onboarding and device shipments.
+- Helped members start their program sooner.
+- Simplified admin workflows to cut coach setup time.
+- Added RSpec coverage so onboarding bugs never reached members.

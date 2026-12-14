@@ -1,0 +1,68 @@
+Candidate: John Senter
+Label: john-2
+Role: Senior Software Engineer, Python / AI
+PDF: output_profile2/2_Python_AI_Resume.pdf
+---
+John Senter
+Senior Software Engineer, Python / AI
+
+SUMMARY
+Python engineer with 10 years of experience across Amazon, Medtronic, Anyscale, and Palantir, including three years as one of the first 10–15 engineers at Anyscale working on Ray. I build LLM agents, RAG systems, and evaluation pipelines that hold up in production, and I prefer measuring quality to guessing at it. I use Claude Code, Cursor, and Copilot every day.
+
+SKILLS
+Languages: Python, SQL, TypeScript
+AI & ML: LLM Agents, LangGraph, RAG, LLM Evaluation, OpenAI API, AWS Bedrock, PyTorch, MLflow
+Backend: FastAPI, Django, Celery
+Data & Cloud: PySpark, Pandas, PostgreSQL, AWS, Docker
+
+EXPERIENCE
+
+Senior Software Engineer, Palantir Technologies | Jul 2023 – Present
+- Build LLM applications on Palantir AIP and Foundry for manufacturing customers, from the data pipelines to the agent and its review screens.
+- Built a supplier quality agent in Python with LangGraph that reads scanned inspection reports with OCR and drafts corrective actions for engineers to approve.
+- Built RAG over 2M+ documents using hybrid keyword and vector search, with re-ranking so answers cite the most relevant source.
+- Set up evals with golden datasets, LLM-as-judge scoring, and Langfuse tracing; answer accuracy went from 71% to 90% before wider rollout.
+- Route requests across OpenAI, Gemini, and AWS Bedrock based on cost, latency, and each customer's data rules.
+- Wrote PySpark transforms in Foundry that clean and join the plant and quality data the agents depend on.
+- Trained a defect classification model in PyTorch and tracked its experiments and versions in MLflow.
+- Built a Voice AI prototype that lets shop floor technicians ask questions hands-free while they work.
+- Use Claude Code and Cursor daily and wrote the team's guide for reviewing AI-generated code.
+
+Software Engineer (Early Engineer), Anyscale | Remote | Mar 2020 – Jun 2023
+- Joined Anyscale as one of about 12 engineers and worked almost entirely in Python on Ray and the Anyscale platform.
+- Built features in Ray Datasets for large-scale data preprocessing ahead of distributed training.
+- Improved Ray Serve autoscaling so model serving deployments scale up under load and back down when idle.
+- Wrote PyTorch and TensorFlow examples and docs for Ray Train that new users could start from.
+- Built FastAPI and Celery services for the Anyscale platform covering cluster lifecycle and job scheduling.
+- Helped build Aviary, an open-source tool for serving and comparing open LLMs on Ray.
+- Helped customers move Spark jobs from Databricks to Ray, profiling their pipelines and fixing bottlenecks.
+
+Software Engineer, Medtronic | Minneapolis, MN | Apr 2018 – Mar 2020
+- Wrote Python and Django services for CareLink, Medtronic's platform for insulin pump and CGM data.
+- Built Pandas pipelines that produce the glucose reports clinicians review with patients.
+- Built data feeds for the Sugar.IQ model, which predicts low-glucose events before they happen.
+- Wrote Flask APIs and sped up slow PostgreSQL reports by reworking queries and indexes.
+- Wrote pytest suites and test documentation to meet FDA design controls.
+
+Junior Software Engineer (started as Software Engineer Intern), Amazon | Minneapolis, MN | May 2016 – Mar 2018
+- Started as a software engineer intern and joined full time on a Seller Central team serving third-party sellers.
+- Wrote Python jobs that flagged slow-moving inventory so sellers could act before paying long-term storage fees.
+- Built Java services on AWS that generate seller inventory and sales reports.
+- As an intern, built a bulk listing upload checker that catches formatting errors before sellers submit large catalog files.
+
+PROJECTS
+
+Supplier Quality Agent | Oct 2023 – Present
+Built a LangGraph agent that reads scanned inspection reports and drafts corrective actions for engineers.
+- Used OCR to turn scanned supplier inspection reports into structured findings the agent can use.
+- Built hybrid keyword and vector RAG over 2M+ documents, with re-ranking for better citations.
+- Set up golden-set evals and Langfuse tracing, raising answer accuracy from 71% to 90%.
+
+Aviary: Open-Source LLM Serving | Jan 2023 – Jun 2023
+Helped build Aviary, an open-source tool for serving and comparing open LLMs on Ray.
+- Built model serving on Ray Serve with autoscaling that scales down when models sit idle.
+- Added side-by-side comparison of open LLM outputs for teams deciding which model to use.
+- Wrote docs and examples that walk new users through deploying their first model on Ray.
+
+EDUCATION
+B.S., University of Minnesota Twin Cities, Minneapolis, MN | Sep 2012 – May 2016

@@ -1,0 +1,58 @@
+Candidate: Brad
+Label: brad-2
+Role: Senior Software Engineer, Python / AI
+PDF: output/2_Python_AI_Resume.pdf
+---
+Brad
+Senior Software Engineer, Python / AI
+
+SUMMARY
+Senior software engineer with 13+ years of experience, most of it in production Python: Django at Klaviyo, attribution models at Northbeam, and LLM agents at Vibe. I started at Google on Google Flights, then spent a decade at startups under 100 people, including a founding engineer role. My approach to LLM systems is the same as any other system: break the work into steps you can test, measure quality with evals before changing prompts or models, and treat cost and latency as design constraints. I use Claude Code, Cursor, and Copilot daily and review their output like any other PR.
+
+SKILLS
+Languages: Python, TypeScript, JavaScript, SQL
+Frontend: React, Next.js, Tailwind CSS
+Backend: FastAPI, Django, Flask, SQLAlchemy, Celery, Node.js, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS), Docker, GitHub Actions, PostgreSQL, Redis
+AI & Data Science: LLMs, AI Agents, MCP, Tool Calling, LangChain, LangGraph, LlamaIndex, OpenAI API, Gemini, AWS Bedrock, RAG, Embeddings, pgvector, Pinecone, Semantic Search, Evaluation, LangSmith, Langfuse, OCR, Voice AI, PyTorch, TensorFlow, scikit-learn, Pandas, NumPy, MLflow, MLOps, Databricks, Apache Spark, Snowflake
+Testing: pytest, Jest, Playwright
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Vibe.co | Remote | May 2024 – Present
+- Lead engineer on Vibe's AI ad creative tool, which turns a small business's website and product photos into a finished streaming TV commercial in a few minutes.
+- Designed the generation pipeline as a LangGraph agent in Python with typed state between steps (research, script, footage, spec check), so a failed step retries on its own and we can see exactly where quality drops. Runs on OpenAI and Gemini with AWS Bedrock as a fallback when a provider degrades.
+- Chose pgvector over a separate vector DB for RAG on brand assets because the data is small per tenant and joins with campaign tables matter more than raw ANN speed; added OCR on logos and labels so scripts get product names right.
+- Added Voice AI voiceover and captions as a separate async stage, so slow audio generation never blocks script review.
+- Built an eval harness on LangSmith and Langfuse with golden datasets and LLM-as-judge scores checked in CI. Prompt and model changes now need a passing eval, which ended the "it looked better to me" debates.
+- Cut LLM cost per ad about 55% by caching stable prompt prefixes, routing simple steps to smaller models, and batching through Celery, then confirmed with evals that quality held.
+- Wrote FastAPI campaign and targeting services on PostgreSQL and SQLAlchemy, and exposed support tools through an MCP server with read-only scopes so agents can't change billing data.
+- Trained a scikit-learn reach forecast model and kept it deliberately simple (gradient boosting, not deep learning) so its errors are easy to explain to advertisers; experiments tracked in MLflow.
+- Use Claude Code and Cursor for refactors and test scaffolding, and wrote our guidelines for reviewing AI-generated code: same tests, same reviewer, no exceptions.
+
+Senior Software Engineer (Founding Engineer), Northbeam | Remote | Mar 2020 – Apr 2024
+- Founding engineer at Northbeam; wrote the first Python pipeline joining ad clicks and views to Shopify orders, and designed its schema so new attribution models could be added without reprocessing history.
+- Built the data-driven attribution model in scikit-learn and later PyTorch, and set up holdout tests against simpler models so we only shipped the complex one where it actually won.
+- Moved batch jobs to Apache Spark on Databricks with date-partitioned incremental runs; nightly processing went from about 6 hours to under 1 as data reached billions of touchpoints.
+- Built feature pipelines in Pandas/NumPy and a backtesting framework for MMM+, Northbeam's media mix modeling product, so model changes were judged on past data before customers saw them.
+- Wrote Django and FastAPI services for the dashboard and a Snowflake data share for enterprise customers, which was cheaper and safer than building a custom export API.
+- Designed ad platform ingestion on Celery with per-account queues and exponential backoff, isolating rate-limit failures to one account at a time.
+- Hired and mentored engineers as the team grew from 5 to about 60 people.
+
+Software Engineer, Klaviyo | Boston, MA | Oct 2016 – Feb 2020
+- Backend engineer on Klaviyo's segmentation and Flows products in Python and Django.
+- Redesigned segment evaluation to update membership incrementally from events instead of full recomputes; large segments refreshed in seconds instead of minutes.
+- Built Pandas feature pipelines for Klaviyo's predictive analytics (customer lifetime value and churn risk), with point-in-time joins to avoid leaking future data into training.
+- Load-tested and tuned the Celery send pipeline before Black Friday 2019, adding backpressure so a surge slowed sends instead of dropping them.
+- Built Python webhooks and sync jobs for the Shopify and Magento integrations.
+
+Junior Software Engineer, Google | Boston, MA | Sep 2013 – Sep 2016
+- Worked on Google Flights with the former ITA Software team, mainly price insights and the fare calendar.
+- Wrote Python pipelines over historical fare data for the price graph and "prices are low" tips, with sanity checks so one bad day of data couldn't produce a false tip.
+- Built internal tooling for the QPX Express API, which gave travel sites the same search engine as Google Flights.
+- Wrote tests, fixed bugs, and took on-call shifts.
+
+Software Engineer Intern, Google | Boston, MA | Jun 2013 – Aug 2013
+- Wrote a Python tool that diffed fare results between Google Flights search releases to catch regressions before launch.
+- Presented the design and results to the team at the end of the summer and got a return offer.

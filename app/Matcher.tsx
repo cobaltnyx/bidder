@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { AnalyzeResult } from "@/lib/analyze";
+import type { AnalyzeResult, CoverLetter } from "@/lib/analyze";
 import type { AlreadyApplied } from "@/lib/jobLog";
 import { formatPay, formatPayRange } from "@/lib/pay";
 import type { SalaryInfo } from "@/lib/salary";
@@ -10,6 +10,8 @@ import type { SalaryInfo } from "@/lib/salary";
 type PreSkip = { title: string; company: string; reasons: string[] };
 
 const MAX_EMAIL_WORDS = 110;
+/** Same as COVER_LETTER_MIN_ATS in lib/analyze.ts (that module is server-only, so it can't be imported here). */
+const COVER_LETTER_MIN_ATS = 82;
 
 /** Words in the body, not counting the greeting line and the sign-off. */
 function bodyWords(text: string): number {
@@ -206,6 +208,7 @@ function InterviewCard({ resumeId, candidate, jobDescription }: { resumeId: stri
 
 const MATCH_TEXT: Record<string, string> = { same: "same industry", related: "related industry", different: "different industry" };
 const MATCH_CLASS: Record<string, string> = { same: "good", related: "ok", different: "low" };
+const STACK_TEXT: Record<string, string> = { strong: "has used this stack", partial: "some of the stack", weak: "different stack" };
 const TASK_TEXT: Record<string, string> = { strong: "has done this work", partial: "similar work", weak: "hasn't done this work" };
 
 /** The job's industry and, for every candidate analyzed, their employers' industries, industry match and task fit. */
@@ -232,6 +235,7 @@ function IndustryCard({ result }: { result: AnalyzeResult }) {
           </span>
         </div>
         {candidateIndustryFit.map((f) => {
+          const s = task(f.stackFit ?? "");
           const t = task(f.taskFit);
           const score = topScore(f.candidate);
           return (
@@ -239,13 +243,15 @@ function IndustryCard({ result }: { result: AnalyzeResult }) {
               <span className="k">{f.candidate}</span>
               <span className="v">
                 <span className={`pill ${MATCH_CLASS[f.match] ?? "low"}`}>{MATCH_TEXT[f.match] ?? f.match}</span>{" "}
+                <span className={`pill ${s === "strong" ? "good" : s === "partial" ? "ok" : "low"}`}>{STACK_TEXT[s]}</span>{" "}
                 <span className={`pill ${t === "strong" ? "good" : t === "partial" ? "ok" : "low"}`}>{TASK_TEXT[t]}</span>
                 {score !== null && <span className="muted small-text"> · best ATS {score}%</span>}
                 {f.candidate.trim().toLowerCase() === chosen?.toLowerCase() && !result.skipRecommended && (
                   <span className="tag sm"> chosen</span>
                 )}
                 {f.employers && <div className="muted small-text">{f.employers}</div>}
-                {f.taskEvidence && <div className="muted small-text">{f.taskEvidence}</div>}
+                {f.stackEvidence && <div className="muted small-text">Stack: {f.stackEvidence}</div>}
+                {f.taskEvidence && <div className="muted small-text">Work: {f.taskEvidence}</div>}
               </span>
             </div>
           );
@@ -255,8 +261,53 @@ function IndustryCard({ result }: { result: AnalyzeResult }) {
   );
 }
 
+/** One extra cover letter (another candidate above the ATS bar), with the same send buttons as the main email. */
+function CoverLetterView({ letter, to }: { letter: CoverLetter; to: string }) {
+  const words = bodyWords(letter.body);
+  const q = (s: string) => encodeURIComponent(s);
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${q(to)}&su=${q(letter.subject)}&body=${q(letter.body)}`;
+  const mailto = `mailto:${q(to)}?subject=${q(letter.subject)}&body=${q(letter.body)}`;
+  return (
+    <div className="cover-letter">
+      <div className="row spread">
+        <h3>
+          {letter.candidate} <span className="tag sm">{letter.label}</span>{" "}
+          {letter.atsScore !== null && <span className={`pill ${scoreClass(letter.atsScore)}`}>ATS {letter.atsScore}%</span>}
+        </h3>
+        {!letter.error && (
+          <div className="row">
+            <CopyButton text={`Subject: ${letter.subject}\n\n${letter.body}`} label="Copy all" />
+            <a className="btn small" href={gmail} target="_blank" rel="noreferrer">Open in Gmail</a>
+            <a className="btn small" href={mailto}>Open in mail app</a>
+          </div>
+        )}
+      </div>
+      {letter.pdf && <div className="muted small-text">Attach <span className="mono">{letter.pdf}</span></div>}
+      {letter.error ? (
+        <p className="error">Couldn&apos;t write this letter: {letter.error}</p>
+      ) : (
+        <>
+          <label className="field-label">Subject</label>
+          <div className="row tight">
+            <input value={letter.subject} readOnly />
+            <CopyButton text={letter.subject} />
+          </div>
+          <label className="field-label">Body</label>
+          <textarea value={letter.body} readOnly rows={12} />
+          <div className="row spread">
+            <span className={`small-text ${words > MAX_EMAIL_WORDS ? "error" : "muted"}`}>
+              {words} / {MAX_EMAIL_WORDS} words
+            </span>
+            <CopyButton text={letter.body} label="Copy body" />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
 /** Candidates checked by default under "Choose from". Others start unchecked. */
-const DEFAULT_CANDIDATES = ["Michael Ramos", "Namanh Nguyen", "Mark Mito"];
+const DEFAULT_CANDIDATES = ["Brad", "John Senter", "Mark Mito", "Namanh Nguyen", "Michael Ramos"];
 
 export default function Matcher({ candidates }: { candidates: string[] }) {
   const [jd, setJd] = useState("");
@@ -634,7 +685,18 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
           </section>
           )}
 
-
+          {result.coverLetters && result.coverLetters.length > 0 && (
+            <section className="card">
+              <h2>More cover letters</h2>
+              <p className="muted small-text">
+                {new Set(result.resumes.filter((r) => (r.atsScore ?? 0) > COVER_LETTER_MIN_ATS).map((r) => r.candidate)).size}{" "}
+                candidates scored above{" "}
+                {COVER_LETTER_MIN_ATS}% ATS. The email above is {best.candidate}&apos;s; below is one for each other candidate
+                above the bar, written from their own best resume.
+              </p>
+              {result.coverLetters.map((l) => <CoverLetterView key={l.candidate} letter={l} to={to} />)}
+            </section>
+          )}
 
           <InterviewCard key={best.id + result.analysis.job.title} resumeId={best.id} candidate={best.candidate} jobDescription={jd} />
         </>

@@ -1,0 +1,70 @@
+Candidate: John Senter
+Label: john-1
+Role: Senior Full Stack Engineer
+PDF: output_profile2/1_FullStack_Resume.pdf
+---
+John Senter
+Senior Full Stack Engineer
+
+SUMMARY
+Full stack engineer with 10 years of experience across Amazon, Medtronic, Anyscale, and Palantir, including three years as one of the first 10–15 engineers at Anyscale. I build React and Next.js front ends on Node.js and Python services, and I have written production Python for most of my career. Lately my work centers on shipping AI features with LLM agents and RAG that real operators trust. I use Claude Code, Cursor, and Copilot every day.
+
+SKILLS
+Languages: TypeScript, JavaScript, Python, SQL
+Frontend: React, Next.js, React Native, Tailwind CSS
+Backend: Node.js, NestJS, FastAPI, GraphQL, WebSocket
+Cloud & Data: AWS, Docker, PostgreSQL, Redis
+AI: LLM Agents, RAG
+
+EXPERIENCE
+
+Senior Software Engineer, Palantir Technologies | Jul 2023 – Present
+- Build Foundry and AIP applications for manufacturing and supply chain customers, working directly with plant planners to turn their daily workflows into product.
+- Built an AIP agent that helps planners resolve parts shortages by proposing substitute parts and supplier moves; a planner reviews and approves every change before it is saved.
+- Added RAG over SOPs and supplier contracts so every agent answer links back to its source, which was key to getting planners to trust it.
+- Replaced a web of shared spreadsheets with React and TypeScript apps now used by 400+ planners across 12 plants.
+- Wrote NestJS and FastAPI services that sync orders, inventory, and bill-of-materials data from customer SAP systems into Foundry.
+- Added live shortage alerts over WebSockets so planners see a problem as it appears instead of in the next morning's report.
+- Built a React Native app that lets floor supervisors check part status and log issues from the line.
+- Set up Playwright and Cypress end-to-end tests in GitHub Actions to catch regressions before each customer release.
+- Use Claude Code and Cursor daily for refactors and tests, and review AI-written code with the same bar as my own.
+
+Software Engineer (Early Engineer), Anyscale | Remote | Mar 2020 – Jun 2023
+- Joined Anyscale as one of about 12 engineers and worked across the managed Ray platform during its early growth.
+- Built much of the first Anyscale console, the web app customers used to create, monitor, and manage Ray clusters.
+- Wrote the console in React, TypeScript, and Next.js, including live cluster logs and job status streamed over WebSockets.
+- Wrote Python FastAPI services that create, scale, and shut down Ray clusters on AWS on behalf of customers.
+- Rebuilt parts of the open-source Ray dashboard in React, making it faster and easier for the community to extend.
+- Built sign-in with OAuth 2.0 and JWT, team and permission management, and usage billing for the first paying customers.
+- Talked with early customers to shape the roadmap and helped interview and onboard new engineers.
+
+Software Engineer, Medtronic | Minneapolis, MN | Apr 2018 – Mar 2020
+- Worked on CareLink, Medtronic's platform that collects insulin pump and CGM data for patients and their care teams.
+- Built Angular screens for the glucose reports clinicians review with patients during visits.
+- Added features to the Guardian Connect iOS app in Swift, including screens that show CGM trends and alerts.
+- Wrote Node.js APIs that handle device data uploads from patients' homes and clinics.
+- Sped up slow report queries in PostgreSQL by reworking indexes and query plans, so large reports stopped timing out.
+- Wrote tests and design documentation to meet FDA design controls and HIPAA requirements for patient data.
+
+Junior Software Engineer (started as Software Engineer Intern), Amazon | Minneapolis, MN | May 2016 – Mar 2018
+- Started as a software engineer intern and joined full time on a Seller Central team serving third-party sellers.
+- Built React pages for the inventory health dashboard, which shows sellers which products are aging or at risk of running out.
+- Wrote Java and Node.js services on AWS that generate seller inventory and sales reports.
+- As an intern, built a bulk listing upload checker that catches formatting errors before sellers submit large catalog files.
+
+PROJECTS
+
+Parts Shortage Agent | Jan 2024 – Present
+Built the AIP agent and React app that help manufacturing planners resolve parts shortages.
+- Agent proposes substitute parts and supplier moves; planners approve every change before it is saved.
+- Added RAG over SOPs and supplier contracts so each answer links back to its source.
+- Streamed live shortage alerts over WebSockets to 400+ planners across 12 manufacturing plants.
+
+Anyscale Console | Mar 2020 – Mar 2021
+Built much of the first web console customers used to create, monitor, and manage Ray clusters.
+- Wrote the console in React, TypeScript, and Next.js with live cluster logs over WebSockets.
+- Built Python FastAPI services that create, scale, and shut down Ray clusters on AWS.
+- Added OAuth 2.0 sign-in, team management, and usage billing for the first paying customers.
+
+EDUCATION
+B.S., University of Minnesota Twin Cities, Minneapolis, MN | Sep 2012 – May 2016

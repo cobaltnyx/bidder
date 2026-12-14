@@ -1,0 +1,70 @@
+Candidate: Michael Ramos
+Label: michael-4
+Role: Senior Software Engineer, C# / .NET
+PDF: output_profile5/4_CSharp_DotNet_Resume.pdf
+---
+Michael Ramos
+Senior Software Engineer, C# / .NET
+
+SUMMARY
+C# and .NET engineer with 9+ years in healthcare, connecting hospital systems so data reaches the patients and researchers who need it, from the Uber Health launch at Uber to AI-powered research data at Truveta. Made health system imports reliable on Azure at Truveta and helped a startup of about 40 people, Tomorrow Health, halve patient support calls, with production Python for data validation along the way. Uses Claude Code, Cursor, and Copilot every day to ship faster, held to the same review bar as any code.
+
+SKILLS
+Languages: C#, Python, SQL
+Backend: .NET, ASP.NET Core, Entity Framework, RabbitMQ, HL7/FHIR
+Cloud & Data: Azure, Azure Functions, AKS, Azure Pipelines, SQL Server
+AI: Azure OpenAI, LLM Agents, RAG
+Frontend & Testing: React, xUnit
+
+EXPERIENCE
+
+Senior Software Engineer, Truveta | May 2024 – Present
+- Shortened onboarding for new Truveta member health systems by building an ASP.NET Core service that pulls data straight from their SQL Server warehouses.
+- Made local lab and medication codes usable for research with an Azure OpenAI pipeline that maps them to LOINC and RxNorm, using retrieval over the concept dictionary so the model only picks real codes.
+- Helped researchers build cohorts in plain English by exposing concept search as tools for Truveta Studio's LangGraph agent.
+- Kept PHI away from every model with checks that run before any text is sent.
+- Stopped one bad file from killing a whole import by moving nightly jobs to Azure Functions with RabbitMQ between steps.
+- Made releases safer with AKS, Azure Pipelines, and xUnit tests on every pull request.
+- Caught missing records early with Python validation scripts that compare imports against each health system's source counts.
+- Shipped faster with Claude Code and Copilot for refactors and tests, and helped newer engineers use them well.
+- Gave the data team a cleaner view of import health through Entity Framework-backed status APIs.
+
+Senior Software Engineer, Tomorrow Health | Jun 2022 – Apr 2024
+- Turned phone-and-fax equipment orders into a few minutes of clicks with a React and TypeScript order flow for hospital discharge teams.
+- Sped up insurance approvals with ASP.NET Core APIs for orders, eligibility, and prior authorization, built on Entity Framework.
+- Removed double data entry for hospitals through HL7 and FHIR integrations with their EHRs.
+- Halved patient support calls by adding SMS delivery updates.
+- Matched patients to the right supplier automatically with Python jobs that weigh coverage area and insurance.
+- Helped a startup of about 40 people grow its home medical equipment ordering platform.
+- Helped the team grow by interviewing and onboarding engineers.
+
+Software Engineer II, Twin Health | San Francisco Bay Area | Mar 2020 – May 2022
+- Helped members of Twin Health's Whole Body Digital Twin program reverse type 2 diabetes by getting their device data to care teams reliably.
+- Brought scale and blood pressure readings into the program with a C# service built on the device vendor's .NET SDK.
+- Made CGM, meal, and activity data usable for coaching with Python pipelines.
+- Gave coaches and clinicians faster member reviews with new React dashboard screens.
+- Stopped silent sync failures with xUnit and pytest coverage on device sync code.
+
+Software Engineer I, Uber Health | San Francisco, CA | Oct 2017 – Feb 2020
+- Helped clinics get patients to appointments by launching Uber Health in March 2018, a HIPAA-compliant dashboard for booking rides.
+- Reached patients without smartphones with React screens for scheduled rides.
+- Let health systems book rides from their own software through new Uber Health API endpoints.
+- Met HIPAA requirements with audit logging, and gave customers usage reports with Python scripts.
+
+Software Engineer Intern, Uber Health | San Francisco, CA | Jul 2017 – Sep 2017
+- Got the ride scheduling dashboard ready for early partners by shipping small features before launch.
+- Caught bad trip data during the pilot with Python validation scripts.
+
+PROJECTS
+
+Health System Data Onboarding | Remote | Jun 2024 – Jan 2025
+Built the ASP.NET Core service that pulls data straight from new Truveta member health systems' SQL Server warehouses.
+- Shortened onboarding for new member health systems.
+- Moved nightly imports to Azure Functions with RabbitMQ between steps.
+- Added Python checks comparing imports against source record counts.
+
+Scale and Blood Pressure Sync | San Francisco Bay Area | Apr 2020 – Dec 2020
+Brought scale and blood pressure readings into Twin Health's Whole Body Digital Twin program.
+- Built a C# service on the device vendor's .NET SDK.
+- Delivered readings to care team dashboards reliably.
+- Added xUnit coverage to stop silent sync failures.

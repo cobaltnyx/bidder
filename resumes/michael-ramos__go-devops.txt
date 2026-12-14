@@ -1,0 +1,70 @@
+Candidate: Michael Ramos
+Label: michael-5
+Role: Senior Software Engineer, Go / DevOps
+PDF: output_profile5/5_Go_DevOps_Resume.pdf
+---
+Michael Ramos
+Senior Software Engineer, Go / DevOps
+
+SUMMARY
+Go and DevOps engineer with 9+ years in healthcare, keeping HIPAA-compliant systems fast, secure, and affordable so care and research never wait on infrastructure, from the Uber Health launch at Uber to AI workloads at Truveta. Cut cloud spend about 25% at Truveta and built most of the infrastructure at Tomorrow Health, a startup of about 40 people, with production Python for data tooling. Uses Claude Code, Cursor, and Copilot daily, especially for Terraform and tests, and reviews everything they write.
+
+SKILLS
+Languages: Go, Python, Bash
+Infrastructure: AWS (EKS, ECS), Kubernetes, Docker, Terraform, Argo CD, GitHub Actions
+Observability: Prometheus, Grafana, Datadog
+Backend & Data: gRPC, Kafka, PostgreSQL
+AI & Compliance: LLM Agents, MCP, HIPAA
+
+EXPERIENCE
+
+Senior Software Engineer, Truveta | May 2024 – Present
+- Cut cloud spend about 25% with spot nodes for batch jobs and right-sized services.
+- Kept data from member health systems flowing at around 100M records a day with a Go ingestion service over gRPC and Kafka.
+- Made the Truveta Language Model safe to run at scale by building its infrastructure: model endpoints, request limits, and a gateway that blocks PHI from reaching any model.
+- Shortened time to first diagnosis on pages with an on-call agent that reads Datadog alerts and Kubernetes state through MCP and posts findings in Slack.
+- Passed HIPAA and SOC 2 reviews with infrastructure managed in Terraform and deployed through Argo CD.
+- Gave every team clear health signals with Prometheus and Grafana dashboards and SLOs for each service.
+- Caught bad data drops before researchers saw them with Python validation checks after every ingest.
+- Shipped infrastructure changes faster using Claude Code and Cursor for Terraform modules, Go tests, and migration scripts.
+- Made research data available sooner after each drop by tuning Kafka consumer throughput.
+
+Senior Software Engineer, Tomorrow Health | Jun 2022 – Apr 2024
+- Let a startup of about 40 people scale without outages by moving its home medical equipment platform from hand-built servers to ECS, then EKS, all in Terraform.
+- Kept insurance checks working when payers were slow with Go services that call dozens of payer APIs with retries and rate limiting.
+- Removed double data entry for hospitals through HL7 and FHIR integrations with their EHRs.
+- Matched patients to suppliers automatically with Python jobs.
+- Cut time to detect incidents with Datadog monitoring, an on-call rotation, and HIPAA audit logging.
+- Made deploys a non-event with Docker images and CI pipelines for every service.
+- Helped the team grow by interviewing and onboarding engineers.
+
+Software Engineer II, Twin Health | San Francisco Bay Area | Mar 2020 – May 2022
+- Kept Twin Health's Whole Body Digital Twin program running on fresh data, so members working to reverse type 2 diabetes got accurate guidance.
+- Handled millions of CGM and wearable readings a day with a Go collector service.
+- Made glucose, meal, and activity data ready for coaching with Python pipelines.
+- Sped up releases by moving CI from Jenkins to GitHub Actions with Docker builds for every service.
+- Caught device sync failures within minutes with new monitoring and alerts.
+
+Software Engineer I, Uber Health | San Francisco, CA | Oct 2017 – Feb 2020
+- Helped clinics get patients to appointments by launching Uber Health in March 2018, a HIPAA-compliant dashboard for booking rides.
+- Reached patients without smartphones with Go services for scheduled rides and SMS updates.
+- Let health systems book rides from their own software through new Uber Health API endpoints.
+- Met HIPAA requirements with audit logging, and gave customers usage reports with Python scripts.
+
+Software Engineer Intern, Uber Health | San Francisco, CA | Jul 2017 – Sep 2017
+- Got the ride scheduling dashboard ready for early partners by shipping small features before launch.
+- Caught bad trip data during the pilot with Python validation scripts.
+
+PROJECTS
+
+LLM Gateway and Model Infrastructure | Remote | Aug 2024 – Present
+Built the infrastructure that runs the Truveta Language Model safely at scale.
+- Built a gateway that blocks PHI and enforces request limits.
+- Deployed model endpoints on Kubernetes with Terraform and Argo CD.
+- Added Prometheus and Grafana dashboards with per-service SLOs.
+
+Container Platform Migration | Remote | Jul 2022 – Jun 2023
+Moved Tomorrow Health's platform from hand-built servers to containers so it could scale without outages.
+- Migrated every service to ECS, then EKS.
+- Built Docker images and CI pipelines for every service.
+- Set up Datadog monitoring and the on-call rotation.

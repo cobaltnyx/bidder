@@ -1,0 +1,69 @@
+Candidate: John Senter
+Label: john-6
+Role: Senior Software Engineer, Ruby on Rails
+PDF: output_profile2/6_Ruby_Resume.pdf
+---
+John Senter
+Senior Software Engineer, Ruby on Rails
+
+SUMMARY
+Rails engineer with 10 years of experience across Amazon, Medtronic, Anyscale, and Palantir, including three years as one of the first 10–15 engineers at Anyscale. I build Rails apps and APIs, write production Python as well, and lately build customer-facing portals on top of AI agents. I use Claude Code, Cursor, and Copilot every day.
+
+SKILLS
+Languages: Ruby, Python, TypeScript, SQL
+Backend: Ruby on Rails, Sidekiq, Kafka, GraphQL
+Data & Cloud: PostgreSQL, Redis, Elasticsearch, AWS, Docker
+AI: LLM Agents, RAG, OpenAI API
+Frontend & Testing: React, RSpec
+
+EXPERIENCE
+
+Senior Software Engineer, Palantir Technologies | Jul 2023 – Present
+- Build Rails portals on top of Palantir Foundry and AIP for manufacturing customers and their suppliers.
+- Built a supplier portal where an AIP agent drafts answers to quality questions with RAG; vendors review, edit, and submit them.
+- Built Sidekiq jobs that call AIP agents and the OpenAI API without slowing down page requests.
+- Moved portal search to Elasticsearch so suppliers can find parts and documents quickly.
+- Built Kafka consumers that keep the portal in sync with data in Foundry.
+- Fixed N+1 queries and added caching, making the slowest pages about 5x faster.
+- Built partner sign-in with OAuth 2.0 for supplier companies.
+- Raised RSpec coverage from 45% to 85% while continuing to ship new features.
+- Use Claude Code and Cursor daily for Rails upgrades and specs.
+
+Software Engineer (Early Engineer), Anyscale | Remote | Mar 2020 – Jun 2023
+- Joined Anyscale as one of about 12 engineers and worked across the managed Ray platform during its early growth.
+- Built the first console backend as a Rails API serving the customer web app.
+- Wrote Sidekiq jobs that start, monitor, and stop Ray clusters on customers' behalf.
+- Built the console front end in React.
+- Wrote Python services and contributed fixes to open-source Ray.
+- Built usage billing and team management for the first paying customers.
+- Worked with early customers on their deployments and helped interview and onboard new engineers.
+
+Software Engineer, Medtronic | Minneapolis, MN | Apr 2018 – Mar 2020
+- Worked on CareLink, Medtronic's platform that collects insulin pump and CGM data for patients and their care teams.
+- Built a Rails app that handles patient enrollment for clinics.
+- Moved large reports to Sidekiq jobs so clinicians no longer hit timeouts.
+- Wrote RSpec tests and documentation to meet FDA design controls.
+- Handled patient data under HIPAA, including role-based access controls.
+
+Junior Software Engineer (started as Software Engineer Intern), Amazon | Minneapolis, MN | May 2016 – Mar 2018
+- Started as a software engineer intern and joined full time on a Seller Central team serving third-party sellers.
+- Wrote Ruby scripts and Java services on AWS for seller inventory and sales reports.
+- Built pages for the inventory health dashboard, which shows sellers which products are aging or at risk of running out.
+- As an intern, built a bulk listing upload checker that catches formatting errors before sellers submit large catalog files.
+
+PROJECTS
+
+Supplier Quality Portal | Oct 2023 – Present
+Built a Rails portal where an AIP agent drafts answers to suppliers' quality questions.
+- The agent drafts answers with RAG; vendors review, edit, and submit them in the portal.
+- Ran agent and OpenAI API calls in Sidekiq jobs so portal pages stay fast for users.
+- Moved portal search to Elasticsearch and added OAuth 2.0 sign-in for supplier companies.
+
+First Anyscale Console Backend | Mar 2020 – Feb 2021
+Built the first Anyscale console backend as a Rails API serving the customer web app.
+- Wrote Sidekiq jobs that start, monitor, and stop Ray clusters on customers' behalf.
+- Built usage billing and team management for Anyscale's first paying customers on the Rails API.
+- Built the console front end in React on top of the Rails API endpoints.
+
+EDUCATION
+B.S., University of Minnesota Twin Cities, Minneapolis, MN | Sep 2012 – May 2016
