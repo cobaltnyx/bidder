@@ -1,0 +1,70 @@
+Candidate: Michael Ramos
+Label: michael-7
+Role: Senior Software Engineer, PHP / Laravel
+PDF: output_profile5/7_PHP_Resume.pdf
+---
+Michael Ramos
+Senior Software Engineer, PHP / Laravel
+
+SUMMARY
+Laravel engineer with 9+ years in healthcare, building portals that help clinicians, suppliers, and health system partners get patients what they need, from the Uber Health launch at Uber to AI-assisted data quality at Truveta. Built the supplier portal and order services that halved patient support calls at Tomorrow Health, a startup of about 40 people, with production Python for data jobs throughout. Uses Claude Code, Cursor, and Copilot daily to ship faster and reviews their work like anyone else's.
+
+SKILLS
+Languages: PHP, Python, TypeScript, SQL
+Backend: Laravel, RabbitMQ, WordPress, HL7/FHIR
+Frontend: Vue.js, Nuxt.js, Tailwind CSS
+Data & Cloud: MySQL, Redis, AWS
+AI & Testing: LLM Agents, OpenAI API, Pest, PHPUnit, Playwright
+
+EXPERIENCE
+
+Senior Software Engineer, Truveta | May 2024 – Present
+- Helped Truveta's member health systems fix mapping failures on their own with a data quality assistant in the Laravel partner portal: an LLM agent explains each failure using tool calls against our APIs and RAG over mapping docs and past fixes.
+- Kept PHI from ever reaching the OpenAI API with checks inside Laravel queue jobs.
+- Gave health systems one place to manage data sharing and review data quality by building the partner portal in Laravel.
+- Made the portal faster and easier to use with a Vue and Nuxt front end styled in Tailwind.
+- Stopped status updates from getting lost with RabbitMQ between the portal and the data platform.
+- Sped up report pages with MySQL index tuning and Redis caching.
+- Sent health systems regular data quality reports generated with Python scripts.
+- Caught regressions before partners did with Pest and Playwright tests on every pull request.
+- Shipped faster using Claude Code and Cursor for framework upgrades and test writing.
+
+Senior Software Engineer, Tomorrow Health | Jun 2022 – Apr 2024
+- Got equipment suppliers accepting orders and updating delivery status in one place by building the supplier portal in Vue.
+- Moved home medical equipment orders off phone and fax with Laravel services for orders, eligibility, and prior authorization.
+- Removed double data entry for hospitals through HL7 and FHIR integrations with their EHRs.
+- Halved patient support calls by adding SMS delivery updates.
+- Matched patients to the right supplier automatically with Python jobs that weigh coverage area and insurance.
+- Helped a startup of about 40 people scale its ordering platform.
+- Helped the team grow by interviewing and onboarding engineers.
+
+Software Engineer II, Twin Health | San Francisco Bay Area | Mar 2020 – May 2022
+- Helped members of Twin Health's Whole Body Digital Twin program get started sooner with a Laravel admin app for onboarding and device shipments.
+- Made CGM, meal, and activity data usable for coaching with Python pipelines.
+- Gave members trustworthy guidance on reversing type 2 diabetes through a WordPress education site with clinician-approved content.
+- Stopped onboarding and sync bugs from reaching members with PHPUnit and pytest coverage.
+- Cut the time coaches spent on member setup with simpler admin workflows.
+
+Software Engineer I, Uber Health | San Francisco, CA | Oct 2017 – Feb 2020
+- Helped clinics get patients to appointments by launching Uber Health in March 2018, a HIPAA-compliant dashboard for booking rides.
+- Reached patients without smartphones with React screens for scheduled rides.
+- Let health systems book rides from their own software through new Uber Health API endpoints.
+- Met HIPAA requirements with audit logging, and gave customers usage reports with Python scripts.
+
+Software Engineer Intern, Uber Health | San Francisco, CA | Jul 2017 – Sep 2017
+- Got the ride scheduling dashboard ready for early partners by shipping small features before launch.
+- Caught bad trip data during the pilot with Python validation scripts.
+
+PROJECTS
+
+Partner Portal | Remote | Jun 2024 – Present
+Built Truveta's Laravel partner portal where health systems manage data sharing and review data quality.
+- Built the Vue and Nuxt front end styled with Tailwind.
+- Added an LLM assistant that explains mapping failures, with PHI checks.
+- Used RabbitMQ so status updates from the data platform never get lost.
+
+Supplier Portal | Remote | Oct 2022 – Jul 2023
+Built Tomorrow Health's Vue supplier portal for equipment suppliers.
+- Gave suppliers one place to accept orders and update deliveries.
+- Backed the portal with Laravel services for orders and authorizations.
+- Sent patients SMS delivery updates, halving support calls.

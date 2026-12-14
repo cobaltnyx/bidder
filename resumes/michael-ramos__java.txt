@@ -1,0 +1,70 @@
+Candidate: Michael Ramos
+Label: michael-3
+Role: Senior Software Engineer, Java
+PDF: output_profile5/3_Java_Resume.pdf
+---
+Michael Ramos
+Senior Software Engineer, Java
+
+SUMMARY
+Java backend engineer with 9+ years in healthcare, building services that keep clinical data flowing so patients get care and researchers get answers, from the Uber Health launch at Uber to research AI at Truveta. Brought cohort counts under 2 seconds at Truveta and kept clinician orders moving at Tomorrow Health, a startup of about 40 people, while also writing production Python for data pipelines. Uses Claude Code, Cursor, and Copilot daily to ship faster, reviewed as carefully as any teammate's code.
+
+SKILLS
+Languages: Java, Kotlin, Python, SQL
+Backend: Spring Boot, Kafka, REST, HL7/FHIR
+Cloud & Data: AWS (SQS), Kubernetes, Docker, Gradle, PostgreSQL, Redis
+AI: LLM Agents, RAG
+Frontend & Testing: React, JUnit
+
+EXPERIENCE
+
+Senior Software Engineer, Truveta | May 2024 – Present
+- Brought most cohort counts in Truveta Studio under 2 seconds by rewriting the count service in Spring Boot with Redis caching and query planning fixes.
+- Let researchers build cohorts by describing them in plain English by building the backend for Studio's cohort-building agent: Java services expose concept search and cohort definitions as tools a Python LangGraph agent calls through MCP.
+- Stopped the agent from inventing clinical codes by adding RAG over study protocols and the concept dictionary.
+- Kept PHI out of every LLM call and log line with guardrails in the request path.
+- Onboarded new health systems faster with Kafka pipelines that bring in around 100M records a day.
+- Made deploys routine with Kubernetes, Gradle builds, and GitHub Actions.
+- Gave researchers study sharing and exports by building the React screens on top of the new services.
+- Shipped faster using Claude Code and Copilot for test generation and big refactors.
+- Got two newer engineers shipping independently within their first quarter through regular mentoring.
+
+Senior Software Engineer, Tomorrow Health | Jun 2022 – Apr 2024
+- Kept clinicians from waiting on slow insurance APIs by queuing payer checks on SQS, so orders always went through right away.
+- Moved home medical equipment orders from phone and fax to software with Spring Boot services for orders, eligibility, and prior authorization.
+- Removed double data entry for hospitals through HL7 and FHIR integrations with their EHRs.
+- Halved support calls about missing orders by adding SMS delivery updates for patients with Twilio.
+- Matched patients to the right supplier automatically with Python jobs that weigh coverage area and insurance.
+- Helped a startup of about 40 people move quickly on its core ordering platform.
+- Helped the team grow by interviewing and onboarding engineers.
+
+Software Engineer II, Twin Health | San Francisco Bay Area | Mar 2020 – May 2022
+- Helped members of Twin Health's Whole Body Digital Twin program reverse type 2 diabetes by keeping their device data accurate and current.
+- Synced CGM and wearable readings reliably through Java services that call vendor APIs.
+- Made glucose data usable for coaching with Python pipelines that clean readings and line them up with meals.
+- Let Android members log meals in seconds with new Kotlin features in the member app.
+- Stopped silent sync failures with JUnit and pytest coverage on the device data paths.
+
+Software Engineer I, Uber Health | San Francisco, CA | Oct 2017 – Feb 2020
+- Helped clinics get patients to appointments by launching Uber Health in March 2018, a HIPAA-compliant dashboard for booking rides.
+- Reached patients without smartphones with Java services for scheduled rides and SMS and phone updates.
+- Let health systems book rides from their own software through new Uber Health API endpoints.
+- Met HIPAA requirements with audit logging and access controls, and gave customers usage reports with Python scripts.
+
+Software Engineer Intern, Uber Health | San Francisco, CA | Jul 2017 – Sep 2017
+- Got the ride scheduling dashboard ready for early partners by shipping small Java and JavaScript features.
+- Caught bad trip data during the pilot with Python validation scripts.
+
+PROJECTS
+
+Cohort Count Service Rewrite | Remote | Jul 2024 – Dec 2024
+Rewrote Truveta Studio's cohort count service in Spring Boot so researchers get answers in seconds.
+- Brought most cohort counts under 2 seconds.
+- Added Redis caching and fixed query planning for large cohorts.
+- Rolled out behind a flag, comparing old and new counts first.
+
+Async Payer Eligibility Checks | Remote | Sep 2022 – Apr 2023
+Moved Tomorrow Health's insurance checks onto queues so clinicians never wait on slow payer APIs.
+- Queued payer checks on SQS with Spring Boot consumers.
+- Orders submit right away; results arrive as soon as payers respond.
+- Added retries and dead-letter handling for failing payers.

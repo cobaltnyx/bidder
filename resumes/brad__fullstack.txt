@@ -1,0 +1,59 @@
+Candidate: Brad
+Label: brad-1
+Role: Senior Full Stack Engineer
+PDF: output/1_FullStack_Resume.pdf
+---
+Brad
+Senior Full Stack Engineer
+
+SUMMARY
+Full stack engineer with 13+ years of experience who cares about how systems behave under real load, not just how they demo. I learned that at Google on Google Flights, where correctness and latency both mattered, then spent a decade at startups under 100 people, including a founding engineer role at Northbeam and now Vibe. I design from the data model outward: clear API contracts, idempotent writes, caching I can reason about, and React and Next.js front ends that don't fight the backend. I've written production Python since Klaviyo and now build LLM features where evals decide what ships. I use Claude Code, Cursor, and Copilot daily, with tests and review as the guardrail.
+
+SKILLS
+Languages: TypeScript, JavaScript, Python, SQL, Swift
+Frontend: React, Next.js, Angular, Redux, Tailwind CSS, React Native, iOS (SwiftUI, UIKit)
+Backend: Node.js, Express, NestJS, FastAPI, Django, REST, GraphQL, WebSocket, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS), Vercel, Docker, GitHub Actions, PostgreSQL, MongoDB, Redis, Prisma
+AI & Data Science: LLMs, OpenAI API, AI Agents, MCP, Tool Calling, LangChain, LangGraph, RAG, pgvector
+Testing: Jest, Playwright, Cypress, pytest
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Vibe.co | Remote | May 2024 – Present
+- Designed the campaign builder for Vibe's self-serve streaming TV ad platform (Next.js, TypeScript) as a draft-first state machine, so a half-finished campaign is always saved and resumable instead of lost on a refresh.
+- Architected the backend for Vibe's AI ad creative tool as a LangGraph agent with explicit steps (research, script, visuals, assembly) rather than one giant prompt, which made each step testable and let us retry a failed step without regenerating the whole ad.
+- Added RAG over each advertiser's past campaigns and brand guidelines in PostgreSQL + pgvector; keeping vectors next to the relational data avoided a second datastore and kept tenant isolation in plain SQL. Regenerations per ad fell about 40%.
+- Put Redis in front of the NestJS campaign and pacing APIs with event-based invalidation instead of TTLs, so budgets never showed stale numbers; p95 dropped from ~800ms to under 200ms.
+- Moved the reporting dashboard from polling to WebSockets with server-side batching, cutting load on the reporting DB while keeping updates within a few seconds.
+- Built a React Native app that reuses our TypeScript API client and validation, so mobile and web can't drift on business rules.
+- Made the Shopify and Google Analytics webhook handlers idempotent, keyed on event IDs, because both platforms retry and re-deliver events.
+- Set up Playwright tests on the flows that cost money (launch, budget changes) and GitHub Actions deploys to AWS and Vercel; we went from weekly releases to several a day without more incidents.
+- Brought Claude Code and Cursor into the team's workflow with clear limits: AI writes the first draft, tests and a human reviewer decide. I also mentor three engineers.
+
+Senior Software Engineer (Founding Engineer), Northbeam | Remote | Mar 2020 – Apr 2024
+- Founding engineer at Northbeam; made the early calls on the data model and service boundaries for the attribution platform, and most of them held up as we grew to hundreds of DTC brands.
+- Built the attribution dashboard in React and TypeScript on pre-aggregated tables, trading some storage for sub-second queries across Meta, Google, and TikTok under any attribution model.
+- Designed the Node.js ad spend ingestion around per-account queues, so one account hitting a Facebook rate limit couldn't stall the other 500+.
+- Built the Shopify integration on webhooks plus a nightly reconciliation job, since webhooks alone drop events; that combination is what made revenue numbers trustworthy.
+- Helped launch Apex, which sends attribution data back to ad platforms; most of the work was batching and deduping conversions so platforms didn't double count.
+- Wrote Python rollup jobs that recompute attribution incrementally instead of from scratch, and moved deploys to Docker and GitHub Actions.
+- Interviewed and onboarded most of the engineering team as we grew from about 5 to 60 people, and wrote the design doc template we still used when I left.
+
+Software Engineer, Klaviyo | Boston, MA | Oct 2016 – Feb 2020
+- Worked on Flows, Klaviyo's email automation builder, adding trigger types and conditional splits while keeping running flows backward compatible.
+- Replaced the jQuery flow canvas with React and Redux using a normalized store, which fixed the slow re-renders on large flows.
+- Built Python/Django REST APIs for the segment builder with pagination and query limits, so one huge account couldn't take down a shared endpoint.
+- Made the Shopify sync resumable with checkpoints; a failed import picked up where it stopped instead of starting over, and new stores finished in hours, not days.
+- Worked on consent handling for the first SMS release, where getting opt-in state wrong had legal consequences.
+- Added Jest and pytest coverage to the parts of the code that broke most often, picked from incident history.
+
+Junior Software Engineer, Google | Boston, MA | Sep 2013 – Sep 2016
+- Built the price calendar and fare graph UI for Google Flights with the former ITA Software team, where the hard part was showing thousands of fares fast without blocking the page.
+- Built Angular monitoring dashboards for the QPX Express API, which helped the team see latency problems before partners did.
+- Wrote Python validation checks that stopped bad fare data at ingestion rather than letting it show up as wrong prices.
+- Fixed bugs, wrote tests, and took on-call shifts, which taught me to design for debuggability.
+
+Software Engineer Intern, Google | Boston, MA | Jun 2013 – Aug 2013
+- Built a fare diff tool that compared Google Flights search output between releases, which the team kept using after my internship.
+- Shipped JavaScript and Python changes through Google code review and learned to write small, reviewable changes.

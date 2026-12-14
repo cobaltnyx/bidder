@@ -1,0 +1,54 @@
+Candidate: Mark Mito
+Label: mark-2
+Role: Senior Software Engineer, Python / AI
+PDF: output_profile3/2_Python_AI_Resume.pdf
+---
+Mark Mito
+Senior Software Engineer, Python / AI
+
+SUMMARY
+He is a senior software engineer with 12 years of experience, most of it spent writing production Python. He began his career at Microsoft on Power BI, then spent almost three years building AutoML and MLOps features at DataRobot. Since 2020 he has worked at startups under 100 people, first on computer vision and process mining at Skan AI and now leading AI work at Anrok, where LLM answers decide real tax outcomes and evaluation is part of every release. He uses Claude Code, Cursor, and Copilot daily and treats what they produce like any other code review.
+
+SKILLS
+Languages: Python, TypeScript, JavaScript, SQL
+Frontend: React, Next.js, Tailwind CSS
+Backend: FastAPI, Django, Flask, SQLAlchemy, Celery, Node.js, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS), Docker, GitHub Actions, PostgreSQL, Redis
+AI & Data Science: LLMs, AI Agents, MCP, Tool Calling, LangChain, LangGraph, LlamaIndex, OpenAI API, Gemini, AWS Bedrock, RAG, Embeddings, pgvector, Pinecone, Semantic Search, Evaluation, LangSmith, Langfuse, OCR, Voice AI, PyTorch, TensorFlow, scikit-learn, Pandas, NumPy, MLflow, MLOps, Databricks, Apache Spark, Snowflake
+Testing: pytest, Jest, Playwright
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Anrok | Apr 2023 – Present
+- Led AI development at Anrok, the sales tax and VAT compliance platform for SaaS companies.
+- Designed the product taxability classifier in Python, which helps finance teams categorize every product they sell. It finds similar products and state rulings through semantic search, then asks an LLM (OpenAI, with AWS Bedrock as fallback) for a category and a short rationale.
+- Built a LangGraph tax assistant that answers customer questions with real numbers by calling Anrok's calculation and filing APIs as tools, with RAG over state tax rules in pgvector.
+- Added OCR for uploaded exemption certificates, sparing the support team about 70% of its manual matching.
+- Created the evaluation setup: a 2,000-product golden set, LLM-as-judge scoring, and Langfuse tracing. It took classifier accuracy from 82% to 95% before the feature went on by default.
+- Developed a reconciliation agent that compares Stripe invoices against filed returns and flags mismatches for customers' accounting teams.
+- Wrote FastAPI services and Celery jobs for nightly nexus calculations on PostgreSQL.
+- Halved LLM spend by caching repeat classifications and routing easy cases to smaller models.
+- Wrote the team's guide to reviewing code from Claude Code and Cursor, both of which he used heavily.
+
+Senior Software Engineer, Skan AI | Jan 2020 – Mar 2023
+- Joined Skan AI early to work on its process intelligence platform, which helps operations leaders see how their teams actually use desktop apps.
+- Built Python pipelines that turned tens of millions of raw desktop events a day into process maps for each customer.
+- Contributed to PyTorch computer vision models that recognize app screens and fields, plus OCR for screens with no accessibility data.
+- Developed process mining features in Pandas and scikit-learn that grouped similar cases and pointed managers to the slowest variants.
+- Moved heavy reprocessing to Apache Spark on Databricks, cutting a customer's full rebuild from a weekend to a few hours.
+- Wrote the FastAPI services behind the web app.
+- Worked on-site with bank and insurance customers during pilots.
+
+Software Engineer, DataRobot | Apr 2017 – Jan 2020
+- Built AutoML features in Python at DataRobot, mostly model blueprints and the insights that explain them.
+- Developed feature impact and prediction explanations with scikit-learn and NumPy, which customers took to their risk teams to get models approved.
+- Added blueprint steps for text features and TensorFlow models.
+- Helped launch DataRobot MLOps in 2019, writing the services that tracked deployed model accuracy and drift for customers.
+- Made the modeling test suite about 3x faster.
+
+Software Engineer, Microsoft | May 2014 – Apr 2017
+- Joined Microsoft's Power BI team ahead of its 2015 general release.
+- Wrote Python test scripts and data checks for Power BI data connectors.
+- Built report and dashboard features used by business analysts.
+- Wrote tests and joined the on-call rotation.

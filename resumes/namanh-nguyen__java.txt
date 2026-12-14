@@ -1,0 +1,59 @@
+Candidate: Namanh Nguyen
+Label: namanh-3
+Role: Senior Software Engineer, Java
+PDF: output_profile4/3_Java_Resume.pdf
+---
+Namanh Nguyen
+Senior Software Engineer, Java
+
+SUMMARY
+Senior backend engineer with 11 years in payments and fintech, starting with four years of Java at PayPal (2015–2019) on Express Checkout and Smart Payment Buttons, then Stripe Billing, Ramp, and since July 2023 Zocks, a startup of under 100 people building an AI assistant for financial advisors. I design Spring Boot and Kotlin services around the problems payments teach you: idempotent writes, retries that don't double charge, audit trails, and month-end load spikes. I also write production Python (Ramp's backend is mostly Python), and at Zocks I build the Java side of our LLM agents and RAG features. I use Claude Code, Cursor, and GitHub Copilot daily and review their changes line by line.
+
+SKILLS
+Languages: Java, Kotlin, Python, TypeScript, JavaScript, SQL
+Frontend: React, Next.js, Angular, Tailwind CSS
+Backend: Spring Boot, Spring MVC, Hibernate, Node.js, Kafka, RabbitMQ, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS, SQS), Docker, Kubernetes, GitHub Actions, Jenkins, PostgreSQL, MySQL, Redis
+AI & Data Science: LLMs, OpenAI API, AI Agents, MCP, LangChain, LangGraph, RAG
+Testing & Build: JUnit, Jest, Playwright, Maven, Gradle
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Zocks | Jul 2023 – Present
+- Build Spring Boot services behind Zocks' AI meeting assistant for financial advisors, covering meetings, households, CRM sync, and firm settings for several thousand advisors.
+- Built the CRM integration layer for Salesforce, Wealthbox, and Redtail in Java and exposed it over MCP, so the Python LangGraph agent can read a client record and write notes, tasks, and 100+ extracted fields as tool calls.
+- Added RAG lookups over past meetings, scoped by firm and household, so the agent sees a client's history before drafting follow-up emails.
+- Designed a Kafka pipeline for meeting events with separate topics for transcription, AI processing, and CRM writes, so each stage scales and retries on its own.
+- Cut CRM sync failures by about 80% with idempotency keys on every write, SQS dead-letter queues, and per-CRM rate limits that back off on 429 responses.
+- Built audit logging that stores the before and after of every field pushed to a CRM, along with who approved it, which firms need for SEC and FINRA books-and-records reviews.
+- Moved 11 services to Kubernetes on AWS with Gradle builds and GitHub Actions.
+- Build React screens when a feature needs both sides.
+- Use Claude Code and Copilot for JUnit test generation and large refactors, and mentor two engineers.
+
+Senior Software Engineer, Ramp | Nov 2021 – Jul 2023
+- Worked on Ramp's corporate card and expense platform from November 2021 to July 2023, while the customer base grew past 15,000 businesses.
+- Built Kotlin and Spring Boot services for card authorization rules, checking spend limits by department, merchant, and category in real time and returning a decision within the card network's time window.
+- Wrote Python services for receipt matching with OCR on texted and emailed receipts; auto-match went from about 70% to over 90%.
+- Helped launch Ramp Bill Pay in 2022, building the payment scheduling and multi-step approval backend, including what happens when an approver leaves the company mid-flow.
+- Built parts of the QuickBooks and NetSuite syncs with retries that never create duplicate journal entries.
+- Used Kafka to stream card transactions to accounting, reporting, and fraud services.
+- Wrote JUnit and integration tests for authorization, refund, and dispute paths.
+
+Software Engineer, Stripe | Jun 2019 – Nov 2021
+- Worked on Stripe Billing, building subscription and invoicing features used by thousands of businesses.
+- Built Java services for invoice generation and finalization that absorbed the month-end spike, when a large share of invoices finalize in the same few hours.
+- Worked on proration logic for mid-cycle upgrades, downgrades, and quantity changes.
+- Improved dunning and Smart Retries settings, including what happens after the final failed attempt.
+- Wrote Python scripts for revenue recovery reporting by decline code.
+
+Software Engineer II, PayPal | San Jose, CA | Aug 2017 – May 2019
+- Built Java and Spring services for PayPal Checkout, including the 2018 launch of Smart Payment Buttons.
+- Worked on the payment eligibility service that decides which funding options (PayPal balance, Venmo, PayPal Credit, cards) a buyer sees, based on country, device, and merchant settings.
+- Helped 30+ large merchants move off older Express Checkout integrations.
+- Raised JUnit coverage on the eligibility service from about 40% to 80% and caught several regressions before release.
+
+Software Engineer I, PayPal | San Jose, CA | Sep 2015 – Jul 2017
+- Built small features and bug fixes for Express Checkout in Java.
+- Worked on merchant onboarding APIs, cutting the flow from seven steps to four.
+- Took on-call shifts for checkout services.

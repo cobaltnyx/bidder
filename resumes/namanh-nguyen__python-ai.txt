@@ -1,0 +1,58 @@
+Candidate: Namanh Nguyen
+Label: namanh-2
+Role: Senior Software Engineer, Python / AI
+PDF: output_profile4/2_Python_AI_Resume.pdf
+---
+Namanh Nguyen
+Senior Software Engineer, Python / AI
+
+SUMMARY
+Senior software engineer with 11 years in payments and fintech, the last four and a half writing production Python full time: at Ramp on receipt matching and Bill Pay, and since July 2023 at Zocks, a startup of under 100 people where I build the LLM systems behind an AI assistant for financial advisors. Before that I spent six years at PayPal and Stripe, which taught me to treat every money-moving or client-record change as something that has to be correct, auditable, and reversible. My current work covers speech-to-text, extraction agents, RAG, evaluation, and model cost, all under SEC and FINRA recordkeeping rules. I use Claude Code, Cursor, and GitHub Copilot every day and review their output with the same care as a teammate's pull request.
+
+SKILLS
+Languages: Python, TypeScript, JavaScript, SQL
+Frontend: React, Next.js, Tailwind CSS
+Backend: FastAPI, Django, Flask, SQLAlchemy, Celery, Node.js, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS), Docker, GitHub Actions, PostgreSQL, Redis
+AI & Data Science: LLMs, AI Agents, MCP, Tool Calling, LangChain, LangGraph, LlamaIndex, OpenAI API, Gemini, AWS Bedrock, RAG, Embeddings, pgvector, Pinecone, Semantic Search, Evaluation, LangSmith, Langfuse, OCR, Voice AI, PyTorch, TensorFlow, scikit-learn, Pandas, NumPy, MLflow, MLOps, Databricks, Apache Spark, Snowflake
+Testing: pytest, Jest, Playwright
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Zocks | Jul 2023 – Present
+- Lead engineer on the AI pipeline behind Zocks' meeting assistant, which turns advisor-client meetings into notes, action items, follow-up emails, and CRM updates for several thousand advisors.
+- Built the Python speech-to-text and speaker labeling step, including a pass that separates advisor from client voices on a single phone line. Audio is processed in memory and discarded, which is the main reason firm compliance teams sign off.
+- Built a LangGraph agent that extracts 100+ client data points (goals, dependents, accounts, beneficiaries, risk tolerance) and writes them to Salesforce, Wealthbox, and Redtail through tool calls, skipping any field the advisor has locked.
+- Added RAG over prior meetings and CRM history with embeddings in pgvector, filtered by firm and household, so prep briefs and follow-up drafts reflect what the client said months earlier.
+- Built our evaluation setup from scratch: 600 labeled transcripts, field-level precision and recall, LLM-as-judge scoring for notes, and Langfuse tracing on every run. Extraction accuracy went from 82% to 95% across four release cycles.
+- Route each step across OpenAI, Gemini, and AWS Bedrock based on task difficulty, latency, and each firm's data residency rules; cut LLM cost per meeting by about 50%.
+- Wrote FastAPI services and Celery workers that process 4,000–6,000 meetings a day on PostgreSQL and Redis, with retries that resume from the last completed step instead of reprocessing the whole meeting.
+- Added compliance checks that flag phrases like performance guarantees or unsuitable product mentions for review under SEC and FINRA rules.
+- Use Claude Code and Cursor heavily for refactors and test writing, and wrote the team's guide for reviewing AI-generated code.
+
+Senior Software Engineer, Ramp | Nov 2021 – Jul 2023
+- Backend engineer at Ramp from November 2021 to July 2023, writing Python on expense management and Bill Pay while the customer base grew past 15,000 businesses.
+- Rebuilt receipt matching: OCR on texted, emailed, and uploaded receipts, then a scikit-learn model scoring candidates on amount, merchant, date, and currency with tolerance for tips and FX. Auto-match went from about 70% to over 90%.
+- Built the invoice parsing pipeline for Ramp Bill Pay's 2022 launch, pulling vendor, invoice number, line items, amount, and due date out of PDFs and flagging likely duplicate invoices before payment.
+- Wrote merchant categorization with embeddings and semantic search over merchant descriptors, so card spend lands in the right accounting category without manual fixes.
+- Built Python services for the QuickBooks, NetSuite, and Xero syncs, with retries, idempotency keys, and conflict handling when a customer edited the same transaction in both places.
+- Wrote Pandas and Snowflake jobs for the spend insights shown to finance teams, such as duplicate SaaS subscriptions and month-over-month changes by vendor.
+- Moved six slow cron jobs onto Celery workers.
+
+Software Engineer, Stripe | Jun 2019 – Nov 2021
+- Worked on Stripe Billing, Stripe's product for subscriptions, usage-based pricing, and recurring invoices.
+- Worked on Smart Retries, which uses a machine learning model to pick the best time to retry a failed card payment based on signals like card type and past outcomes.
+- Wrote Python data pipelines that measured revenue recovered by retries and dunning emails, broken down by decline code and business size.
+- Built proration and invoice preview logic for mid-cycle plan changes, quantity changes, and changes that crossed a trial end date.
+- Worked with the Checkout team on subscription support in Stripe Checkout.
+
+Software Engineer II, PayPal | San Jose, CA | Aug 2017 – May 2019
+- Worked on PayPal Checkout and the 2018 launch of Smart Payment Buttons.
+- Wrote Python analysis of the checkout funnel by step, device, and country that the product team used to pick which buyer drop-off points to fix first.
+- Built Java services for merchant integration settings.
+- Helped 30+ large merchants move off older Express Checkout integrations.
+
+Software Engineer I, PayPal | San Jose, CA | Sep 2015 – Jul 2017
+- Fixed bugs and built small features for Express Checkout in Java, mostly on the buyer review page.
+- Wrote Python scripts that automated merchant onboarding checks the support team had been doing by hand.

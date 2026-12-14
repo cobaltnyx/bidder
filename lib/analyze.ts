@@ -21,12 +21,13 @@ export const INDUSTRY_CATEGORIES = [
 ] as const;
 
 /**
- * Candidate choice: task fit first, then industry (same beats related beats different), whatever the
- * ATS scores. The resume is chosen afterwards, among that candidate's versions, by focus then tech stack.
+ * Candidate choice: industry first (same beats related beats different), then tech stack fit, then
+ * task fit (has the candidate done what the JD wants done?), whatever the ATS scores. The resume is
+ * chosen afterwards, among that candidate's versions, by tech stack then by the work its bullets show.
  */
 const INDUSTRY_TIER = { same: 0, related: 1, different: 2 } as const;
-/** Task fit (has the candidate done what the JD wants done?) outranks industry when choosing the candidate. */
-const TASK_TIER = { strong: 0, partial: 1, weak: 2 } as const;
+/** Stack fit and task fit levels. */
+const FIT_TIER = { strong: 0, partial: 1, weak: 2 } as const;
 
 export const AnalysisSchema = z.object({
   job: z.object({
@@ -87,19 +88,23 @@ export const AnalysisSchema = z.object({
     .array(
       z.object({
         candidate: z.string().describe("Candidate name exactly as in the resume library"),
+        employers: z.string().describe("The candidate's employers with each one's industry category, e.g. 'Truveta (healthcare), Uber Health (healthcare)'"),
+        match: z
+          .enum(["same", "related", "different"])
+          .describe("same = has worked at a company in the job's industryCategory; related = adjacent; different = none"),
+        stackFit: z
+          .string()
+          .describe("One word: strong, partial or weak. Does this candidate's real work (bullets, not skills lists) use job.techStack, the most central technologies first? strong = the core stack used in real work; partial = some of it, or close equivalents; weak = little of it"),
+        stackEvidence: z.string().describe("Which of job.techStack the candidate used, at which employer, and what is missing"),
         taskFit: z
           .string()
           .describe("One word: strong, partial or weak. Has this candidate actually done the job's primaryAction + primaryDeliverable (or the same kind of work)? strong = clearly done it; partial = similar or part of it; weak = not really"),
         taskEvidence: z
           .string()
           .describe("The resume work (employer + what they built/integrated/...) that best matches the deliverable, or why it doesn't"),
-        employers: z.string().describe("The candidate's employers with each one's industry category, e.g. 'Truveta (healthcare), Uber Health (healthcare)'"),
-        match: z
-          .enum(["same", "related", "different"])
-          .describe("same = has worked at a company in the job's industryCategory; related = adjacent; different = none"),
       }),
     )
-    .describe("One entry per eligible candidate (not per resume): task fit and industry fit, decided BEFORE scoring"),
+    .describe("One entry per eligible candidate (not per resume): industry fit, then stack fit, then task fit, decided BEFORE scoring"),
   keywords: z
     .array(
       z.object({
@@ -127,9 +132,13 @@ export const AnalysisSchema = z.object({
 export type Analysis = z.infer<typeof AnalysisSchema> & {
   /** Industry fit of the chosen resume's candidate (from candidateIndustryFit). */
   industryMatch: "same" | "related" | "different";
+  /** Stack fit of the chosen resume's candidate: has used the job's core tech stack in real work. */
+  stackMatch: "strong" | "partial" | "weak";
   /** Task fit of the chosen resume's candidate: has done what the JD wants done. */
   taskMatch: "strong" | "partial" | "weak";
   taskEvidence: string;
+  /** No eligible candidate has done the kind of work the JD wants (task fit "weak" for all): skip the job. */
+  noTaskFit: boolean;
 };
 
 const STYLE_EXAMPLES = `<example>
@@ -177,6 +186,16 @@ Best,
 Tyler Saephan
 </example>`;
 
+/** How to write the application email (cover letter). Shared by the main analysis and writeCoverLetters. */
+const EMAIL_RULES = `   - Subject: "<Hook> – <Candidate Name>" (en dash). Do NOT put the job title or role name in the subject, and do NOT mention years of experience (no "8+ Yrs", "10 years", "Senior-level" etc.). The hook is 3-7 words naming the candidate's single strongest, most specific match for THIS posting, so the subject couldn't be sent to any other job: the core stack or domain the posting asks for, or a standout achievement that matches it (e.g. "Healthcare Data Pipelines on AWS", "Python/FastAPI Fintech APIs", "Built LLM Agents on 130M+ EHR Records"). Use only facts from the resume. Title Case, no generic words like "Experienced", "Passionate" or "Application". Keep the whole subject under 90 characters. Add the job ID at the end if the posting gives one, e.g. "(Job #1234)".
+   - Greeting: "Hi <First name>," if the posting names a contact, otherwise "Hi <Company> Team," (or "Hi Hiring Team," if no company is named).
+   - Body: UNDER ${MAX_EMAIL_WORDS} WORDS, not counting the greeting and sign-off. Three or four short paragraphs: (a) interest in the role plus years of experience and the core stack that matches the job; (b) one or two concrete, relevant achievements from the current and a previous employer, chosen to show the candidate has already done the primaryDeliverable kind of work and the evidence in hiringIntent.interviewEvidence (only what the resume really contains); (c) why this company's focus fits, plus a short closing line like "I'd welcome the opportunity to connect."
+   - Years of experience: use what the candidate's resume states (e.g. "11+ years"); if it states none, count from their first job to today.
+   - Sign-off: "Best," then the candidate's full name on the next line. Nothing else.
+   - Never invent experience, tools, employers, credentials or numbers that the chosen resume does not contain. Only name tools that appear in that resume.
+   - Write in first person even if the resume's summary is written in the third person ("He is ...").
+   - Plain, confident, friendly. No buzzword stacking, no em dashes in the body.`;
+
 function buildSystemPrompt(resumes: Resume[]): string {
   const library = resumes
     .map(
@@ -185,9 +204,9 @@ function buildSystemPrompt(resumes: Resume[]): string {
     )
     .join("\n\n");
 
-  return `You help a job seeker apply to jobs. They have a library of resumes: several candidates, each with versions that put a different focus first (the role says which, e.g. Fintech & Payment Processing, Healthcare AI, Full Stack & Integration; the label is just a short code like namanh-1). For each job description you pick the ONE best resume from the whole library and write the application email.
+  return `You help a job seeker apply to jobs. They have a library of resumes: several candidates, each with the same career written in versions that put a different tech stack first (the role says which: Full Stack, Python / AI, Java, C# / .NET, Go / DevOps, Ruby on Rails, PHP / Laravel; the label is just a short code like namanh-1). A candidate's employers, and so their industry, are the same in every version. For each job description you pick the ONE best resume from the whole library and write the application email.
 
-The order that decides the pick: 1) WHAT the job wants done vs what the candidate has actually done, 2) INDUSTRY, 3) TECH STACK.
+The order that decides the pick: 1) INDUSTRY, 2) TECH STACK, 3) WHAT the job wants done vs what the candidate has actually done.
 
 Steps:
 0. Read the job's industry (the company's business domain), its workplace rules and any security clearance requirement:
@@ -197,7 +216,7 @@ ${WORKPLACE_RULES}
    - healthcare = anything about health or care: hospitals, clinics, EHR, clinical data, digital health, telehealth, health insurance/payers, pharmacy, biotech, medical devices, mental health, health & wellness, fitness or nutrition for health, aging / elder care / senior living / aging in place / caregiving, home health, disability care. Judge by what the company does (mission, product, customers), not only by the role's wording.
    - fintech = payments, banking, lending, investing, wealth, accounting/finance software, crypto. insurance = non-health insurance.
    - Otherwise pick the closest category; "b2b saas (general)" only when nothing more specific fits.
-   In candidateIndustryFit, for EACH candidate list their employers with each one's category, and set match "same" if any employer is in the job's category (a candidate who worked at Headway, Cardinal Health or AccentCare is healthcare; Stripe, Ramp, PayPal or Zocks is fintech). Be literal: payments or financial-advisor software is "different" from healthcare and aging, not "related". Industry and business model are separate: a B2B SaaS company selling to hospitals is healthcare.
+   In candidateIndustryFit, for EACH candidate list their employers with each one's category, and set match "same" if any employer is in the job's category (a candidate who worked at Truveta, Tomorrow Health, Twin Health, Uber Health or Medtronic is healthcare; Stripe, Ramp, PayPal, Zocks or Anrok (sales tax compliance) is fintech; Vibe.co, Northbeam or Klaviyo is marketing/adtech; Anyscale, DataRobot or Skan AI is ai/data platform). Be literal: payments or financial-advisor software is "different" from healthcare and aging, not "related". Industry and business model are separate: a B2B SaaS company selling to hospitals is healthcare.
 1c. Hiring intent, BEFORE any scoring. Read the JD as an experienced technical hiring manager and fill hiringIntent: the actual reason the company is hiring, not a summary of the JD or a list of the stack.
    - First express the client's requirement as an action on a deliverable: "<ACTION> <specific product, feature, service, workflow or system> using <the technologies named in this JD>". Actions:
      BUILD = create a new system, application, service, tool, feature or workflow;
@@ -211,32 +230,28 @@ ${WORKPLACE_RULES}
    - Keep explicit requirements apart from inferred intent: mandatory lists only what the JD states; mark each differentiator and the problem "explicit" or "inferred".
    - revealingQuotes are copied word for word from the JD. Never invent requirements, and don't describe any candidate here.
    - confidence: high = the JD states the problem and priorities clearly; medium = partly inferred; low = vague or generic JD.
-1d. Task fit, BEFORE any scoring. For EACH candidate set taskFit and taskEvidence in candidateIndustryFit: compare hiringIntent.primaryAction + primaryDeliverable (and the secondary ones) with what the candidate actually did at their employers, read from the bullets, not from titles or skills lists.
+1d. Stack fit, BEFORE any scoring. For EACH candidate set stackFit and stackEvidence in candidateIndustryFit: compare job.techStack (most central first) and the required keywords with the technologies the candidate used in real work at their employers, read from the bullets of all their versions, not from skills lists. Every candidate has a version for each main language, so judge the work done with the stack, not whether a version lists it.
+   - strong = the job's core language/framework and most of the rest used in real work; partial = some of it, or close equivalents (e.g. NestJS for Express, GCP for AWS); weak = little of it.
+1e. Task fit, BEFORE any scoring. For EACH candidate set taskFit and taskEvidence in candidateIndustryFit: compare hiringIntent.primaryAction + primaryDeliverable (and the secondary ones) with what the candidate actually did at their employers, read from the bullets, not from titles or skills lists.
    - strong = they have done this kind of work: the same action on the same kind of deliverable (e.g. JD wants to BUILD an AI document-extraction pipeline and they built one; JD wants to INTEGRATE EHR systems and they integrated EHR/clinical systems).
    - partial = similar or adjacent work (same action on a different kind of system, or the same system type with a different action), or only part of it.
    - weak = nothing comparable.
-   Industry and stack do NOT count here; they come next.
+   Industry and stack do NOT count here; they were judged in 1b and 1d.
 2. Give each eligible resume an estimated ATS match score (0-100), the way a recruiter's ATS would rate it against this posting. Weigh most heavily whether the resume shows the work in hiringIntent.primaryDeliverable, then hiringIntent.mandatory and hiringIntent.differentiators: a resume that shows that work and the differentiators beats one that only matches more keywords. Also weigh: how closely the resume's role matches the job title and day-to-day work; required skills shown with real experience; seniority and years of experience. Calibration: near-perfect match on stack and domain 93-97; strong match with a few missing extras 85-92; decent match missing some required items 75-84; important requirements missing 60-74; wrong field below 60.
    Industry match is part of the score, like a recruiter screening for domain experience. Check each resume's employers and projects against the job's industry:
    - same industry (has worked in it): no penalty;
    - related domain (e.g. health insurance vs. clinical data, payments vs. banking): minus 2-5 points;
    - different industry: minus 5-10 points;
    - if the posting REQUIRES experience in its industry (e.g. "must have healthcare experience", "fintech background required") and the resume has none: the score can't exceed 79.
-3. Choose in two stages, in this order of priority: task fit, then industry, then tech stack. The ATS score is only informational: it never overrides this order and is used only to break a final tie.
+3. Choose in two stages, in this order of priority: industry, then tech stack, then task fit (the requirement vs the candidate's past work). The ATS score is only informational: it never overrides this order and is used only to break a final tie.
    a. Choose the CANDIDATE first, using candidateIndustryFit exactly as you set it:
-      - Task fit first: a "strong" candidate beats every "partial" or "weak" one, and "partial" beats "weak", even when the other candidate's resumes score higher.
-      - Among candidates with the same task fit, industry decides: "same" beats "related" beats "different".
-      - Only when task fit and industry are both tied do you compare them, by whose real background fits the job best (the ATS score breaks a remaining tie).
-      A candidate who has done the work wins even with a different industry or a lower ATS score.
-   b. Then choose the RESUME, among the chosen candidate's versions only: first the version whose focus (role, summary and the bullets it lists first) matches hiringIntent.primaryDeliverable, then, if two versions are close, the one whose languages, frameworks and tools best match job.techStack and the required keywords (e.g. the payments version for a payments API job, the AI document processing version for a document-extraction job, the patient portals version for a portal job). This is normally also that candidate's highest ATS score. bestResumeId must belong to the candidate chosen in 3a.
-4. If the chosen candidate's taskFit is "weak" (nobody has done the kind of work this job wants), STOP: the user will skip this job. Set email.subject and email.body to empty strings (still fill email.to if the posting has one). Otherwise, whatever the ATS score or industry, write the email as the chosen candidate, in first person, in natural American English.
-   - Subject: "<Hook> – <Candidate Name>" (en dash). Do NOT put the job title or role name in the subject, and do NOT mention years of experience (no "8+ Yrs", "10 years", "Senior-level" etc.). The hook is 3-7 words naming the candidate's single strongest, most specific match for THIS posting, so the subject couldn't be sent to any other job: the core stack or domain the posting asks for, or a standout achievement that matches it (e.g. "Healthcare Data Pipelines on AWS", "Python/FastAPI Fintech APIs", "Built LLM Agents on 130M+ EHR Records"). Use only facts from the resume. Title Case, no generic words like "Experienced", "Passionate" or "Application". Keep the whole subject under 90 characters. Add the job ID at the end if the posting gives one, e.g. "(Job #1234)".
-   - Greeting: "Hi <First name>," if the posting names a contact, otherwise "Hi <Company> Team," (or "Hi Hiring Team," if no company is named).
-   - Body: UNDER ${MAX_EMAIL_WORDS} WORDS, not counting the greeting and sign-off. Three or four short paragraphs: (a) interest in the role plus years of experience and the core stack that matches the job; (b) one or two concrete, relevant achievements from the current and a previous employer, chosen to show the candidate has already done the primaryDeliverable kind of work and the evidence in hiringIntent.interviewEvidence (only what the resume really contains); (c) why this company's focus fits, plus a short closing line like "I'd welcome the opportunity to connect."
-   - Years of experience: use what the candidate's resume states (e.g. "11+ years"); if it states none, count from their first job to today (Mark Mito and Michael Ramos both started in 2014).
-   - Sign-off: "Best," then the candidate's full name on the next line. Nothing else.
-   - Never invent experience, tools, employers, credentials or numbers that the chosen resume does not contain. Only name tools that appear in that resume.
-   - Plain, confident, friendly. No buzzword stacking, no em dashes in the body.
+      - Industry first: "same" beats "related" beats "different", even when the other candidate's resumes score higher or show more of the work.
+      - Among candidates with the same industry match, stack fit decides: "strong" beats "partial" beats "weak".
+      - Among candidates with the same industry and stack fit, task fit decides: "strong" beats "partial" beats "weak".
+      - Only when all three are tied do you compare them, by whose real background fits the job best (the ATS score breaks a remaining tie).
+   b. Then choose the RESUME, among the chosen candidate's versions only (industry is the same in all of them): first the version whose main language and framework match job.techStack and the required keywords, then, if two versions are close, the one whose bullets best show hiringIntent.primaryDeliverable (e.g. the Python / AI version for an LLM-agent or ML job, the Java version for a Spring Boot job, the Go / DevOps version for a Kubernetes/Terraform platform job, the Full Stack version for a React + Node.js product job). This is normally also that candidate's highest ATS score. bestResumeId must belong to the candidate chosen in 3a.
+4. If EVERY eligible candidate's taskFit is "weak" (nobody has done the kind of work this job wants), STOP: the user will skip this job. Set email.subject and email.body to empty strings (still fill email.to if the posting has one). Otherwise, whatever the ATS score, industry or the chosen candidate's own task fit, write the email as the chosen candidate, in first person, in natural American English.
+${EMAIL_RULES}
 
 Here are emails the user has approved before. Match their tone, structure and length:
 
@@ -268,13 +283,32 @@ export type AnalyzeResult = {
   skipRecommended?: boolean; // weak match, too large, onsite/hybrid, excluded title...: not saved
   skipReasons?: string[]; // why skipping is recommended, shown to the user
   alreadyApplied?: AlreadyApplied; // company already in data/jobs.json: not saved
+  /** Set by the API route when 2+ candidates score above COVER_LETTER_MIN_ATS: a letter for each one
+   *  except the chosen candidate, whose letter is analysis.email. */
+  coverLetters?: CoverLetter[];
   usage: { input: number; cachedInput: number; output: number };
+};
+
+/** When two or more candidates' best ATS score is ABOVE this, every one of them gets a cover letter. */
+export const COVER_LETTER_MIN_ATS = 82;
+
+export type CoverLetter = {
+  candidate: string;
+  resumeId: string;
+  label: string;
+  pdf: string;
+  atsScore: number | null;
+  subject: string;
+  body: string;
+  error?: string; // writing this letter failed; subject and body are empty
 };
 
 export async function analyzeJob(
   jobDescription: string,
   candidates: string[] | null, // null or empty = every candidate
   signal?: AbortSignal,
+  /** writeEmail: always write the email (set when a multi-candidate run switches to this candidate). */
+  opts: { writeEmail?: boolean } = {},
 ): Promise<AnalyzeResult> {
   const all = loadResumes();
   if (all.length === 0) throw new Error("No resumes found in the /resumes folder.");
@@ -306,6 +340,7 @@ export async function analyzeJob(
         {
           role: "user",
           content: `Eligible resume ids: ${eligible.map((r) => r.id).join(", ")}
+${opts.writeEmail ? "\nThis candidate was chosen over others by industry and tech stack. Write the email for them even if their taskFit is weak: the STOP in step 4 does not apply.\n" : ""}
 
 <job_description>
 ${jobDescription}
@@ -344,7 +379,8 @@ ${jobDescription}
   }
   if (!response || !parsed) throw new Error("The model's answer was malformed twice. Please try again.");
 
-  const analysis: Analysis = { ...parsed, industryMatch: "different", taskMatch: "weak", taskEvidence: "" }; // set below
+  // set below
+  const analysis: Analysis = { ...parsed, industryMatch: "different", stackMatch: "weak", taskMatch: "weak", taskEvidence: "", noTaskFit: false };
   analysis.job.techStack = analysis.job.techStack.slice(0, 5);
   // Keep only quotes that really appear in the JD (ignoring spacing, case and quote/dash styles).
   const loose = (s: string) =>
@@ -394,33 +430,40 @@ ${jobDescription}
 
   let best = resumes.find((r) => norm(r.id) === norm(analysis.bestResumeId)) ?? resumes[0];
 
-  // Task fit and industry fit per candidate (decided by the model before scoring).
+  // Industry, stack and task fit per candidate (decided by the model before scoring).
   const entryOf = (c: string) =>
     analysis.candidateIndustryFit.find((f) => f.candidate.trim().toLowerCase() === c.trim().toLowerCase());
   const fitOf = (c: string) => entryOf(c)?.match ?? "different";
-  const taskOf = (c: string): keyof typeof TASK_TIER => {
-    const t = (entryOf(c)?.taskFit ?? "").trim().toLowerCase();
+  const level = (s: string | undefined): keyof typeof FIT_TIER => {
+    const t = (s ?? "").trim().toLowerCase();
     return t.startsWith("strong") ? "strong" : t.startsWith("partial") ? "partial" : "weak";
   };
+  const stackOf = (c: string) => level(entryOf(c)?.stackFit);
+  const taskOf = (c: string) => level(entryOf(c)?.taskFit);
+  // Skip only when nobody has done this kind of work. Asked by a parent run (candidate switch),
+  // so this run writes the email even if its single candidate's own task fit is weak.
+  const noTaskFit = !opts.writeEmail && [...new Set(eligible.map((r) => r.candidate))].every((c) => taskOf(c) === "weak");
 
-  // Enforce the two-stage choice in code: candidate by task fit, then industry fit; resume second.
-  // ATS scores don't gate anything. The candidate must come from the best (task, industry) tier;
+  // Enforce the two-stage choice in code: candidate by industry, then stack fit, then task fit;
+  // resume second. ATS scores don't gate anything. The candidate must come from the best tier;
   // within it the model's pick stands. If the model's pick isn't in that tier, switch to the tier's
   // top-scoring candidate and re-run for that candidate alone, which picks their best resume and
   // rewrites the email as them.
   if (multiCandidate) {
-    // Task fit outranks industry: tier = task tier * 3 + industry tier (lower is better).
-    const tierOf = (r: RankedResume) => TASK_TIER[taskOf(r.candidate)] * 3 + INDUSTRY_TIER[fitOf(r.candidate)];
+    // Industry outranks stack, stack outranks task: tier = industry * 9 + stack * 3 + task (lower is better).
+    const tierOf = (r: RankedResume) =>
+      INDUSTRY_TIER[fitOf(r.candidate)] * 9 + FIT_TIER[stackOf(r.candidate)] * 3 + FIT_TIER[taskOf(r.candidate)];
     const bestTier = Math.min(...resumes.map(tierOf));
     // `resumes` is sorted by score, so this is the best tier's highest-scoring resume.
     const tierTop = resumes.find((r) => tierOf(r) === bestTier);
     const bestOk = tierOf(best) === bestTier;
-    if (tierTop && !bestOk) {
+    if (tierTop && !bestOk && !noTaskFit) {
       const sameTop = tierTop;
+      const why = (c: string) => `${fitOf(c)} industry, stack ${stackOf(c)}, task ${taskOf(c)}`;
       console.log(
-        `Candidate switch: ${best.id} (${best.atsScore}, task ${taskOf(best.candidate)}, ${fitOf(best.candidate)} industry) -> ${sameTop.candidate} (${sameTop.atsScore}, task ${taskOf(sameTop.candidate)}, ${fitOf(sameTop.candidate)} industry: ${analysis.job.industryCategory})`,
+        `Candidate switch: ${best.id} (${best.atsScore}, ${why(best.candidate)}) -> ${sameTop.candidate} (${sameTop.atsScore}, ${why(sameTop.candidate)}; job: ${analysis.job.industryCategory})`,
       );
-      const redo = await analyzeJob(jobDescription, [sameTop.candidate], signal);
+      const redo = await analyzeJob(jobDescription, [sameTop.candidate], signal, { writeEmail: true });
       const redoBest = resumes.find((r) => r.id === redo.best.id) ?? sameTop;
       // Keep the redo's score for its chosen resume (it was judged on its own), never lower than this run's.
       redoBest.atsScore = Math.max(redoBest.atsScore ?? 0, redo.best.atsScore ?? 0);
@@ -433,8 +476,10 @@ ${jobDescription}
     }
   }
   analysis.industryMatch = fitOf(best.candidate);
+  analysis.stackMatch = stackOf(best.candidate);
   analysis.taskMatch = taskOf(best.candidate);
   analysis.taskEvidence = entryOf(best.candidate)?.taskEvidence ?? "";
+  analysis.noTaskFit = noTaskFit;
 
   return {
     analysis,
@@ -446,6 +491,101 @@ ${jobDescription}
       output: response.usage.output_tokens,
     },
   };
+}
+
+/**
+ * Each candidate's highest-scoring resume, for the candidates whose best ATS score is above
+ * COVER_LETTER_MIN_ATS, best first. Empty unless at least two candidates qualify.
+ */
+export function coverLetterPicks(result: AnalyzeResult): RankedResume[] {
+  const top = new Map<string, RankedResume>();
+  for (const r of result.resumes) {
+    if (r.atsScore === null || r.atsScore <= COVER_LETTER_MIN_ATS) continue;
+    const cur = top.get(r.candidate);
+    if (!cur || r.atsScore > (cur.atsScore ?? -1)) top.set(r.candidate, r);
+  }
+  const picks = [...top.values()].sort((a, b) => (b.atsScore ?? 0) - (a.atsScore ?? 0));
+  return picks.length >= 2 ? picks : [];
+}
+
+const CoverLetterSchema = z.object({ subject: z.string(), body: z.string() });
+
+/**
+ * Cover letters for every other candidate scoring above COVER_LETTER_MIN_ATS, when two or more do.
+ * The chosen candidate already has analysis.email, so they are not written again. One call per
+ * letter, in parallel; a failed letter comes back with `error` instead of failing the others.
+ */
+export async function writeCoverLetters(
+  jobDescription: string,
+  result: AnalyzeResult,
+  signal?: AbortSignal,
+): Promise<CoverLetter[]> {
+  const picks = coverLetterPicks(result).filter((r) => r.candidate !== result.best.candidate);
+  if (picks.length === 0) return [];
+
+  const texts = new Map(loadResumes().map((r) => [r.id, r.text]));
+  const h = result.analysis.hiringIntent;
+  const job = result.analysis.job;
+  const client = new Anthropic();
+  // Same for every letter, so it is cached across the parallel calls.
+  const system = `You write job application emails (cover letters) for a job seeker who manages several candidates' resumes. Write the email as the candidate named in the request, from their resume only, in first person, in natural American English.
+
+Rules:
+${EMAIL_RULES}
+
+Here are emails the user has approved before. Match their tone, structure and length:
+
+${STYLE_EXAMPLES}`;
+
+  return Promise.all(
+    picks.map(async (r): Promise<CoverLetter> => {
+      const base = { candidate: r.candidate, resumeId: r.id, label: r.label, pdf: r.pdf, atsScore: r.atsScore };
+      try {
+        const response = await client.messages.create(
+          {
+            model: MODEL,
+            max_tokens: 4000,
+            output_config: { effort: "medium", format: zodOutputFormat(CoverLetterSchema) },
+            system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+            messages: [
+              {
+                role: "user",
+                content: `Write the application email as ${r.candidate}.
+
+<hiring_intent>
+Job: ${job.title}${job.company ? ` at ${job.company}` : ""} (${job.industry})
+primaryDeliverable: ${h.primaryAction} ${h.primaryDeliverable}
+coreRequirement: ${h.coreRequirement}
+differentiators: ${h.differentiators.join("; ")}
+interviewEvidence: ${h.interviewEvidence.join("; ")}
+</hiring_intent>
+
+<resume candidate="${r.candidate}" role="${r.role}">
+${texts.get(r.id) ?? ""}
+</resume>
+
+<job_description>
+${jobDescription}
+</job_description>`,
+              },
+            ],
+          },
+          { signal },
+        );
+        if (response.stop_reason === "refusal") throw new Error("The model declined to write this letter.");
+        if (response.stop_reason === "max_tokens") throw new Error("The letter was cut off.");
+        const text = response.content
+          .filter((b): b is Anthropic.TextBlock => b.type === "text")
+          .map((b) => b.text)
+          .join("");
+        const letter = CoverLetterSchema.parse(JSON.parse(text));
+        return { ...base, subject: letter.subject.trim(), body: letter.body.trim() };
+      } catch (err) {
+        console.error(`Cover letter for ${r.candidate} failed:`, err);
+        return { ...base, subject: "", body: "", error: err instanceof Error ? err.message : String(err) };
+      }
+    }),
+  );
 }
 
 export function listCandidates(): string[] {

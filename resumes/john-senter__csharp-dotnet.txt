@@ -1,0 +1,69 @@
+Candidate: John Senter
+Label: john-4
+Role: Senior Software Engineer, C# / .NET
+PDF: output_profile2/4_CSharp_DotNet_Resume.pdf
+---
+John Senter
+Senior Software Engineer, C# / .NET
+
+SUMMARY
+.NET engineer with 10 years of experience across Amazon, Medtronic, Anyscale, and Palantir, including three years as one of the first 10–15 engineers at Anyscale. I build C# and ASP.NET Core services on Azure, write production Python as well, and have spent the last few years connecting enterprise data to AI agents. I use Claude Code, Cursor, and Copilot every day.
+
+SKILLS
+Languages: C#, Python, SQL
+Backend: .NET, ASP.NET Core, Entity Framework, RabbitMQ
+Cloud & Data: Azure, Azure Functions, AKS, Azure DevOps, Docker, SQL Server, PostgreSQL
+AI: Azure OpenAI, RAG
+Frontend & Testing: React, Angular, xUnit
+
+EXPERIENCE
+
+Senior Software Engineer, Palantir Technologies | Jul 2023 – Present
+- Work on Palantir AIP deployments for manufacturing customers that run on Microsoft Azure.
+- Built ASP.NET Core services that sync customer SQL Server data into Foundry, both on a schedule and as records change.
+- Built an AIP planning agent on Azure OpenAI that proposes schedule changes; a person reviews and approves every change.
+- Added RAG over SOPs and supplier contracts so the agent's answers link back to their sources.
+- Moved scheduled jobs to Azure Functions and cut that part of the cloud bill by about 40%.
+- Added RabbitMQ between integration services so one slow customer system no longer stalls the whole sync.
+- Run services on AKS with Azure DevOps pipelines for build, test, and release.
+- Built React screens for the planner app that sits on top of the agent.
+- Use Claude Code and Copilot daily for tests and refactors, and review AI-written code closely.
+
+Software Engineer (Early Engineer), Anyscale | Remote | Mar 2020 – Jun 2023
+- Joined Anyscale as one of about 12 engineers and worked across the managed Ray platform during its early growth.
+- Wrote Python services that create, scale, and shut down Ray clusters for customers.
+- Built a prototype of Azure support for the platform alongside the existing AWS backend.
+- Built parts of the customer console in React and TypeScript.
+- Built sign-in and usage billing for the first paying customers.
+- Set up Docker builds and CI/CD so every merge was built and tested automatically.
+- Worked with early customers on their deployments and helped interview and onboard new engineers.
+
+Software Engineer, Medtronic | Minneapolis, MN | Apr 2018 – Mar 2020
+- Worked on CareLink, Medtronic's .NET platform for insulin pump and CGM data.
+- Built ASP.NET Core APIs with Entity Framework for device data and clinician reports.
+- Rewrote slow SQL Server reports; the biggest went from about a minute to a few seconds.
+- Built Angular screens for the glucose reports clinicians review with patients.
+- Wrote xUnit tests and documentation to meet FDA design controls.
+
+Junior Software Engineer (started as Software Engineer Intern), Amazon | Minneapolis, MN | May 2016 – Mar 2018
+- Started as a software engineer intern and joined full time on a Seller Central team serving third-party sellers.
+- Built backend services on AWS that generate seller inventory and sales reports.
+- Built front end pages for the inventory health dashboard, which shows sellers which products are aging or at risk of running out.
+- As an intern, built a bulk listing upload checker that catches formatting errors before sellers submit large catalog files.
+
+PROJECTS
+
+SQL Server to Foundry Sync | Aug 2023 – Mar 2024
+Built ASP.NET Core services that sync customer SQL Server data into Palantir Foundry on Azure.
+- Synced customer data into Foundry both on a schedule and as records change in source databases.
+- Added RabbitMQ between services so one slow customer system no longer stalls the whole sync.
+- Moved scheduled jobs to Azure Functions and cut that part of the cloud bill about 40%.
+
+AIP Planning Agent | Apr 2024 – Present
+Built an Azure OpenAI agent that proposes production schedule changes for manufacturing planners.
+- Grounded the agent with RAG over SOPs and supplier contracts so answers link to sources.
+- Every proposed schedule change is reviewed and approved by a person before it is saved.
+- Built the React planner screens and ran the services on AKS with Azure DevOps pipelines.
+
+EDUCATION
+B.S., University of Minnesota Twin Cities, Minneapolis, MN | Sep 2012 – May 2016

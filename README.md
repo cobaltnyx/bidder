@@ -5,6 +5,8 @@ Paste a job description and get:
 - **Best resume** out of your library (with a fit ranking of every version)
 - **ATS score**: share of the job's keywords found in that resume's text (required keywords count double), plus matched / missing keyword list
 - **Email subject + body** written as that candidate, ready to copy or open in Gmail / your mail app
+- **Extra cover letters**: when two or more candidates score above 82% ATS, a cover letter (same email format)
+  for each of the other qualifying candidates too, each from that candidate's own best resume
 - Quick, truthful edits that would raise the ATS match
 - **Hiring contact** (optional): give the company website and it researches the web for the one person most
   responsible for hiring engineers (name, role, LinkedIn, evidence, sources). A direct LinkedIn profile is shown
@@ -36,6 +38,14 @@ PDF: Jane_Doe_Backend.pdf
 ```
 
 Add a file and refresh the page. New candidates show up in the dropdown automatically.
+
+To import a `resume_data*.py` file (the content used by `build_resumes.py`, 7 stack versions per candidate):
+
+```
+python scripts/import-resume-data.py path/to/resume_data_3.py "Mark Mito" --replace
+```
+
+`--replace` deletes that candidate's old `resumes/<name>__*.txt` first.
 
 ## How it works
 

@@ -1,0 +1,58 @@
+Candidate: Brad
+Label: brad-7
+Role: Senior Software Engineer, PHP / Laravel
+PDF: output/7_PHP_Resume.pdf
+---
+Brad
+Senior Software Engineer, PHP / Laravel
+
+SUMMARY
+Senior software engineer with 13+ years of experience, starting at Google on Google Flights and spending the last decade at e-commerce and marketing startups under 100 people, including a founding engineer role at Northbeam. I build Laravel backends, Vue and React front ends, and Shopify and WordPress integrations, and I design them for the messy parts: webhooks that arrive twice, third-party APIs that time out, queues that back up. I've written production Python for years, starting with Django at Klaviyo, and at Vibe I build AI features on LLMs, agents, and RAG. I use Claude Code, Cursor, and Copilot daily and review their work like anyone else's.
+
+SKILLS
+Languages: PHP, Python, TypeScript, JavaScript, SQL
+Frontend: Vue.js, Nuxt.js, React, Next.js, Tailwind CSS
+Backend: Laravel, Symfony, Node.js, RabbitMQ, Shopify, WordPress, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS), Docker, GitHub Actions, MySQL, MariaDB, PostgreSQL, Redis
+AI & Data Science: LLMs, OpenAI API, AI Agents, MCP, LangChain, LangGraph, RAG
+Testing & Build: PHPUnit, Pest, Jest, Playwright, Composer
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Vibe.co | Remote | May 2024 – Present
+- Build Laravel services for Vibe's self-serve streaming TV ad platform (campaigns, budgets, billing) for thousands of small business advertisers.
+- Built the Laravel queue jobs behind Vibe's AI ad creative tool, which call a Python LangGraph agent through the OpenAI API. Jobs are idempotent and store each finished step, so retries never pay for the same generation twice.
+- Added RAG over brand guidelines and product catalogs so ads use correct product names and claims, with retrieval scoped per advertiser at the query level.
+- Built Vibe's Shopify app and WordPress plugin to install the tracking pixel; the pixel loads async and fails silently so it can never slow down or break a merchant's store.
+- Rebuilt the campaign builder in Vue and Nuxt with Tailwind, saving drafts server-side at each step; time to launch a first campaign fell by about a third.
+- Put RabbitMQ between billing and campaign services with a dead-letter queue, so a failed payment gets retried or flagged instead of stalling a launch.
+- Read the MySQL slow query log, added the missing composite indexes, and cached only the reporting queries that tolerate a short delay in Redis.
+- Wrote Pest and Playwright tests that run in GitHub Actions on every pull request.
+- Use Claude Code and Cursor for Laravel upgrades and test writing, with CI and review as the safety net.
+
+Senior Software Engineer (Founding Engineer), Northbeam | Remote | Mar 2020 – Apr 2024
+- Founding engineer at Northbeam; helped build the attribution platform from a prototype to a product used by hundreds of DTC brands.
+- Built Northbeam's Shopify app and WooCommerce plugin, handling order webhooks idempotently with a nightly reconciliation job to catch missed events.
+- Wrote Laravel services that pull ad spend from Meta, Google Ads, and TikTok hourly, with per-account queues so rate limits stay isolated.
+- Built the attribution dashboard in React and TypeScript on pre-aggregated tables for fast queries.
+- Wrote Python jobs for nightly attribution rollups.
+- Helped launch Apex, which sends attribution data back to ad platforms with batching and dedup.
+- Hired and onboarded engineers as the company grew to about 60 people.
+
+Software Engineer, Klaviyo | Boston, MA | Oct 2016 – Feb 2020
+- Worked on Klaviyo Flows, adding triggers and conditional splits without breaking live flows.
+- Wrote Python/Django APIs for segmentation and flow analytics.
+- Maintained Klaviyo's Magento extension and WooCommerce plugin in PHP, making syncs resumable and fixing bugs that hit thousands of stores.
+- Made segment refreshes incremental, cutting update time from minutes to seconds.
+- Moved the flow editor UI to React.
+
+Junior Software Engineer, Google | Boston, MA | Sep 2013 – Sep 2016
+- Worked on Google Flights with the former ITA Software team, on the fare calendar and price graph.
+- Built internal tools for the QPX Express API used by airlines and travel sites.
+- Wrote Python data checks that caught bad fare data at ingestion.
+- Fixed bugs, wrote tests, and took on-call shifts.
+
+Software Engineer Intern, Google | Boston, MA | Jun 2013 – Aug 2013
+- Built a tool that diffed fare results between Google Flights search releases.
+- Got a return offer and joined full time after graduation.

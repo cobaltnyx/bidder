@@ -1,0 +1,54 @@
+Candidate: Mark Mito
+Label: mark-5
+Role: Senior Software Engineer, Go / DevOps
+PDF: output_profile3/5_Go_DevOps_Resume.pdf
+---
+Mark Mito
+Senior Software Engineer, Go / DevOps
+
+SUMMARY
+He is a senior engineer with 12 years of experience building backend systems and the infrastructure underneath them. His career started at Microsoft on Power BI, continued with almost three years of production Python at DataRobot, and since 2020 has been at startups under 100 people, Skan AI and now Anrok. He writes Go for high-throughput services and owns Anrok's Kubernetes, Terraform, and observability setup, including the infrastructure behind its LLM features. He uses Claude Code, Cursor, and Copilot every day, especially for Terraform and tests.
+
+SKILLS
+Languages: Go, Python, TypeScript, JavaScript, Bash, SQL
+Frontend: React, Next.js, Tailwind CSS
+Backend: Go (Fiber), gRPC, Node.js, FastAPI, Kafka, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, ECS, EKS, S3, Lambda, RDS), GCP (Cloud Run, GKE), Docker, Kubernetes, Terraform, IaC, Argo CD, GitHub Actions, GitLab CI, Jenkins, Prometheus, Grafana, Datadog, PostgreSQL, Redis
+AI & Data Science: LLMs, OpenAI API, AI Agents, MCP, LangChain, LangGraph
+Testing: Testify, Jest, pytest
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Anrok | Apr 2023 – Present
+- Rewrote Anrok's tax calculation API in Go (Fiber); it now handles every invoice SaaS customers send with p99 latency under 120ms.
+- Built gRPC services for jurisdiction and rate lookups shared by the calculation and filing teams.
+- Owned the AWS setup in Terraform (EKS, RDS, networking, IAM), shipped through Argo CD.
+- Stood up the infrastructure for Anrok's AI features: a Python LangGraph agent service on EKS, per-customer limits on OpenAI calls, and cost tracking by feature.
+- Created an on-call agent that reads Datadog alerts and Kubernetes state through MCP and posts a first diagnosis in Slack, saving engineers the first 15 minutes of most pages.
+- Set up Prometheus, Grafana, and SLOs so month-end filing problems paged the team before customers noticed.
+- Moved invoice ingestion onto Kafka so Stripe webhook spikes at month end stopped backing up.
+- Trimmed the AWS bill by about 25% with right-sizing and spot nodes.
+- Used Claude Code and Cursor for Terraform modules, Go tests, and migration scripts, reviewing everything they wrote.
+
+Senior Software Engineer, Skan AI | Jan 2020 – Mar 2023
+- Joined Skan AI early and owned much of the infrastructure behind its process intelligence platform.
+- Wrote the Go event collector that took in desktop activity from thousands of agents, buffered through Kafka.
+- Ran the platform on GKE, then added EKS for customers who needed AWS, all in Terraform.
+- Delivered single-tenant deployments for banks that required their own environment.
+- Wrote Python services for process map generation.
+- Set up Datadog monitoring, the on-call rotation, and most of the runbooks.
+- Walked customer IT teams through security reviews during pilots.
+
+Software Engineer, DataRobot | Apr 2017 – Jan 2020
+- Worked on DataRobot's AutoML and MLOps products.
+- Wrote Python services for model deployment and drift monitoring in DataRobot MLOps (2019).
+- Packaged DataRobot with Docker and Kubernetes for customers running it in their own data centers.
+- Rebuilt CI as parallel jobs, cutting pipeline time from 50 minutes to 15 for the whole engineering team.
+- Set up Prometheus monitoring for model serving.
+
+Software Engineer, Microsoft | May 2014 – Apr 2017
+- Joined Microsoft's Power BI team before its 2015 general release.
+- Built deployment and test automation for the Power BI service on Azure.
+- Wrote data connector code for popular SaaS sources.
+- Took on-call shifts and wrote runbooks.

@@ -1,0 +1,55 @@
+Candidate: Mark Mito
+Label: mark-1
+Role: Senior Full Stack Engineer
+PDF: output_profile3/1_FullStack_Resume.pdf
+---
+Mark Mito
+Senior Full Stack Engineer
+
+SUMMARY
+He is a senior full stack engineer with 12 years of experience who got his start at Microsoft, building features for Power BI before it was generally available. From there he spent almost three years at DataRobot writing production Python for its AutoML and MLOps products, then moved to two startups under 100 people: Skan AI and, today, Anrok. He is happiest owning a feature from the React screen down to the database, and lately that means LLM features in a product where a wrong answer changes what a customer owes in tax. He works with Claude Code, Cursor, and Copilot every day and reviews their output as closely as anything a teammate writes.
+
+SKILLS
+Languages: TypeScript, JavaScript, Python, SQL, Swift
+Frontend: React, Next.js, Angular, Redux, Tailwind CSS, React Native, iOS (SwiftUI, UIKit)
+Backend: Node.js, Express, NestJS, FastAPI, Django, REST, GraphQL, WebSocket, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS), Vercel, Docker, GitHub Actions, PostgreSQL, MongoDB, Redis, Prisma
+AI & Data Science: LLMs, OpenAI API, AI Agents, MCP, Tool Calling, LangChain, LangGraph, RAG, pgvector
+Testing: Jest, Playwright, Cypress, pytest
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Anrok | Apr 2023 – Present
+- Owned features across Anrok's sales tax and VAT platform, giving SaaS finance teams one Next.js dashboard for calculation, nexus tracking, and filing, backed by NestJS services on PostgreSQL.
+- Created the AI product taxability tool, which reads a customer's catalog and suggests a tax category for each SKU through the OpenAI API. Finance leads now approve a whole catalog in an afternoon instead of a week.
+- Developed a tax assistant agent in LangGraph that helps customers understand their own invoices; it calls Anrok's APIs as tools and pulls from state tax rules stored in pgvector.
+- Redesigned the economic nexus dashboard in React and Redux so controllers could see which states they were close to registering in.
+- Shipped Stripe and Chargebee integrations with OAuth 2.0 and webhooks, letting new customers sync their billing history in minutes.
+- Brought p95 latency on the tax calculation API from about 350ms to under 90ms by caching jurisdiction lookups in Redis.
+- Added live WebSocket progress to filing runs, which cut "is it done yet?" support tickets.
+- Wrote the Playwright suite that guards the filing flow.
+- Introduced Claude Code and Cursor to the team with shared prompts and a review checklist for AI-written code.
+
+Senior Software Engineer, Skan AI | Jan 2020 – Mar 2023
+- Helped a small Skan AI team build its process intelligence platform, which shows operations leaders at banks, insurers, and health systems how work really gets done.
+- Built the process map viewer in React and TypeScript, giving analysts a clickable map of each workflow drawn from millions of desktop events.
+- Wrote the Node.js and Express APIs that fed the web app from PostgreSQL and MongoDB.
+- Partnered with the computer vision team on Python services that label which app screens and fields each step touches.
+- Delivered the admin console IT teams used to roll the desktop agent out to thousands of machines.
+- Introduced Cypress tests and GitHub Actions CI to a codebase that had almost none.
+- Sat in on customer pilots and turned what ops managers asked for into roadmap items.
+
+Software Engineer, DataRobot | Apr 2017 – Jan 2020
+- Contributed to DataRobot's AutoML platform, mainly the model leaderboard and model insights pages that data scientists live in.
+- Rebuilt the feature impact and lift chart views in React and Redux, replacing older Angular screens.
+- Wrote Python and Flask APIs that served model results to the front end.
+- Helped launch DataRobot MLOps in 2019 by building the deployment dashboard customers used to watch model health and data drift.
+- Made the leaderboard usable for large projects again, cutting load time from 10+ seconds to about 2.
+- Added Jest and pytest coverage where releases broke most often.
+
+Software Engineer, Microsoft | May 2014 – Apr 2017
+- Joined the Power BI team at Microsoft before its 2015 general release and built report and dashboard features in TypeScript.
+- Worked on dashboard tiles and pinning in the Power BI service, a feature business analysts used every day.
+- Wrote data connector code that let users pull data from popular SaaS tools.
+- Wrote unit and UI tests and joined the on-call rotation.

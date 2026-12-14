@@ -1,0 +1,58 @@
+Candidate: Brad
+Label: brad-6
+Role: Senior Software Engineer, Ruby on Rails
+PDF: output/6_Ruby_Resume.pdf
+---
+Brad
+Senior Software Engineer, Ruby on Rails
+
+SUMMARY
+Senior software engineer with 13+ years of experience, starting at Google on Google Flights and spending the last decade at startups under 100 people, including a founding engineer role at Northbeam. I build Rails apps the way Rails works best: a well-designed schema, thin controllers, background jobs that are safe to retry, and React where the UI needs it. I've written production Python for years, from Django at Klaviyo to LLM services now, and at Vibe I plug agents and RAG into a Rails backend. I use Claude Code, Cursor, and Copilot daily and hold their output to the same review bar as mine.
+
+SKILLS
+Languages: Ruby, Python, TypeScript, JavaScript, SQL
+Frontend: React, Next.js, Tailwind CSS
+Backend: Ruby on Rails, Rails API, Sidekiq, Node.js, Kafka, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS), Docker, GitHub Actions, PostgreSQL, MySQL, Redis, Elasticsearch
+AI & Data Science: LLMs, OpenAI API, AI Agents, MCP, LangChain, LangGraph, RAG
+Testing: RSpec, Minitest, Jest, Playwright
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Vibe.co | Remote | May 2024 – Present
+- Build the Rails API behind Vibe's self-serve streaming TV ad platform (campaigns, budgets, targeting) for thousands of small business advertisers.
+- Built the Rails side of Vibe's AI ad creative tool as idempotent Sidekiq jobs that hand work to a Python LangGraph agent, which writes scripts and assembles TV spots through OpenAI tool calling. Each job records its step, so a retry picks up where it failed instead of paying for the whole generation again.
+- Added RAG over brand guidelines and past campaigns with per-advertiser scoping enforced in the query layer; regenerations per ad fell about 40%.
+- Moved audience search from SQL LIKE queries to Elasticsearch, keeping Postgres as the source of truth and syncing the index from change events.
+- Built Kafka consumers that roll up impression data from publishers, with offsets committed only after the rollup writes succeed.
+- Profiled the slowest reporting endpoints, fixed N+1 queries, and added Redis caching keyed on campaign version; those pages got 5x faster.
+- Shipped Shopify and Google Analytics integrations with OAuth 2.0 and webhook handlers that dedupe redeliveries.
+- Grew RSpec coverage from about 45% to 85%, focusing on money paths first, and added Playwright tests for the React campaign builder.
+- Use Claude Code and Cursor for Rails upgrades and spec writing behind CI, and mentor two engineers.
+
+Senior Software Engineer (Founding Engineer), Northbeam | Remote | Mar 2020 – Apr 2024
+- Founding engineer at Northbeam; built the first Rails app for the attribution platform and kept it a well-structured monolith while it grew to hundreds of DTC brands.
+- Built Northbeam's Shopify app (install, billing, order webhooks) with webhook processing plus nightly reconciliation, since webhooks alone miss events.
+- Wrote Sidekiq jobs that pull ad spend from Meta, Google Ads, and TikTok hourly, using per-account queues so rate limits stay isolated.
+- Built the attribution dashboard in React and TypeScript on a Rails API backed by pre-aggregated tables.
+- Wrote Python jobs for nightly attribution rollups and model training data.
+- Helped launch Apex, which sends attribution data back to ad platforms with dedup to avoid double counting.
+- Hired and onboarded engineers as the team grew from 5 to about 60.
+
+Software Engineer, Klaviyo | Boston, MA | Oct 2016 – Feb 2020
+- Worked on Klaviyo Flows, adding triggers and conditional splits without breaking running flows.
+- Wrote Python/Django APIs for segmentation and flow analytics.
+- Maintained Klaviyo's Ruby SDK, adding retries with backoff so partner apps handled rate limits correctly.
+- Made segment refreshes incremental, cutting update time from minutes to seconds.
+- Moved the flow editor UI to React.
+
+Junior Software Engineer, Google | Boston, MA | Sep 2013 – Sep 2016
+- Worked on Google Flights with the former ITA Software team, on the fare calendar and price graph.
+- Built internal tools for the QPX Express API used by airlines and travel sites.
+- Wrote Python data checks that caught bad fare data at ingestion.
+- Fixed bugs, wrote tests, and took on-call shifts.
+
+Software Engineer Intern, Google | Boston, MA | Jun 2013 – Aug 2013
+- Built a tool that diffed fare results between Google Flights search releases.
+- Got a return offer and joined full time after graduation.

@@ -1,0 +1,69 @@
+Candidate: John Senter
+Label: john-5
+Role: Senior Software Engineer, Go / DevOps
+PDF: output_profile2/5_Go_DevOps_Resume.pdf
+---
+John Senter
+Senior Software Engineer, Go / DevOps
+
+SUMMARY
+Go and infrastructure engineer with 10 years of experience across Amazon, Medtronic, Anyscale, and Palantir, including three years as one of the first 10–15 engineers at Anyscale. I write Go services, run Kubernetes and Terraform-managed infrastructure, and write production Python as well. Today I run the infrastructure behind AI agents and model endpoints. I use Claude Code, Cursor, and Copilot every day.
+
+SKILLS
+Languages: Go, Python, Bash
+Infrastructure: AWS, GCP, Kubernetes, Docker, Terraform, Argo CD, GitHub Actions
+Observability: Prometheus, Grafana, Datadog
+Backend & Data: gRPC, Kafka, PostgreSQL, Redis
+AI: LLM Agents, MCP
+
+EXPERIENCE
+
+Senior Software Engineer, Palantir Technologies | Jul 2023 – Present
+- Build Go services for Palantir AIP applications running on AWS and GCP.
+- Wrote Go ingestion services over gRPC and Kafka that handle about 50M events a day from plant and ERP systems.
+- Manage infrastructure in Terraform, deployed through Palantir's Apollo platform and Argo CD.
+- Built the infrastructure for our AIP agents, including autoscaling GPU model endpoints on EKS.
+- Built an on-call agent that reads Datadog alerts through MCP and posts a first diagnosis in Slack for the on-call engineer.
+- Set up Prometheus and Grafana dashboards and alerts for every service the team owns.
+- Cut cloud spend by about 30% by right-sizing clusters and removing idle resources.
+- Sped up CI from 25 minutes to 7 with build caching and parallel test runs.
+- Use Claude Code and Cursor daily for Terraform changes and Go tests.
+
+Software Engineer (Early Engineer), Anyscale | Remote | Mar 2020 – Jun 2023
+- Joined Anyscale as one of about 12 engineers and worked on much of the early platform infrastructure.
+- Contributed to KubeRay, the open-source Go operator for running Ray on Kubernetes.
+- Built the backend that launches and tears down Ray clusters on AWS and GCP.
+- Wrote Python services and internal on-call tools for the platform.
+- Moved hand-built cloud infrastructure into Terraform so environments could be recreated from code.
+- Set up Datadog monitoring and started the team's on-call rotation.
+- Worked with early customers on their deployments and helped interview and onboard new engineers.
+
+Software Engineer, Medtronic | Minneapolis, MN | Apr 2018 – Mar 2020
+- Worked on CareLink, Medtronic's platform that collects insulin pump and CGM data for patients and their care teams.
+- Moved releases from manual steps to Jenkins and Docker pipelines with repeatable builds.
+- Wrote a Go service that handles device data uploads from patients' homes and clinics.
+- Set up monitoring and alerting so the team heard about upload failures before clinics did.
+- Wrote automated release checks to meet FDA design controls.
+
+Junior Software Engineer (started as Software Engineer Intern), Amazon | Minneapolis, MN | May 2016 – Mar 2018
+- Started as a software engineer intern and joined full time on a Seller Central team serving third-party sellers.
+- Wrote Java services on AWS that generate seller inventory and sales reports.
+- Automated the manual deploy steps for the team's services.
+- As an intern, built a bulk listing upload checker that catches formatting errors before sellers submit large catalog files.
+
+PROJECTS
+
+High-Volume Event Ingestion | Aug 2023 – Apr 2024
+Built Go services that ingest plant and ERP events for Palantir AIP applications on AWS and GCP.
+- Wrote Go ingestion services over gRPC and Kafka that handle about 50M events a day.
+- Managed all of the ingestion infrastructure in Terraform, deployed through Apollo and Argo CD.
+- Added Prometheus and Grafana dashboards and alerts for every ingestion service the team owns.
+
+On-Call Diagnosis Agent | May 2024 – Present
+Built an agent that gives the on-call engineer a first diagnosis as soon as an alert fires.
+- The agent reads Datadog alerts through MCP and gathers context from the affected services.
+- It posts a first diagnosis in Slack, so the on-call engineer starts with a lead.
+- Runs on the same EKS infrastructure as our GPU model endpoints for the other AIP agents.
+
+EDUCATION
+B.S., University of Minnesota Twin Cities, Minneapolis, MN | Sep 2012 – May 2016

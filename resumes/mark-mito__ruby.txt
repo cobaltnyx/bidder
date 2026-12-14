@@ -1,0 +1,54 @@
+Candidate: Mark Mito
+Label: mark-6
+Role: Senior Software Engineer, Ruby on Rails
+PDF: output_profile3/6_Ruby_Resume.pdf
+---
+Mark Mito
+Senior Software Engineer, Ruby on Rails
+
+SUMMARY
+He is a senior software engineer with 12 years of experience who began his career at Microsoft on Power BI. He later wrote production Python at DataRobot and has spent the last six years at startups under 100 people, Skan AI and now Anrok. He builds Rails apps and APIs with React front ends, and at Anrok he plugs LLM features (agents, RAG, tool calling) into a Rails backend that customers rely on for tax filing. He uses Claude Code, Cursor, and Copilot daily and holds their output to the same bar as his own.
+
+SKILLS
+Languages: Ruby, Python, TypeScript, JavaScript, SQL
+Frontend: React, Next.js, Tailwind CSS
+Backend: Ruby on Rails, Rails API, Sidekiq, Node.js, Kafka, REST, GraphQL, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS), Docker, GitHub Actions, PostgreSQL, MySQL, Redis, Elasticsearch
+AI & Data Science: LLMs, OpenAI API, AI Agents, MCP, LangChain, LangGraph, RAG
+Testing: RSpec, Minitest, Jest, Playwright
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Anrok | Apr 2023 – Present
+- Built Rails services for Anrok's sales tax and VAT platform for SaaS companies.
+- Developed the Salesforce and HubSpot integrations in Rails, so sales teams saw tax on quotes before a deal closed.
+- Created the Rails side of the AI taxability tool, with Sidekiq jobs sending each product to a Python LangGraph agent that suggests a tax category through the OpenAI API.
+- Added a tax assistant that answers customer questions through tool calls into the Rails API and RAG over state tax rules.
+- Moved transaction search to Elasticsearch, letting customers find any invoice across millions of rows instantly.
+- Wrote Sidekiq filing jobs that retry safely and never file the same return twice.
+- Made the nexus dashboard about 5x faster by fixing N+1 queries and adding Redis caching.
+- Raised RSpec coverage on filing code from about 50% to 90%.
+- Used Claude Code and Cursor for Rails upgrades and spec writing, and mentored two engineers.
+
+Senior Software Engineer, Skan AI | Jan 2020 – Mar 2023
+- Joined Skan AI early to build its process intelligence platform for operations teams at banks, insurers, and health systems.
+- Built the customer web app as a Rails API with a React front end.
+- Developed the process map explorer, which let analysts filter millions of cases by team, app, and outcome.
+- Wrote Python pipelines with the data team that turned desktop events into process maps.
+- Built Kafka consumers that loaded processed data into PostgreSQL.
+- Set up Docker builds and GitHub Actions CI/CD.
+- Supported customer ops teams during pilots.
+
+Software Engineer, DataRobot | Apr 2017 – Jan 2020
+- Worked on DataRobot's AutoML platform, mostly in Python.
+- Built the DataRobot Ruby client so customers could start projects and pull predictions from their Rails apps.
+- Helped launch DataRobot MLOps in 2019 with parts of the deployment dashboard.
+- Built model insights pages in React.
+- Wrote pytest and RSpec tests.
+
+Software Engineer, Microsoft | May 2014 – Apr 2017
+- Joined Microsoft's Power BI team before its 2015 general release.
+- Built report and dashboard features for business analysts in the Power BI service.
+- Wrote data connector code for popular SaaS sources.
+- Wrote tests and took on-call shifts.

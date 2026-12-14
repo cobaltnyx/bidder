@@ -1,0 +1,69 @@
+Candidate: Michael Ramos
+Label: michael-2
+Role: Senior Software Engineer, Python / AI
+PDF: output_profile5/2_Python_AI_Resume.pdf
+---
+Michael Ramos
+Senior Software Engineer, Python / AI
+
+SUMMARY
+Python and AI engineer with 9+ years in healthcare, focused on making messy clinical data usable so researchers can find answers that improve patient care. Raised clinical concept mapping accuracy from 78% to 93% at Truveta, cut manual data entry 60% at Tomorrow Health (a startup of about 40 people), and started out at Uber on the Uber Health launch. Writes production Python every day and uses Claude Code, Cursor, and Copilot to ship faster, with careful review of everything they produce.
+
+SKILLS
+Languages: Python, SQL
+AI & ML: LLM Agents, LangGraph, RAG, LLM Evaluation, Langfuse, OCR, scikit-learn, PyTorch, MLflow
+Backend: FastAPI, Django, Celery
+Data & Cloud: Apache Spark, Databricks, Snowflake, Pandas, pgvector, AWS
+
+EXPERIENCE
+
+Senior Software Engineer, Truveta | May 2024 – Present
+- Raised accuracy on hard clinical mapping cases from 78% to 93% by building evaluation for the Truveta Language Model from scratch: clinician-labeled golden sets, LLM-as-judge for edge cases, and tracing in Langfuse.
+- Made lab codes, medication names, and notes from dozens of health systems usable for research by routing records the rules can't handle to an LLM, with embedding retrieval first so it picks real LOINC, RxNorm, and SNOMED concepts.
+- Let researchers build cohorts by asking questions in plain English, through a LangGraph agent in Truveta Studio that drafts the cohort definition with tool calling for them to review.
+- Improved concept search relevance with RAG over study protocols and the concept dictionary, using hybrid keyword and semantic search in pgvector.
+- Kept identifiable data away from every model and log with de-identification guardrails, including OCR on scanned documents and PHI detection.
+- Processed hundreds of millions of records a night on schedule by running batch jobs in Apache Spark on Databricks.
+- Lowered LLM costs without losing accuracy by comparing OpenAI, Gemini, and AWS Bedrock models per task and tracking experiments in MLflow.
+- Shipped faster with Claude Code and Cursor for refactors and tests, and wrote the team's checklist for reviewing AI-generated code.
+- Gave researchers quicker answers by moving slow cohort queries behind cached FastAPI endpoints.
+
+Senior Software Engineer, Tomorrow Health | Jun 2022 – Apr 2024
+- Cut manual data entry by about 60% with an OCR pipeline that pulls patient and order details from faxed prescriptions and clinical notes.
+- Freed staff from calling insurers by building FastAPI services and Celery workers that check eligibility and prior authorization status with payers automatically.
+- Reduced insurance denials by training a scikit-learn model that flags risky orders before they're submitted.
+- Removed double data entry for hospitals through Python HL7 and FHIR integrations with their EHRs.
+- Gave operations a clear view of supplier performance, like on-time delivery by region, with Pandas reporting jobs.
+- Helped ship faster at a startup of about 40 people working on home medical equipment ordering.
+- Helped the team grow by interviewing and onboarding engineers.
+
+Software Engineer II, Twin Health | San Francisco Bay Area | Mar 2020 – May 2022
+- Helped members reverse type 2 diabetes by building the Python data pipelines behind Twin Health's Whole Body Digital Twin program.
+- Kept care teams' data current by writing Django services that ingest millions of CGM, scale, blood pressure, and fitness readings a day.
+- Got personalized meal recommendations to members by putting the data science team's PyTorch and scikit-learn models into production behind Flask APIs.
+- Made glucose data trustworthy for modeling with Pandas and NumPy pipelines that clean readings and line them up with meals and activity.
+- Cut care team report time from hours to minutes by moving nightly analytics to Snowflake.
+
+Software Engineer I, Uber Health | San Francisco, CA | Oct 2017 – Feb 2020
+- Helped clinics get patients to appointments by launching Uber Health in March 2018, a HIPAA-compliant dashboard for booking non-emergency rides.
+- Reached patients without smartphones by writing Python services for scheduled rides with SMS and phone trip updates.
+- Let health systems book rides from their own software through new Uber Health API endpoints.
+- Showed customers ride volume and no-show rates with Python reports.
+
+Software Engineer Intern, Uber Health | San Francisco, CA | Jul 2017 – Sep 2017
+- Caught bad trip data during the early partner pilot with Python validation scripts.
+- Shipped small dashboard features that were ready in time for pilot partners.
+
+PROJECTS
+
+Truveta Language Model Evaluation | Remote | Jun 2024 – Feb 2025
+Built the evaluation system for Truveta's clinical concept mapping model from scratch.
+- Raised accuracy on hard mapping cases from 78% to 93%.
+- Created clinician-labeled golden sets and LLM-as-judge scoring for edge cases.
+- Traced every model call in Langfuse to debug failures quickly.
+
+Fax Intake OCR Pipeline | Remote | Aug 2022 – May 2023
+Built Tomorrow Health's pipeline that turns faxed prescriptions and clinical notes into structured orders.
+- Cut manual data entry by about 60%.
+- Ran OCR and field extraction in Python with Celery workers.
+- Routed low-confidence fields to staff for quick review.

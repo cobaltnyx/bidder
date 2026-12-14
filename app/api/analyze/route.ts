@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
-import { analyzeJob, SKIP_NON_REMOTE, type AnalyzeResult } from "@/lib/analyze";
+import { analyzeJob, SKIP_NON_REMOTE, writeCoverLetters, type AnalyzeResult } from "@/lib/analyze";
 import { isRemoteRocketshipJob, normalizeCompanyUrl } from "@/lib/contact";
 import { findAppliedCompany, saveJob } from "@/lib/jobLog";
 import { verifyEmailDomain } from "@/lib/emailDomain";
@@ -91,11 +91,12 @@ export async function POST(req: Request) {
       return NextResponse.json(result);
     }
 
-    // No resume shows the work the job wants (task fit "weak" even for the best candidate): recommend
-    // skipping. Stop the lookups and don't save the job. The ATS score and industry never skip a job.
-    // Hybrid / onsite: the user only applies to fully remote jobs. Same handling.
+    // No candidate has done the work the job wants (task fit "weak" for everyone): recommend skipping.
+    // Stop the lookups and don't save the job. The ATS score and industry never skip a job; a chosen
+    // candidate with weak task fit still applies when another candidate shows the work, since
+    // industry and stack come first. Hybrid / onsite: the user only applies to fully remote jobs.
     const skipReasons: string[] = [];
-    if (result.analysis.taskMatch === "weak") {
+    if (result.analysis.noTaskFit) {
       const wants = result.analysis.hiringIntent.primaryDeliverable;
       skipReasons.push(`No resume shows the work this job wants${wants ? `: ${wants}` : ""}.`);
     }
@@ -108,6 +109,8 @@ export async function POST(req: Request) {
       return NextResponse.json(result);
     }
 
+    // Two or more candidates above the ATS bar: a cover letter for each (runs alongside the salary lookup).
+    const lettersPromise = writeCoverLetters(jd, result);
     try {
       result.salary = await salaryPromise;
     } catch (salaryErr) {
@@ -124,6 +127,9 @@ export async function POST(req: Request) {
     } catch (domainErr) {
       console.error("Email domain check failed:", domainErr);
     }
+
+    const letters = await lettersPromise; // never rejects: a failed letter carries `error`
+    if (letters.length > 0) result.coverLetters = letters;
 
     try {
       await saveJob({
@@ -148,6 +154,16 @@ export async function POST(req: Request) {
         workplace: result.analysis.job.workplace,
         location: result.analysis.job.location,
         hiringContact: null,
+        coverLetters: (result.coverLetters ?? [])
+          .filter((l) => !l.error)
+          .map((l) => ({
+            candidate: l.candidate,
+            resumeLabel: l.label,
+            resumeFile: l.pdf,
+            atsScore: l.atsScore,
+            emailSubject: l.subject,
+            emailBody: l.body,
+          })),
         jobDescription: jd,
       });
       result.savedTo = "data/jobs.json";

@@ -1,0 +1,59 @@
+Candidate: Namanh Nguyen
+Label: namanh-1
+Role: Senior Full Stack Engineer
+PDF: output_profile4/1_FullStack_Resume.pdf
+---
+Namanh Nguyen
+Senior Full Stack Engineer
+
+SUMMARY
+Full stack engineer with 11 years in payments, fintech, and wealth management: four years at PayPal (2015–2019), two and a half at Stripe on Billing, a year and a half at Ramp during its hypergrowth, and since July 2023 at Zocks, a startup of under 100 people building an AI assistant for financial advisors. I own features across the stack, from React, Next.js, and React Native screens down to Node.js and Python services, PostgreSQL schemas, and the AWS setup they run on, and I've written production Python every year since Ramp. At Zocks most of my work is LLM features that write into regulated client records, so I spend real time on review screens, audit trails, and testing, not just prompts. I use Claude Code, Cursor, and GitHub Copilot daily and review their changes line by line like any other pull request.
+
+SKILLS
+Languages: TypeScript, JavaScript, Python, SQL, Swift
+Frontend: React, Next.js, Angular, Redux, Tailwind CSS, React Native, iOS (SwiftUI, UIKit)
+Backend: Node.js, Express, NestJS, FastAPI, Django, REST, GraphQL, WebSocket, Webhooks, OAuth 2.0, JWT
+DevOps & Database: AWS (EC2, S3, Lambda, RDS), Vercel, Docker, GitHub Actions, PostgreSQL, MongoDB, Redis, Prisma
+AI & Data Science: LLMs, OpenAI API, AI Agents, MCP, Tool Calling, LangChain, LangGraph, RAG, pgvector
+Testing: Jest, Playwright, Cypress, pytest
+Tools: Git, GitHub, Slack, Jira, Claude Code, Cursor, GitHub Copilot
+
+EXPERIENCE
+
+Senior Software Engineer, Zocks | Jul 2023 – Present
+- Build Zocks' AI meeting assistant for financial advisors end to end: the Next.js web app advisors use every day, the NestJS and Python FastAPI services behind it, and the PostgreSQL schema for firms, advisors, households, and meetings.
+- Built the post-meeting pipeline as a LangGraph agent that reads the transcript, writes structured notes and action items, pulls out 100+ client fields (goals, dependents, accounts, risk tolerance), and calls Salesforce, Wealthbox, and Redtail APIs as tools to update the record.
+- Added RAG over each household's past meeting notes and CRM history, stored as embeddings in pgvector and filtered by firm and advisor, so pre-meeting briefs mention what the client said three or six months earlier.
+- Designed the React review screen where advisors approve, edit, or reject each extracted field before it reaches the CRM; adding per-field confidence and the source quote from the transcript cut advisor edits by about 35%.
+- Wrote NestJS services for Google Calendar and Microsoft 365 sync over OAuth 2.0, including webhook renewals and handling for recurring meetings that get moved or cancelled.
+- Shipped a React Native app so advisors can capture in-person meetings from their phone, with upload retry when the connection drops.
+- Pushed live meeting status (joining, recording, processing, ready) to the browser over WebSockets.
+- Added 140+ Playwright end-to-end tests and GitHub Actions deploys to AWS and Vercel; we went from one release a week to 4–6 a day.
+- Use Claude Code and Cursor for most refactors and test writing, and wrote the team's shared rules files and a checklist for reviewing AI-generated pull requests.
+
+Senior Software Engineer, Ramp | Nov 2021 – Jul 2023
+- Joined Ramp in November 2021 and worked on expense management while card volume grew several times over and the customer base passed 15,000 businesses.
+- Built the receipt matching flow in React and TypeScript, where employees text, email, or upload a receipt and Ramp matches it to the right card transaction, including split and partially refunded charges.
+- Wrote the Python services behind it: OCR on each receipt, then matching on amount, merchant name, date, and currency with a tolerance for tips and FX; auto-match rose from about 70% to over 90%.
+- Helped launch Ramp Bill Pay in 2022, building the invoice upload, multi-step approval, and payment scheduling screens.
+- Built parts of the QuickBooks and NetSuite sync, mapping Ramp categories to each customer's chart of accounts and retrying failed exports without creating duplicate journal entries.
+- Built spend control screens where finance teams set card limits by department, merchant, and category, with changes applied on the next authorization.
+- Added Cypress and pytest coverage to the receipt and accounting flows, which had caused the most support tickets.
+
+Software Engineer, Stripe | Jun 2019 – Nov 2021
+- Worked on Stripe Billing, the product businesses use to run subscriptions, usage-based pricing, and recurring invoices.
+- Built Dashboard screens in React for editing subscriptions, including an upgrade and downgrade preview that showed the exact prorated amount and the date of the next invoice before the change was saved.
+- Worked on the hosted invoice page so a business's customers could pay any invoice by card or bank debit without the business writing code.
+- Improved dunning emails and Smart Retries configuration, giving businesses control over retry timing and what happens after the final failed attempt (cancel, mark unpaid, or leave active).
+- Worked with the Checkout team on subscription support in Stripe Checkout, covering trial periods and tax rates.
+- Wrote API reference updates and code samples for new Billing endpoints in Node.js, Python, and Ruby.
+
+Software Engineer II, PayPal | San Jose, CA | Aug 2017 – May 2019
+- Worked on PayPal Checkout and the 2018 launch of Smart Payment Buttons, which showed buyers PayPal, Venmo, credit, and card options in one integration.
+- Built parts of the buttons in JavaScript and React, using buyer country, device, and merchant settings to decide which funding options to render.
+- Wrote Node.js services that handled merchant configuration and helped 30+ large merchants move off the older Express Checkout flows.
+- Wrote Python scripts for checkout funnel analysis by step and device that the product team used to rank which drop-off points to fix first.
+
+Software Engineer I, PayPal | San Jose, CA | Sep 2015 – Jul 2017
+- Built small features and bug fixes for Express Checkout in JavaScript and Java, mostly in the buyer review and confirmation pages.
+- Worked on the merchant onboarding flow, cutting it from seven steps to four for new business accounts.
