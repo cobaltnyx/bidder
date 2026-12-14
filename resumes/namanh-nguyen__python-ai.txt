@@ -2,6 +2,7 @@ Candidate: Namanh Nguyen
 Label: namanh-2
 Role: Senior Software Engineer, Python / AI
 PDF: output_profile4/2_Python_AI_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/namanh-nguyen-15756a27/
 ---
 Namanh Nguyen
 Senior Software Engineer, Python / AI

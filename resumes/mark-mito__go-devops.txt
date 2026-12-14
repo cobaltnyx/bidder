@@ -2,6 +2,7 @@ Candidate: Mark Mito
 Label: mark-5
 Role: Senior Software Engineer, Go / DevOps
 PDF: output_profile3/5_Go_DevOps_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/mark-m-a21035a7/
 ---
 Mark Mito
 Senior Software Engineer, Go / DevOps

@@ -2,6 +2,7 @@ Candidate: Brad
 Label: brad-6
 Role: Senior Software Engineer, Ruby on Rails
 PDF: output/6_Ruby_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/brad-r-b9217411
 ---
 Brad
 Senior Software Engineer, Ruby on Rails

@@ -7,6 +7,7 @@ export type Resume = {
   label: string; // short label: ai, backend, data, devops, full stack, ml
   role: string;
   pdf: string;
+  linkedin: string; // LinkedIn profile URL, added under every email's signature; "" if none
   text: string;
 };
 
@@ -19,6 +20,7 @@ const RESUME_DIR = path.join(process.cwd(), "resumes");
  *   Label: backend
  *   Role: Backend Engineer
  *   PDF: Jane_Doe_Backend.pdf
+ *   LinkedIn: https://www.linkedin.com/in/jane-doe   (optional)
  *   ---
  *   <full resume text>
  *
@@ -46,6 +48,7 @@ export function loadResumes(): Resume[] {
       label: field("Label") || field("Role") || id,
       role: field("Role") || id.split("__")[1] || id,
       pdf: field("PDF"),
+      linkedin: field("LinkedIn"),
       text,
     };
   });

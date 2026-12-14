@@ -2,6 +2,7 @@ Candidate: Michael Ramos
 Label: michael-2
 Role: Senior Software Engineer, Python / AI
 PDF: output_profile5/2_Python_AI_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/michael-r-a203271b5
 ---
 Michael Ramos
 Senior Software Engineer, Python / AI

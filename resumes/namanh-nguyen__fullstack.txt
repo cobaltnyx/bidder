@@ -2,6 +2,7 @@ Candidate: Namanh Nguyen
 Label: namanh-1
 Role: Senior Full Stack Engineer
 PDF: output_profile4/1_FullStack_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/namanh-nguyen-15756a27/
 ---
 Namanh Nguyen
 Senior Full Stack Engineer

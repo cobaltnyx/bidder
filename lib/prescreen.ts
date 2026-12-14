@@ -17,6 +17,21 @@ Read the whole posting; office requirements are often near the bottom, and a hea
 
 Security clearance: required = must hold one, or must be able to obtain/maintain one (Secret, Top Secret, TS/SCI, Public Trust, DoD/DHS clearance, polygraph); preferred = only a plus; none = not mentioned.`;
 
+/**
+ * Industries the user never applies to. Judged by what the HIRING COMPANY does (its product, mission and
+ * customers), never by the role: a security engineer at a payments company or a JD that mentions HR is not skipped.
+ */
+export const SKIPPED_INDUSTRY_RULES = `Skipped industries (by the hiring company's business, not the role's duties):
+- hr = HR software, recruiting / staffing / talent platforms, payroll and benefits administration, workforce management.
+- defense = defense, military, weapons, national security and defense contractors.
+- government = government agencies and companies whose product or customers are mainly government (govtech, public sector contractors).
+- blockchain = blockchain, crypto, web3, DeFi, NFTs, crypto exchanges and wallets.
+- security = cybersecurity companies: security products, identity / access management, threat detection, security consulting.
+A company that only sells to some customers in these areas, or a role that touches them (an HR integration, a security feature), is not skipped.`;
+
+/** Main-analysis industryCategory values (lib/analyze.ts) that mean a skipped industry. */
+export const SKIPPED_INDUSTRY_CATEGORIES = ["hr/recruiting", "government/defense", "blockchain/crypto", "security"];
+
 const PrescreenSchema = z.object({
   title: z.string().describe("Job title as written"),
   company: z.string().describe("Company name, or empty string"),
@@ -25,6 +40,10 @@ const PrescreenSchema = z.object({
   workplaceNote: z.string().describe("Short quote or paraphrase of the posting's remote/office wording, or empty string"),
   clearance: z.enum(["required", "preferred", "none"]),
   clearanceNote: z.string().describe("Short quote of the clearance wording, or empty string"),
+  skippedIndustry: z
+    .enum(["hr", "defense", "government", "blockchain", "security", "none"])
+    .describe("The hiring company's industry if it is one the user skips, per the industry rules; otherwise none"),
+  industryNote: z.string().describe("A few words on what the company does, e.g. 'HR software for SMBs', or empty string"),
   // Pay stated in the posting (if any), so the salary card can show it without a web search.
   ...PostedPayFields,
 });
@@ -42,7 +61,7 @@ export async function prescreenJob(jobDescription: string, signal?: AbortSignal)
       model: MODEL,
       max_tokens: 2000,
       output_config: { effort: "low", format: zodOutputFormat(PrescreenSchema) },
-      system: `You screen job postings for deal-breakers before a fully remote candidate with no security clearance applies. Also read the pay the posting states, if any.\n\n${WORKPLACE_RULES}`,
+      system: `You screen job postings for deal-breakers before a fully remote candidate with no security clearance applies. Also read the pay the posting states, if any.\n\n${WORKPLACE_RULES}\n\n${SKIPPED_INDUSTRY_RULES}`,
       messages: [{ role: "user", content: `<job_description>\n${jobDescription}\n</job_description>` }],
     },
     { signal },
@@ -60,10 +79,31 @@ export async function prescreenJob(jobDescription: string, signal?: AbortSignal)
 const EXCLUDED_TITLE = /\b(data|dev\s*-?\s*ops)\s+engineer/i;
 
 export function dealBreakers(
-  p: { title?: string; workplace: string; location: string; workplaceNote: string; clearance: string; clearanceNote: string },
+  p: {
+    title?: string;
+    workplace: string;
+    location: string;
+    workplaceNote: string;
+    clearance: string;
+    clearanceNote: string;
+    skippedIndustry?: string; // from the prescreen
+    industryNote?: string;
+    industryCategory?: string; // from the main analysis
+    industry?: string;
+  },
   skipNonRemote: boolean,
 ): string[] {
   const reasons: string[] = [];
+  const skipped =
+    p.skippedIndustry && p.skippedIndustry !== "none"
+      ? p.skippedIndustry
+      : p.industryCategory && SKIPPED_INDUSTRY_CATEGORIES.includes(p.industryCategory)
+        ? p.industryCategory
+        : "";
+  if (skipped) {
+    const what = p.industryNote || p.industry;
+    reasons.push(`The company is in a skipped industry: ${skipped}${what ? ` (${what})` : ""}.`);
+  }
   if (p.title && EXCLUDED_TITLE.test(p.title)) {
     reasons.push(`"${p.title}" is a Data Engineer / DevOps Engineer title, which is out of scope.`);
   }

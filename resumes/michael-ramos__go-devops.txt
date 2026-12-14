@@ -2,6 +2,7 @@ Candidate: Michael Ramos
 Label: michael-5
 Role: Senior Software Engineer, Go / DevOps
 PDF: output_profile5/5_Go_DevOps_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/michael-r-a203271b5
 ---
 Michael Ramos
 Senior Software Engineer, Go / DevOps

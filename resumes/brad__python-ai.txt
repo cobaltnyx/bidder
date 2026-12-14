@@ -2,6 +2,7 @@ Candidate: Brad
 Label: brad-2
 Role: Senior Software Engineer, Python / AI
 PDF: output/2_Python_AI_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/brad-r-b9217411
 ---
 Brad
 Senior Software Engineer, Python / AI

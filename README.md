@@ -7,6 +7,9 @@ Paste a job description and get:
 - **Email subject + body** written as that candidate, ready to copy or open in Gmail / your mail app
 - **Extra cover letters**: when two or more candidates score above 82% ATS, a cover letter (same email format)
   for each of the other qualifying candidates too, each from that candidate's own best resume
+- **Skipped industries**: jobs at HR / recruiting, defense, government, blockchain / crypto and cybersecurity
+  companies are skipped before the resumes are scored (rules in `lib/prescreen.ts`)
+- Every email and cover letter ends with the candidate's LinkedIn URL (the `LinkedIn:` line in their resume files)
 - Quick, truthful edits that would raise the ATS match
 - **Hiring contact** (optional): give the company website and it researches the web for the one person most
   responsible for hiring engineers (name, role, LinkedIn, evidence, sources). A direct LinkedIn profile is shown

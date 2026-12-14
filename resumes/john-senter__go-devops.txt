@@ -2,6 +2,7 @@ Candidate: John Senter
 Label: john-5
 Role: Senior Software Engineer, Go / DevOps
 PDF: output_profile2/5_Go_DevOps_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/john-senter-b1259982/
 ---
 John Senter
 Senior Software Engineer, Go / DevOps

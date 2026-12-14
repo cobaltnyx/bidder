@@ -2,6 +2,7 @@ Candidate: Namanh Nguyen
 Label: namanh-4
 Role: Senior Software Engineer, C# / .NET
 PDF: output_profile4/4_CSharp_DotNet_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/namanh-nguyen-15756a27/
 ---
 Namanh Nguyen
 Senior Software Engineer, C# / .NET

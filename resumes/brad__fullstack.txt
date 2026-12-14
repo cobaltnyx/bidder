@@ -2,6 +2,7 @@ Candidate: Brad
 Label: brad-1
 Role: Senior Full Stack Engineer
 PDF: output/1_FullStack_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/brad-r-b9217411
 ---
 Brad
 Senior Full Stack Engineer

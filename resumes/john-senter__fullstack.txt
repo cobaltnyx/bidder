@@ -2,6 +2,7 @@ Candidate: John Senter
 Label: john-1
 Role: Senior Full Stack Engineer
 PDF: output_profile2/1_FullStack_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/john-senter-b1259982/
 ---
 John Senter
 Senior Full Stack Engineer
