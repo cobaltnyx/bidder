@@ -2,6 +2,7 @@ Candidate: Brad
 Label: brad-3
 Role: Senior Software Engineer, Java
 PDF: output/3_Java_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/brad-r-b9217411
 ---
 Brad
 Senior Software Engineer, Java

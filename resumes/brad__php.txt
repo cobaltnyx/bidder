@@ -2,6 +2,7 @@ Candidate: Brad
 Label: brad-7
 Role: Senior Software Engineer, PHP / Laravel
 PDF: output/7_PHP_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/brad-r-b9217411
 ---
 Brad
 Senior Software Engineer, PHP / Laravel

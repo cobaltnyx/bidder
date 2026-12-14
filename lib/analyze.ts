@@ -5,7 +5,7 @@ import { loadResumes, type Resume } from "./resumes";
 import { scoreResume, type Keyword } from "./ats";
 import type { AlreadyApplied } from "./jobLog";
 import type { EmailDomain } from "./emailDomain";
-import { WORKPLACE_RULES } from "./prescreen";
+import { SKIPPED_INDUSTRY_RULES, WORKPLACE_RULES } from "./prescreen";
 import type { SalaryInfo } from "./salary";
 const MODEL = "claude-opus-5-5";
 export const MAX_EMAIL_WORDS = 110;
@@ -17,7 +17,7 @@ export const SKIP_NON_REMOTE = true;
 export const INDUSTRY_CATEGORIES = [
   "healthcare", "fintech", "insurance", "ecommerce/retail", "marketing/adtech", "education", "hr/recruiting",
   "real estate/proptech", "logistics/supply chain", "energy/climate", "government/defense", "media/entertainment",
-  "gaming", "security", "legal/legaltech", "developer tools/infrastructure", "ai/data platform", "b2b saas (general)", "other",
+  "gaming", "security", "blockchain/crypto", "legal/legaltech", "developer tools/infrastructure", "ai/data platform", "b2b saas (general)", "other",
 ] as const;
 
 /**
@@ -250,7 +250,10 @@ ${WORKPLACE_RULES}
 1. Extract the hard-skill keywords an ATS would screen on (languages, frameworks, tools, platforms, domains, certifications). Mark each required or preferred from the posting's wording, with aliases.
 1b. Industry, BEFORE any scoring. Set job.industryCategory with these definitions:
    - healthcare = anything about health or care: hospitals, clinics, EHR, clinical data, digital health, telehealth, health insurance/payers, pharmacy, biotech, medical devices, mental health, health & wellness, fitness or nutrition for health, aging / elder care / senior living / aging in place / caregiving, home health, disability care. Judge by what the company does (mission, product, customers), not only by the role's wording.
-   - fintech = payments, banking, lending, investing, wealth, accounting/finance software, crypto. insurance = non-health insurance.
+   - fintech = payments, banking, lending, investing, wealth, accounting/finance software (not crypto). insurance = non-health insurance.
+   - The user skips these industries; use these categories for them, by the company's business, not the role:
+     hr/recruiting = hr; government/defense = defense and government; blockchain/crypto = blockchain; security = cybersecurity companies.
+${SKIPPED_INDUSTRY_RULES}
    - Otherwise pick the closest category; "b2b saas (general)" only when nothing more specific fits.
    In candidateIndustryFit, for EACH candidate list their employers with each one's category, and set match "same" if any employer is in the job's category (a candidate who worked at Truveta, Tomorrow Health, Twin Health, Uber Health or Medtronic is healthcare; Stripe, Ramp, PayPal, Zocks or Anrok (sales tax compliance) is fintech; Vibe.co, Northbeam or Klaviyo is marketing/adtech; Anyscale, DataRobot or Skan AI is ai/data platform). Be literal: payments or financial-advisor software is "different" from healthcare and aging, not "related". Industry and business model are separate: a B2B SaaS company selling to hospitals is healthcare.
 1c. Hiring intent, BEFORE any scoring. Read the JD as an experienced technical hiring manager and fill hiringIntent: the actual reason the company is hiring, not a summary of the JD or a list of the stack.
@@ -520,6 +523,7 @@ ${jobDescription}
   analysis.taskMatch = taskOf(best.candidate);
   analysis.taskEvidence = entryOf(best.candidate)?.taskEvidence ?? "";
   analysis.noTaskFit = noTaskFit;
+  analysis.email.body = withLinkedIn(analysis.email.body, linkedinOf(all, best.candidate));
 
   return {
     analysis,
@@ -531,6 +535,21 @@ ${jobDescription}
       output: response.usage.output_tokens,
     },
   };
+}
+
+/** The candidate's LinkedIn URL from their resume headers, or "". */
+function linkedinOf(resumes: Resume[], candidate: string): string {
+  return resumes.find((r) => r.candidate === candidate && r.linkedin)?.linkedin ?? "";
+}
+
+/**
+ * Puts the LinkedIn URL on its own line under the signature (the last line of the email), done in
+ * code so the link is always exact. Skipped for an empty email (job to skip) or if it's already there.
+ */
+export function withLinkedIn(body: string, url: string): string {
+  const text = body.trimEnd();
+  if (!text || !url || text.includes(url)) return body;
+  return `${text}\n${url}`;
 }
 
 /**
@@ -563,7 +582,8 @@ export async function writeCoverLetters(
   const picks = coverLetterPicks(result).filter((r) => r.candidate !== result.best.candidate);
   if (picks.length === 0) return [];
 
-  const texts = new Map(loadResumes().map((r) => [r.id, r.text]));
+  const all = loadResumes();
+  const texts = new Map(all.map((r) => [r.id, r.text]));
   const h = result.analysis.hiringIntent;
   const job = result.analysis.job;
   const client = new Anthropic();
@@ -619,7 +639,7 @@ ${jobDescription}
           .map((b) => b.text)
           .join("");
         const letter = CoverLetterSchema.parse(JSON.parse(text));
-        return { ...base, subject: letter.subject.trim(), body: letter.body.trim() };
+        return { ...base, subject: letter.subject.trim(), body: withLinkedIn(letter.body.trim(), linkedinOf(all, r.candidate)) };
       } catch (err) {
         console.error(`Cover letter for ${r.candidate} failed:`, err);
         return { ...base, subject: "", body: "", error: err instanceof Error ? err.message : String(err) };

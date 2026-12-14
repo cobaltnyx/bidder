@@ -2,6 +2,7 @@ Candidate: Namanh Nguyen
 Label: namanh-5
 Role: Senior Software Engineer, Go / DevOps
 PDF: output_profile4/5_Go_DevOps_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/namanh-nguyen-15756a27/
 ---
 Namanh Nguyen
 Senior Software Engineer, Go / DevOps

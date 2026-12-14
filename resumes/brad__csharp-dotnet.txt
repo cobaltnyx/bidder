@@ -2,6 +2,7 @@ Candidate: Brad
 Label: brad-4
 Role: Senior Software Engineer, C# / .NET
 PDF: output/4_CSharp_DotNet_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/brad-r-b9217411
 ---
 Brad
 Senior Software Engineer, C# / .NET

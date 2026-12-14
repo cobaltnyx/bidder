@@ -2,6 +2,7 @@ Candidate: Namanh Nguyen
 Label: namanh-7
 Role: Senior Software Engineer, PHP / Laravel
 PDF: output_profile4/7_PHP_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/namanh-nguyen-15756a27/
 ---
 Namanh Nguyen
 Senior Software Engineer, PHP / Laravel

@@ -2,6 +2,7 @@ Candidate: Namanh Nguyen
 Label: namanh-3
 Role: Senior Software Engineer, Java
 PDF: output_profile4/3_Java_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/namanh-nguyen-15756a27/
 ---
 Namanh Nguyen
 Senior Software Engineer, Java

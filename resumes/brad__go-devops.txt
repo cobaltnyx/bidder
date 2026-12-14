@@ -2,6 +2,7 @@ Candidate: Brad
 Label: brad-5
 Role: Senior Software Engineer, Go / DevOps
 PDF: output/5_Go_DevOps_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/brad-r-b9217411
 ---
 Brad
 Senior Software Engineer, Go / DevOps

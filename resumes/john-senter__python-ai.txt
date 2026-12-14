@@ -2,6 +2,7 @@ Candidate: John Senter
 Label: john-2
 Role: Senior Software Engineer, Python / AI
 PDF: output_profile2/2_Python_AI_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/john-senter-b1259982/
 ---
 John Senter
 Senior Software Engineer, Python / AI

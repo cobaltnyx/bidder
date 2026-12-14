@@ -1,9 +1,10 @@
 """Turn a resume_data*.py file (the content used by build_resumes.py) into resumes/*.txt for this app.
 
 Usage:
-    python scripts/import-resume-data.py <path/to/resume_data_N.py> "<Candidate Name>" [--replace]
+    python scripts/import-resume-data.py <path/to/resume_data_N.py> "<Candidate Name>" [--linkedin URL] [--replace]
 
 Writes one file per resume in the data file, e.g. resumes/brad__fullstack.txt, resumes/brad__python-ai.txt.
+--linkedin adds the candidate's LinkedIn URL to each file's header; the app puts it under every email's signature.
 --replace first deletes the candidate's existing resumes/<slug>__*.txt files, so old versions don't linger.
 
 The data file is executed as Python. A candidate-name placeholder such as `RESUMES = [Brad]` is
@@ -69,7 +70,15 @@ def render(name: str, data: dict, r: dict) -> str:
 
 
 def main() -> None:
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    argv = sys.argv[1:]
+    linkedin = ""
+    if "--linkedin" in argv:
+        i = argv.index("--linkedin")
+        if i + 1 >= len(argv):
+            raise SystemExit("--linkedin needs a URL")
+        linkedin = argv[i + 1].strip()
+        del argv[i : i + 2]
+    args = [a for a in argv if not a.startswith("--")]
     if len(args) != 2:
         raise SystemExit(__doc__)
     path, name = Path(args[0]), args[1].strip()
@@ -90,6 +99,7 @@ def main() -> None:
             f"Label: {first}-{i}",
             f"Role: {r['headline']}",
             f"PDF: {out_dir}/{r['file']}.pdf",
+            *([f"LinkedIn: {linkedin}"] if linkedin else []),
             "---",
         ])
         target = RESUME_DIR / f"{slug}__{focus}.txt"

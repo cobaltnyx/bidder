@@ -2,6 +2,7 @@ Candidate: John Senter
 Label: john-3
 Role: Senior Software Engineer, Java
 PDF: output_profile2/3_Java_Resume.pdf
+LinkedIn: https://www.linkedin.com/in/john-senter-b1259982/
 ---
 John Senter
 Senior Software Engineer, Java
