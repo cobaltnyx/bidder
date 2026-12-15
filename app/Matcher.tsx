@@ -11,7 +11,7 @@ type PreSkip = { title: string; company: string; reasons: string[] };
 
 const MAX_EMAIL_WORDS = 110;
 /** Same as COVER_LETTER_MIN_ATS in lib/analyze.ts (that module is server-only, so it can't be imported here). */
-const COVER_LETTER_MIN_ATS = 82;
+const COVER_LETTER_MIN_ATS = 85;
 
 /** Words in the body, not counting the greeting line and the sign-off. */
 function bodyWords(text: string): number {
