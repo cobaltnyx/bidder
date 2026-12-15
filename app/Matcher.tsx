@@ -689,10 +689,13 @@ export default function Matcher({ candidates }: { candidates: string[] }) {
             <section className="card">
               <h2>More cover letters</h2>
               <p className="muted small-text">
-                {new Set(result.resumes.filter((r) => (r.atsScore ?? 0) > COVER_LETTER_MIN_ATS).map((r) => r.candidate)).size}{" "}
-                candidates scored above{" "}
-                {COVER_LETTER_MIN_ATS}% ATS. The email above is {best.candidate}&apos;s; below is one for each other candidate
-                above the bar, written from their own best resume.
+                {result.coverLetters.length +
+                  (result.analysis.industryMatch === "same" &&
+                  result.resumes.some((r) => r.candidate === best.candidate && (r.atsScore ?? 0) >= COVER_LETTER_MIN_ATS)
+                    ? 1
+                    : 0)}{" "}
+                candidates are in the same industry with {COVER_LETTER_MIN_ATS}%+ ATS. The
+                email above is {best.candidate}&apos;s; below is one for each of the others, written from their own best resume.
               </p>
               {result.coverLetters.map((l) => <CoverLetterView key={l.candidate} letter={l} to={to} />)}
             </section>

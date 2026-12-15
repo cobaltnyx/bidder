@@ -5,7 +5,7 @@ Paste a job description and get:
 - **Best resume** out of your library (with a fit ranking of every version)
 - **ATS score**: share of the job's keywords found in that resume's text (required keywords count double), plus matched / missing keyword list
 - **Email subject + body** written as that candidate, ready to copy or open in Gmail / your mail app
-- **Extra cover letters**: when two or more candidates score above 82% ATS, a cover letter (same email format)
+- **Extra cover letters**: when two or more candidates are in the job's industry with 85%+ ATS, a cover letter (same email format)
   for each of the other qualifying candidates too, each from that candidate's own best resume
 - **Skipped industries**: jobs at HR / recruiting, defense, government, blockchain / crypto and cybersecurity
   companies are skipped before the resumes are scored (rules in `lib/prescreen.ts`)

@@ -322,14 +322,17 @@ export type AnalyzeResult = {
   skipRecommended?: boolean; // weak match, too large, onsite/hybrid, excluded title...: not saved
   skipReasons?: string[]; // why skipping is recommended, shown to the user
   alreadyApplied?: AlreadyApplied; // company already in data/jobs.json: not saved
-  /** Set by the API route when 2+ candidates score above COVER_LETTER_MIN_ATS: a letter for each one
-   *  except the chosen candidate, whose letter is analysis.email. */
+  /** Set by the API route when 2+ candidates qualify (same industry, ATS >= COVER_LETTER_MIN_ATS): a letter
+   *  for each one except the chosen candidate, whose letter is analysis.email. */
   coverLetters?: CoverLetter[];
   usage: { input: number; cachedInput: number; output: number };
 };
 
-/** When two or more candidates' best ATS score is ABOVE this, every one of them gets a cover letter. */
-export const COVER_LETTER_MIN_ATS = 82;
+/**
+ * Multiple cover letters: a candidate qualifies with a "same" industry match and a best ATS score of at
+ * least this. When two or more candidates qualify, every one of them gets a cover letter.
+ */
+export const COVER_LETTER_MIN_ATS = 85;
 
 export type CoverLetter = {
   candidate: string;
@@ -553,13 +556,17 @@ export function withLinkedIn(body: string, url: string): string {
 }
 
 /**
- * Each candidate's highest-scoring resume, for the candidates whose best ATS score is above
- * COVER_LETTER_MIN_ATS, best first. Empty unless at least two candidates qualify.
+ * Each qualifying candidate's highest-scoring resume, best first: candidates whose industry match is
+ * "same" and whose best ATS score is at least COVER_LETTER_MIN_ATS. Empty unless two or more qualify.
  */
 export function coverLetterPicks(result: AnalyzeResult): RankedResume[] {
+  const sameIndustry = new Set(
+    result.analysis.candidateIndustryFit.filter((f) => f.match === "same").map((f) => f.candidate.trim().toLowerCase()),
+  );
   const top = new Map<string, RankedResume>();
   for (const r of result.resumes) {
-    if (r.atsScore === null || r.atsScore <= COVER_LETTER_MIN_ATS) continue;
+    if (!sameIndustry.has(r.candidate.trim().toLowerCase())) continue;
+    if (r.atsScore === null || r.atsScore < COVER_LETTER_MIN_ATS) continue;
     const cur = top.get(r.candidate);
     if (!cur || r.atsScore > (cur.atsScore ?? -1)) top.set(r.candidate, r);
   }
@@ -570,7 +577,8 @@ export function coverLetterPicks(result: AnalyzeResult): RankedResume[] {
 const CoverLetterSchema = z.object({ subject: z.string(), body: z.string() });
 
 /**
- * Cover letters for every other candidate scoring above COVER_LETTER_MIN_ATS, when two or more do.
+ * Cover letters for every other qualifying candidate (same industry, ATS >= COVER_LETTER_MIN_ATS),
+ * when two or more qualify.
  * The chosen candidate already has analysis.email, so they are not written again. One call per
  * letter, in parallel; a failed letter comes back with `error` instead of failing the others.
  */
