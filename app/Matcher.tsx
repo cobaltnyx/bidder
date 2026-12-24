@@ -307,7 +307,7 @@ function CoverLetterView({ letter, to }: { letter: CoverLetter; to: string }) {
 }
 
 /** Candidates checked by default under "Choose from". Others start unchecked. */
-const DEFAULT_CANDIDATES = ["Brad", "John Senter", "Mark Mito", "Namanh Nguyen", "Michael Ramos"];
+const DEFAULT_CANDIDATES = ["Brad", "John Senter", "Namanh Nguyen", "Michael Ramos"];
 
 export default function Matcher({ candidates }: { candidates: string[] }) {
   const [jd, setJd] = useState("");
